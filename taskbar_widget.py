@@ -7810,7 +7810,7 @@ def _emoji_photo(master, icon, px):
         font_path = _os.path.join(windir, 'Fonts', 'seguiemj.ttf')
         s = 3                                   # supersample factor
         font = ImageFont.truetype(font_path, px * s)
-        pad = 4 * s
+        pad = 16 * s  # generous canvas: wide/ZWJ glyphs must not clip
         canvas = Image.new('RGBA', (px * s + 2 * pad, px * s + 2 * pad),
                            (0, 0, 0, 0))
         d = ImageDraw.Draw(canvas)
@@ -7828,8 +7828,13 @@ def _emoji_photo(master, icon, px):
         # pushes the label away, then fit centred into an exact px box
         bbox = out.getchannel('A').getbbox()
         if bbox:
+            m = 3 * s  # safety margin so edges/shadow never clip
+            bbox = (max(0, bbox[0] - m), max(0, bbox[1] - m),
+                    min(out.width, bbox[2] + m),
+                    min(out.height, bbox[3] + m))
             out = out.crop(bbox)
-        out.thumbnail((px * s, px * s), Image.LANCZOS)
+        # fit with a 2px inner margin inside the final box
+        out.thumbnail(((px - 4) * s, (px - 4) * s), Image.LANCZOS)
         boxed = Image.new('RGBA', (px * s, px * s), (0, 0, 0, 0))
         boxed.alpha_composite(out, ((px * s - out.width) // 2,
                                     (px * s - out.height) // 2))
