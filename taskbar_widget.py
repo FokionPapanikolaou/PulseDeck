@@ -2331,43 +2331,59 @@ for _lng, _d in V215_I18N.items():
 
 # ── Labels that used to be hardcoded English (v2.15 polish) ──────────
 POLISH_I18N = {
- 'en': {'ap_transparent': 'Transparent background', 'ap_opacity': 'Background opacity',
+ 'en': {
+        'ap_bar_style': 'Bar style', 'style_glass': 'Glass pill', 'style_classic': 'Classic',
+        'ap_transparent': 'Transparent background', 'ap_opacity': 'Background opacity',
         'ap_netunit': 'Network speed in', 'wx_unit': 'Temperature unit',
         'cell_net': 'Network', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Disk I/O',
         'cell_batt': 'Battery', 'cell_power': 'Power', 'cell_weather': 'Weather',
         'theme_default': 'Default'},
- 'el': {'ap_transparent': 'Διάφανο φόντο', 'ap_opacity': 'Αδιαφάνεια φόντου',
+ 'el': {
+        'ap_bar_style': 'Στυλ μπάρας', 'style_glass': 'Γυάλινο pill', 'style_classic': 'Κλασικό',
+        'ap_transparent': 'Διάφανο φόντο', 'ap_opacity': 'Αδιαφάνεια φόντου',
         'ap_netunit': 'Ταχύτητα δικτύου σε', 'wx_unit': 'Μονάδα θερμοκρασίας',
         'cell_net': 'Δίκτυο', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Δίσκος (ανάγνωση/εγγραφή)',
         'cell_batt': 'Μπαταρία', 'cell_power': 'Κατανάλωση', 'cell_weather': 'Καιρός',
         'theme_default': 'Προεπιλογή', 't_gpureset': 'Επαναφορά οδηγού GPU',
         't_awake': 'Αποτροπή ύπνου'},
- 'es': {'ap_transparent': 'Fondo transparente', 'ap_opacity': 'Opacidad del fondo',
+ 'es': {
+        'ap_bar_style': 'Estilo de barra', 'style_glass': 'Píldora de cristal', 'style_classic': 'Clásico',
+        'ap_transparent': 'Fondo transparente', 'ap_opacity': 'Opacidad del fondo',
         'ap_netunit': 'Velocidad de red en', 'wx_unit': 'Unidad de temperatura',
         'cell_net': 'Red', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Disco (lectura/escritura)',
         'cell_batt': 'Batería', 'cell_power': 'Consumo', 'cell_weather': 'Tiempo',
         'theme_default': 'Predeterminado', 't_gpureset': 'Reiniciar el controlador de GPU'},
- 'de': {'ap_transparent': 'Transparenter Hintergrund', 'ap_opacity': 'Deckkraft des Hintergrunds',
+ 'de': {
+        'ap_bar_style': 'Leistenstil', 'style_glass': 'Glas-Pille', 'style_classic': 'Klassisch',
+        'ap_transparent': 'Transparenter Hintergrund', 'ap_opacity': 'Deckkraft des Hintergrunds',
         'ap_netunit': 'Netzwerktempo in', 'wx_unit': 'Temperatureinheit',
         'cell_net': 'Netzwerk', 'cell_wifi': 'WLAN', 'cell_disk': 'Datenträger (Lesen/Schreiben)',
         'cell_batt': 'Akku', 'cell_power': 'Leistung', 'cell_weather': 'Wetter',
         'theme_default': 'Standard'},
- 'fr': {'ap_transparent': 'Fond transparent', 'ap_opacity': 'Opacité du fond',
+ 'fr': {
+        'ap_bar_style': 'Style de barre', 'style_glass': 'Pilule en verre', 'style_classic': 'Classique',
+        'ap_transparent': 'Fond transparent', 'ap_opacity': 'Opacité du fond',
         'ap_netunit': 'Débit réseau en', 'wx_unit': 'Unité de température',
         'cell_net': 'Réseau', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Disque (lecture/écriture)',
         'cell_batt': 'Batterie', 'cell_power': 'Consommation', 'cell_weather': 'Météo',
         'theme_default': 'Par défaut'},
- 'it': {'ap_transparent': 'Sfondo trasparente', 'ap_opacity': 'Opacità dello sfondo',
+ 'it': {
+        'ap_bar_style': 'Stile barra', 'style_glass': 'Pillola in vetro', 'style_classic': 'Classico',
+        'ap_transparent': 'Sfondo trasparente', 'ap_opacity': 'Opacità dello sfondo',
         'ap_netunit': 'Velocità di rete in', 'wx_unit': 'Unità di temperatura',
         'cell_net': 'Rete', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Disco (lettura/scrittura)',
         'cell_batt': 'Batteria', 'cell_power': 'Consumo', 'cell_weather': 'Meteo',
         'theme_default': 'Predefinito'},
- 'pt': {'ap_transparent': 'Fundo transparente', 'ap_opacity': 'Opacidade do fundo',
+ 'pt': {
+        'ap_bar_style': 'Estilo da barra', 'style_glass': 'Pílula de vidro', 'style_classic': 'Clássico',
+        'ap_transparent': 'Fundo transparente', 'ap_opacity': 'Opacidade do fundo',
         'ap_netunit': 'Velocidade de rede em', 'wx_unit': 'Unidade de temperatura',
         'cell_net': 'Rede', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Disco (leitura/escrita)',
         'cell_batt': 'Bateria', 'cell_power': 'Consumo', 'cell_weather': 'Tempo',
         'theme_default': 'Predefinido', 't_gpureset': 'Reiniciar o controlador da GPU'},
- 'ru': {'ap_transparent': 'Прозрачный фон', 'ap_opacity': 'Непрозрачность фона',
+ 'ru': {
+        'ap_bar_style': 'Стиль панели', 'style_glass': 'Стеклянная пилюля', 'style_classic': 'Классический',
+        'ap_transparent': 'Прозрачный фон', 'ap_opacity': 'Непрозрачность фона',
         'ap_netunit': 'Скорость сети в', 'wx_unit': 'Единица температуры',
         'cell_net': 'Сеть', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Диск (чтение/запись)',
         'cell_batt': 'Батарея', 'cell_power': 'Потребление', 'cell_weather': 'Погода',
@@ -3490,6 +3506,7 @@ DEFAULTS = {
     'disks':     [],         # drive letters to show space % for, e.g. ['C:']
     'tooltips':  True,       # hover a metric -> details popup
     'bar_labels': 'icon',    # bar metric marker: 'icon' (glyph) or 'text' (CPU/RAM/…)
+    'bar_style': 'glass',    # bar look: 'glass' (pill + sparklines) or 'classic'
     'tools_layout': 'list',  # Tools tab view: 'list' or 'grid' (responsive tiles)
     'tools_favorites': [],   # Tools tab: starred tool keys, pinned on top
     'sys_view': 'summary',   # System tab view: 'summary' (Speccy-like) or 'advanced'
@@ -7822,6 +7839,9 @@ class CustomizeWindow:
         self._radio_group(body, L.get('bar_marker', 'Bar marker'), 'bar_labels',
                           [('icon', L.get('marker_icon', 'Icons')),
                            ('text', L.get('marker_text', 'Text'))])
+        self._radio_group(body, L.get('ap_bar_style', 'Bar style'), 'bar_style',
+                          [('glass', L.get('style_glass', 'Glass pill')),
+                           ('classic', L.get('style_classic', 'Classic'))])
         self._check_row(body, L['stacked'], 'stacked')
         # When two-row mode is OFF, which of the two rows survives?
         self._radio_group(body, '└ ' + L['single_row'], 'single_row_mode',
@@ -10918,7 +10938,8 @@ class Widget:
         self._customize = None
         # rolling history for sparklines
         from collections import deque
-        self._hist = {'cpu': deque(maxlen=32), 'ram': deque(maxlen=32)}
+        self._hist = {'cpu': deque(maxlen=32), 'ram': deque(maxlen=32),
+                      'gpu': deque(maxlen=32), 'net': deque(maxlen=32)}
         # armed/fired state per metric, for the perf-alert toasts below —
         # hysteresis (fire-threshold vs a lower clear-threshold) so one
         # sustained spike sends exactly one toast instead of one per tick
@@ -11781,7 +11802,10 @@ class Widget:
         alpha 0 → they render as the label bg (the exact key) and key out."""
         from PIL import Image, ImageTk
         icon = Image.open(path).convert('RGBA')
-        key = self.bg if isinstance(getattr(self, 'bg', None), str) else ''
+        # glass style: icons sit on the pill panel, so matte onto that
+        # instead of the chroma key (else a key-coloured halo shows)
+        key = getattr(self, '_icon_matte', None) or \
+            (self.bg if isinstance(getattr(self, 'bg', None), str) else '')
         if not (key.startswith('#') and len(key) == 7):
             return ImageTk.PhotoImage(icon)
         kr, kg, kb = (int(key[i:i + 2], 16) for i in (1, 3, 5))
@@ -11858,6 +11882,27 @@ class Widget:
                 _note('Widget._build_ui', _swallowed)
             w.destroy()
         self._imgs = []
+        # ── bar style: 'glass' pill (default) or 'classic' ──
+        # Glass keeps the chroma key OUTSIDE the pill: the root/container
+        # background stays self.bg (the adaptive key, keyed out to
+        # transparent), while everything inside the pill sits on the dark
+        # panel colour. Icons are matted onto the panel (see _matte_icon)
+        # so no key-coloured halo appears on light taskbars.
+        glass = self.cfg.get('bar_style', 'glass') == 'glass'
+        self._glass = glass
+        panel = CUST_THEME['panel']; hover_bg = CUST_THEME['bg2']
+        line_col = '#2b3648'; muted = CUST_THEME['muted']
+        cell_bg = panel if glass else self.bg
+        self._icon_matte = panel if glass else None
+        MCOL = {'cpu': '#58a6ff', 'ram': '#3fb950', 'gpu': '#bc8cff',
+                'net': '#ffa657', 'wifi': '#58a6ff', 'disk': '#ffa657',
+                'batt': '#3fb950', 'power': '#ffd64a', 'weather': '#3fc3ff'}
+        # sparkline width budget: many cells -> narrower, then none
+        _vis = sum(1 for k in ('show_cpu', 'show_ram', 'show_gpu', 'show_net',
+                               'show_wifi', 'show_disk', 'show_batt',
+                               'show_power', 'show_weather')
+                   if self.cfg.get(k)) + len(self.cfg.get('disks') or [])
+        spark_w = 36 if _vis <= 6 else (26 if _vis <= 8 else 0)
         # (re)load the weather glyphs against the CURRENT chroma key —
         # see _load_wx_icons for why this can't happen in __init__
         self._wx_icons = self._load_wx_icons()
@@ -11875,6 +11920,7 @@ class Widget:
         self.lbl_cpu = self.lbl_ram = self.lbl_up = self.lbl_dn = None
         self.lbl_disk_r = self.lbl_disk_w = self.lbl_batt = self.lbl_gpu = None
         self.spark_cpu = self.spark_ram = None
+        self.spark_gpu = self.spark_net = None
 
         # ── helpers (operate on a given parent frame = "cell") ──
         ICON_TEXT = {'cpu.png': 'CPU', 'gpu.png': 'GPU', 'ram.png': 'RAM',
@@ -11898,42 +11944,75 @@ class Widget:
             # have no sensible text form, so they keep their icon)
             if text_mode and name in ICON_TEXT:
                 tk.Label(parent, text=ICON_TEXT[name], fg=th.get('accent', valcol),
-                         bg=self.bg, font=('Consolas', small, 'bold'),
+                         bg=cell_bg, font=('Consolas', small, 'bold'),
                          padx=2).pack(side='left', padx=(2, 1))
                 return None
             try:
                 img = load_icon_img(name)
-                lbl = tk.Label(parent, image=img, bg=self.bg, bd=0)
+                lbl = tk.Label(parent, image=img, bg=cell_bg, bd=0)
                 lbl.pack(side='left', padx=(2, 0))
                 return lbl
             except Exception as _swallowed:
                 _note('Widget._build_ui.icon', _swallowed)
                 return None
 
-        def val(parent, width):
+        def val(parent, width, color=None):
             # natural width in transparent mode (otherwise the extra space
             # shows the dark taskbar through and looks like a black border)
-            kw = dict(text='', fg=valcol, bg=self.bg, font=vf, pady=0, padx=2)
+            kw = dict(text='', fg=(color if glass and color else valcol),
+                      bg=cell_bg, font=vf, pady=0, padx=2)
             if not self.cfg.get('transparent_bg'):
                 kw['width'] = width
             l = tk.Label(parent, **kw)
             l.pack(side='left'); self._rgb_targets.append(l); return l
 
-        def spark(parent):
-            if not self.cfg.get('sparklines'):
+        def spark(parent, classic_ok=False):
+            # glass always shows sparklines (width permitting); classic
+            # keeps the existing opt-in 'sparklines' setting
+            if glass:
+                if not spark_w:
+                    return None
+                w = spark_w
+            elif classic_ok and self.cfg.get('sparklines'):
+                w = 26
+            else:
                 return None
-            c = tk.Canvas(parent, width=26, height=max(14, (self.H if not vertical else 18) - 6),
-                          bg=self.bg, highlightthickness=0)
-            c.pack(side='left', padx=(0, 2))
+            c = tk.Canvas(parent, width=w,
+                          height=18 if glass else max(14, (self.H if not vertical else 18) - 6),
+                          bg=cell_bg, highlightthickness=0, bd=0)
+            c.pack(side='left', padx=(1, 2))
             return c
 
-        # metrics container
+        # metrics container — outer frame stays on the chroma key so the
+        # pill's rounded corners key out to transparent on the taskbar
         mc = tk.Frame(self.root, bg=self.bg)
         mc.pack(side='top', anchor='w')
+        if glass:
+            pill_cv = tk.Canvas(mc, bg=self.bg, highlightthickness=0, bd=0)
+            pill_cv.place(x=0, y=0, relwidth=1, relheight=1)
+            inner = tk.Frame(mc, bg=panel)
+            inner.pack(padx=10, pady=4)
+            def _draw_pill(_e=None):
+                try:
+                    w = mc.winfo_width(); h = mc.winfo_height()
+                    if w < 8 or h < 8:
+                        return
+                    r = min(16, h // 2)
+                    pill_cv.delete('all')
+                    pts = [r, 1, w - r, 1, w - 1, r, w - 1, h - r,
+                           w - r, h - 1, r, h - 1, 1, h - r, 1, r]
+                    pill_cv.create_polygon(pts, smooth=True, fill=panel,
+                                           outline=line_col, width=1)
+                except Exception as _swallowed:
+                    _note('Widget._build_ui._draw_pill', _swallowed)
+            mc.bind('<Configure>', _draw_pill)
+            self.root.after_idle(_draw_pill)
+        else:
+            inner = mc
 
         cells = []
         def new_cell():
-            f = tk.Frame(mc, bg=self.bg)
+            f = tk.Frame(inner, bg=cell_bg)
             cells.append(f)
             return f
 
@@ -11942,9 +12021,22 @@ class Widget:
         stacked = self.cfg.get('stacked', True)
         self.lbl_cpu_top = self.lbl_ram_top = None
 
-        def stat(icon_name, width, has_top):
+        def stat(icon_name, width, has_top, name=None, color=None):
             """A metric cell. Stacked = detail (e.g. GHz) on top, % below.
-            Returns (cell, value_label, top_label_or_None)."""
+            Returns (cell, value_label, top_label_or_None).
+            Glass: small muted name (+detail) on top, coloured value below,
+            no glyph — the sparkline next to it carries the identity."""
+            if glass and name:
+                f = new_cell()
+                col = tk.Frame(f, bg=cell_bg); col.pack(side='left', padx=2)
+                top = tk.Label(col, text=name, fg=muted, bg=cell_bg,
+                               font=('Segoe UI', max(7, small - 2), 'bold'),
+                               anchor='w', padx=2, pady=0, width=9)
+                top.pack(side='top', anchor='w')
+                v = tk.Label(col, text='', fg=color or valcol, bg=cell_bg,
+                             font=vf, anchor='w', padx=2, pady=0, width=9)
+                v.pack(side='top', anchor='w'); self._rgb_targets.append(v)
+                return f, v, (top if has_top else None)
             f = new_cell(); icon(icon_name, f)
             # In transparent mode, an oversize `width=` chunk of the label
             # background gets chroma-keyed → the dark taskbar shows through
@@ -11952,11 +12044,11 @@ class Widget:
             # width in transparent mode; keep fixed width only when opaque
             # (so columns align visually).
             use_width = None if self.cfg.get('transparent_bg') else width
-            f_lbl = lambda: dict(text='', fg=valcol, bg=self.bg, font=nf,
+            f_lbl = lambda: dict(text='', fg=valcol, bg=cell_bg, font=nf,
                                  anchor='w', padx=2, pady=0,
                                  **({'width': use_width} if use_width else {}))
             if stacked:
-                col = tk.Frame(f, bg=self.bg); col.pack(side='left', padx=2)
+                col = tk.Frame(f, bg=cell_bg); col.pack(side='left', padx=2)
                 top = None
                 if has_top:
                     top = tk.Label(col, **f_lbl())
@@ -11983,14 +12075,20 @@ class Widget:
 
         # ── cell builders, keyed by cell id ──
         def b_cpu():
-            f, self.lbl_cpu, self.lbl_cpu_top = stat('cpu.png', sw if stacked else cpu_w, True)
-            self.spark_cpu = spark(f); self._tip_cells.append((f, 'cpu', None))
+            f, self.lbl_cpu, self.lbl_cpu_top = stat(
+                'cpu.png', sw if stacked else cpu_w, True,
+                name='CPU', color=MCOL['cpu'])
+            self.spark_cpu = spark(f, classic_ok=True); self._tip_cells.append((f, 'cpu', None))
         def b_ram():
-            f, self.lbl_ram, self.lbl_ram_top = stat('ram.png', sw if stacked else ram_w, True)
-            self.spark_ram = spark(f); self._tip_cells.append((f, 'ram', None))
+            f, self.lbl_ram, self.lbl_ram_top = stat(
+                'ram.png', sw if stacked else ram_w, True,
+                name='RAM', color=MCOL['ram'])
+            self.spark_ram = spark(f, classic_ok=True); self._tip_cells.append((f, 'ram', None))
         def b_gpu():
-            f, self.lbl_gpu, self.lbl_gpu_top = stat('gpu.png', sw if stacked else 4, stacked)
-            self._tip_cells.append((f, 'gpu', None))
+            f, self.lbl_gpu, self.lbl_gpu_top = stat(
+                'gpu.png', sw if stacked else 4, stacked,
+                name='GPU', color=MCOL['gpu'])
+            self.spark_gpu = spark(f); self._tip_cells.append((f, 'gpu', None))
         def b_net():
             f = new_cell()
             # icon follows the default-route interface type: Wi-Fi arcs, LAN
@@ -12006,10 +12104,10 @@ class Widget:
                         self._net_icon_imgs[k] = load_icon_img(_NET_FILE.get(k, 'net.png'))
                 except Exception:
                     self._net_icon_imgs = {}
-            nfr = tk.Frame(f, bg=self.bg); nfr.pack(side='left', padx=2)
+            nfr = tk.Frame(f, bg=cell_bg); nfr.pack(side='left', padx=2)
             def net_row(arrow, color):
-                row = tk.Frame(nfr, bg=self.bg); row.pack(side='top', anchor='w')
-                tk.Label(row, text=arrow, fg=color, bg=self.bg, font=nf, padx=0).pack(side='left')
+                row = tk.Frame(nfr, bg=cell_bg); row.pack(side='top', anchor='w')
+                tk.Label(row, text=arrow, fg=color, bg=cell_bg, font=nf, padx=0).pack(side='left')
                 # LOCKED width: in bits mode _fmt can yield 7 chars ("12.5 Mb",
                 # "10.5 Gb") while other ticks are 6 → the cell kept resizing and
                 # the layered window flashed a black strip on each grow (the
@@ -12019,20 +12117,23 @@ class Widget:
                 # never changes size — and because text fills the box exactly,
                 # there is no leftover transparent cell showing the dark taskbar
                 # (the bug the old 'width=7 + :>6' combo caused).
-                v = tk.Label(row, text='    0 K', fg=valcol, bg=self.bg,
+                v = tk.Label(row, text='    0 K',
+                             fg=(MCOL['net'] if glass else valcol), bg=cell_bg,
                              font=nf, anchor='w', padx=2, width=7)
                 v.pack(side='left'); self._rgb_targets.append(v); return v
             self.lbl_up = net_row('▲', self.COLORS['up'])
             self.lbl_dn = net_row('▼', self.COLORS['dn'])
+            self.spark_net = spark(f)
             self._tip_cells.append((f, 'net', None))
         def b_disk():
             f = new_cell(); icon('disk.png', f)
-            dfr = tk.Frame(f, bg=self.bg); dfr.pack(side='left', padx=2)
+            dfr = tk.Frame(f, bg=cell_bg); dfr.pack(side='left', padx=2)
             def disk_row(arrow, color):
-                row = tk.Frame(dfr, bg=self.bg); row.pack(side='top', anchor='w')
-                tk.Label(row, text=arrow, fg=color, bg=self.bg, font=nf, padx=0).pack(side='left')
+                row = tk.Frame(dfr, bg=cell_bg); row.pack(side='top', anchor='w')
+                tk.Label(row, text=arrow, fg=color, bg=cell_bg, font=nf, padx=0).pack(side='left')
                 # natural width to avoid showing the bare taskbar through
-                v = tk.Label(row, text=' 0 K', fg=valcol, bg=self.bg,
+                v = tk.Label(row, text=' 0 K',
+                             fg=(MCOL['disk'] if glass else valcol), bg=cell_bg,
                              font=nf, anchor='w', padx=2)
                 v.pack(side='left'); self._rgb_targets.append(v); return v
             self.lbl_disk_r = disk_row('R', self.COLORS['dn'])
@@ -12041,49 +12142,56 @@ class Widget:
             # per-drive space % cells (e.g. C: 60%) live with the disk cell
             for drive in self.cfg.get('disks', []):
                 fd = new_cell(); icon('disk.png', fd)
-                lbl = tk.Label(fd, text=f'{drive[0]} ..', fg=valcol, bg=self.bg,
+                lbl = tk.Label(fd, text=f'{drive[0]} ..', fg=valcol, bg=cell_bg,
                                font=nf if stacked else vf, width=6, anchor='w', padx=2)
                 lbl.pack(side='left'); self._rgb_targets.append(lbl)
                 self._disk_lbls[drive] = lbl
                 self._tip_cells.append((fd, 'diskspace', drive))
         def b_wifi():
             # stacked: band on top (2.4 / 5 / 6 GHz), signal % below
-            f, self.lbl_wifi, self.lbl_wifi_top = stat('net_wifi.png', sw if stacked else 4, stacked)
+            f, self.lbl_wifi, self.lbl_wifi_top = stat(
+                'net_wifi.png', sw if stacked else 4, stacked,
+                name='WIFI', color=MCOL['wifi'])
             self._tip_cells.append((f, 'wifi', None))
         def b_batt():
             if not self._has_batt: return
             # battery shows just "%" (no second metric like CPU's GHz), so it
             # gets no top line — a single centered row, unlike the two-row
             # stat() cells, since there's nothing to put above it
-            f, self.lbl_batt, _ = stat('battery.png', sw if stacked else 5, False)
+            f, self.lbl_batt, _ = stat('battery.png', sw if stacked else 5, False,
+                                       name='BAT', color=MCOL['batt'])
             self._tip_cells.append((f, 'batt', None))
         def b_power():
             f = new_cell()
-            tk.Label(f, text='⚡', fg='#ffd64a', bg=self.bg,
+            tk.Label(f, text='⚡', fg='#ffd64a', bg=cell_bg,
                      font=('Segoe UI', big), padx=2).pack(side='left')
             if stacked:
-                col = tk.Frame(f, bg=self.bg); col.pack(side='left', padx=(0, 2))
+                col = tk.Frame(f, bg=cell_bg); col.pack(side='left', padx=(0, 2))
                 # natural width — no extra transparent space showing the bar
                 # fixed width: "{watts} W" swings 3↔5 chars each tick → lock it
                 # (like the net cell) so the bar never resizes / flashes black
-                self.lbl_power_top = tk.Label(col, text='', fg=valcol, bg=self.bg,
+                self.lbl_power_top = tk.Label(col, text='', fg=(MCOL['power'] if glass else valcol),
+                                              bg=cell_bg,
                                               font=nf, anchor='w', padx=0, width=5)
                 self.lbl_power_top.pack(side='top', anchor='w'); self._rgb_targets.append(self.lbl_power_top)
-                self.lbl_power = tk.Label(col, text='', fg=valcol, bg=self.bg,
+                self.lbl_power = tk.Label(col, text='', fg=(MCOL['power'] if glass else valcol),
+                                              bg=cell_bg,
                                           font=nf, anchor='w', padx=0)
                 self.lbl_power.pack(side='top', anchor='w'); self._rgb_targets.append(self.lbl_power)
             else:
                 self.lbl_power_top = None
-                self.lbl_power = tk.Label(f, text='', fg=valcol, bg=self.bg,
+                self.lbl_power = tk.Label(f, text='', fg=(MCOL['power'] if glass else valcol),
+                                              bg=cell_bg,
                                           font=vf, anchor='w', padx=2, width=5)
                 self.lbl_power.pack(side='left'); self._rgb_targets.append(self.lbl_power)
             self._tip_cells.append((f, 'power', None))
         def b_weather():
             f = new_cell()
             self.lbl_wx_icon = tk.Label(f, image=self._wx_icons.get('wx_cloudy'),
-                                        bg=self.bg, bd=0)
+                                        bg=cell_bg, bd=0)
             self.lbl_wx_icon.pack(side='left', padx=(4, 1))
-            self.lbl_wx = tk.Label(f, text='', fg=valcol, bg=self.bg,
+            self.lbl_wx = tk.Label(f, text='', fg=(MCOL['weather'] if glass else valcol),
+                                   bg=cell_bg,
                                    font=(vf if not stacked else nf), width=5, anchor='w', padx=2)
             self.lbl_wx.pack(side='left'); self._rgb_targets.append(self.lbl_wx)
             self._tip_cells.append((f, 'weather', None))
@@ -12109,13 +12217,48 @@ class Widget:
             except Exception as _swallowed:
                 _note('Widget._build_ui', _swallowed)
 
-        # place cells according to orientation (no separators; tight spacing
-        # to save taskbar room — just a small gap between cells)
+        # place cells according to orientation (classic: no separators,
+        # tight spacing to save taskbar room; glass: hairline separators
+        # inside the pill)
         for i, f in enumerate(cells):
+            if glass and i:
+                if vertical:
+                    tk.Frame(inner, bg=line_col, height=1).pack(
+                        side='top', fill='x', padx=6, pady=3)
+                else:
+                    tk.Frame(inner, bg=line_col, width=1).pack(
+                        side='left', fill='y', padx=4, pady=5)
             if vertical:
                 f.pack(side='top', anchor='w')
             else:
-                f.pack(side='left', padx=(0 if i == 0 else 7, 0))
+                f.pack(side='left', padx=(0 if glass or i == 0 else 7, 0))
+
+        if glass:
+            # hover highlight per cell (tooltips bind afterwards with
+            # add='+', drag/right-click are unaffected)
+            def _set_cell_bg(frame, bg):
+                try:
+                    frame.config(bg=bg)
+                    for w in self._all_widgets(frame):
+                        try: w.config(bg=bg)
+                        except Exception: pass
+                except Exception as _swallowed:
+                    _note('Widget._build_ui._set_cell_bg', _swallowed)
+            for f in cells:
+                def _enter(_e, fr=f):
+                    _set_cell_bg(fr, hover_bg)
+                def _leave(_e, fr=f):
+                    try:
+                        x, y = fr.winfo_pointerxy()
+                        inside = (fr.winfo_rootx() <= x < fr.winfo_rootx() + fr.winfo_width()
+                                  and fr.winfo_rooty() <= y < fr.winfo_rooty() + fr.winfo_height())
+                    except Exception:
+                        inside = False
+                    if not inside:
+                        _set_cell_bg(fr, panel)
+                for w in self._all_widgets(f):
+                    w.bind('<Enter>', _enter, add='+')
+                    w.bind('<Leave>', _leave, add='+')
 
         # hover tooltips with details
         if self.cfg.get('tooltips'):
@@ -12127,12 +12270,19 @@ class Widget:
             self._bind_events()
 
     # ── colors ─────────────────────────────────────────────────────────
-    def _load_color(self, p):
+    # glass metric colours (also used for the sparklines)
+    GLASS_COLORS = {'cpu': '#58a6ff', 'ram': '#3fb950', 'gpu': '#bc8cff',
+                    'net': '#ffa657'}
+
+    def _load_color(self, p, base=None):
         if self.cfg.get('theme') == 'rgb':
             return self._rgb_color        # animation owns the color
         if p >= 85: return '#f85149'
         if p >= 70: return '#ff7b72'
         if p >= 50: return '#ffa657'
+        # glass: calm state keeps the metric's own colour
+        if base and getattr(self, '_glass', False):
+            return base
         return self.theme['val']
 
     def _spark_color(self):
@@ -12140,19 +12290,43 @@ class Widget:
             return self._rgb_color
         return self.theme['spark']
 
-    def _draw_spark(self, canvas, hist):
+    def _draw_spark(self, canvas, hist, color=None, normalize=False):
         if not canvas: return
         canvas.delete('all')
         if len(hist) < 2: return
+        glass = getattr(self, '_glass', False)
+        vals = list(hist)[-20:] if glass else list(hist)
+        if len(vals) < 2: return
         w = int(canvas['width']); h = int(canvas['height'])
-        step = w / max(1, hist.maxlen - 1)
+        # throughput has no natural 0-100 scale: normalise to the window max
+        top = max(vals) if normalize else 100.0
+        if top <= 0:
+            top = 1.0
+        step = w / max(1, (20 if glass else hist.maxlen) - 1)
         pts = []
-        for i, v in enumerate(hist):
+        for i, v in enumerate(vals):
             x = i * step
-            y = h - 1 - (v / 100.0) * (h - 2)
+            y = h - 1 - (min(v, top) / top) * (h - 2)
             pts.append((x, y))
         flat = [c for p in pts for c in p]
-        canvas.create_line(*flat, fill=self._spark_color(), width=2, smooth=True)
+        col = color or self._spark_color()
+        if self.cfg.get('theme') == 'rgb':
+            col = self._rgb_color
+        elif glass and not normalize and vals[-1] >= 85:
+            col = '#f85149'               # over the limit: red, like the value
+        if glass:
+            # soft fill under the line: metric colour blended into the panel
+            try:
+                panel = CUST_THEME['panel']
+                mix = '#' + ''.join(
+                    f'{int(int(col[i:i+2], 16) * 0.28 + int(panel[i:i+2], 16) * 0.72):02x}'
+                    for i in (1, 3, 5))
+                canvas.create_polygon(
+                    flat + [pts[-1][0], h - 1, pts[0][0], h - 1],
+                    fill=mix, outline='')
+            except Exception as _swallowed:
+                _note('Widget._draw_spark', _swallowed)
+        canvas.create_line(*flat, fill=col, width=2, smooth=True)
 
     # ── RGB animation (gaming theme) ───────────────────────────────────
     def _animate(self):
@@ -12171,6 +12345,11 @@ class Widget:
                     except Exception as _swallowed: _note('Widget._animate', _swallowed)
                 if self.spark_cpu: self._draw_spark(self.spark_cpu, self._hist['cpu'])
                 if self.spark_ram: self._draw_spark(self.spark_ram, self._hist['ram'])
+                if getattr(self, 'spark_gpu', None):
+                    self._draw_spark(self.spark_gpu, self._hist['gpu'])
+                if getattr(self, 'spark_net', None):
+                    self._draw_spark(self.spark_net, self._hist['net'],
+                                     normalize=True)
                 delay = 60
             else:
                 delay = 400
@@ -12816,9 +12995,14 @@ class Widget:
             if ghz is None:
                 ghz = self._slow.cpu_freq_ghz  # pre-fetched by _SlowPoller
             if self.lbl_cpu_top is not None:
-                # stacked: GHz on top, % below
-                self.lbl_cpu_top.config(text=(f'{ghz:.1f} GHz' if ghz else ''))
-                self.lbl_cpu.config(text=f'{cpu:3.0f}%', fg=self._load_color(cpu))
+                # stacked: GHz on top, % below (glass: name + short detail)
+                if getattr(self, '_glass', False):
+                    self.lbl_cpu_top.config(
+                        text=(f'CPU {ghz:.1f}G' if ghz else 'CPU'))
+                else:
+                    self.lbl_cpu_top.config(text=(f'{ghz:.1f} GHz' if ghz else ''))
+                self.lbl_cpu.config(text=f'{cpu:3.0f}%',
+                                    fg=self._load_color(cpu, self.GLASS_COLORS['cpu']))
             else:
                 # single row: show the row the user picked (percent or detail)
                 if self.cfg.get('single_row_mode') == 'detail' and ghz:
@@ -12827,8 +13011,10 @@ class Widget:
                     txt = f'{cpu:3.0f}%'
                     if self.cfg.get('cpu_freq') and ghz:
                         txt += f' {ghz:.1f}G'
-                self.lbl_cpu.config(text=txt, fg=self._load_color(cpu))
-            self._draw_spark(self.spark_cpu, self._hist['cpu'])
+                self.lbl_cpu.config(text=txt,
+                                    fg=self._load_color(cpu, self.GLASS_COLORS['cpu']))
+            self._draw_spark(self.spark_cpu, self._hist['cpu'],
+                             color=self.GLASS_COLORS['cpu'] if getattr(self, '_glass', False) else None)
         if self.lbl_ram:
             vm = psutil.virtual_memory()
             ram = vm.percent
@@ -12838,8 +13024,12 @@ class Widget:
                               f'{ram:.0f}%')
             used_gb = vm.used / 1073741824
             if self.lbl_ram_top is not None:
-                self.lbl_ram_top.config(text=self._used_total(used_gb, vm.total / 1073741824))
-                self.lbl_ram.config(text=f'{ram:3.0f}%', fg=self._load_color(ram))
+                if getattr(self, '_glass', False):
+                    self.lbl_ram_top.config(text=f'RAM {used_gb:.1f}G')
+                else:
+                    self.lbl_ram_top.config(text=self._used_total(used_gb, vm.total / 1073741824))
+                self.lbl_ram.config(text=f'{ram:3.0f}%',
+                                    fg=self._load_color(ram, self.GLASS_COLORS['ram']))
             else:
                 if self.cfg.get('single_row_mode') == 'detail':
                     txt = self._used_total(used_gb, vm.total / 1073741824)
@@ -12847,8 +13037,10 @@ class Widget:
                     txt = f'{ram:3.0f}%'
                     if self.cfg.get('ram_gb'):
                         txt += f' {used_gb:.1f}G'
-                self.lbl_ram.config(text=txt, fg=self._load_color(ram))
-            self._draw_spark(self.spark_ram, self._hist['ram'])
+                self.lbl_ram.config(text=txt,
+                                    fg=self._load_color(ram, self.GLASS_COLORS['ram']))
+            self._draw_spark(self.spark_ram, self._hist['ram'],
+                             color=self.GLASS_COLORS['ram'] if getattr(self, '_glass', False) else None)
         if self.lbl_up:
             # sampled on the NetSampler thread (the OS call is ~5 ms)
             up_bps, dn_bps = self._net.up_bps, self._net.dn_bps
@@ -12856,6 +13048,9 @@ class Widget:
             # monospaced, fixed-width=7 net cells never resize → no black strip
             self.lbl_up.config(text=f'{self._fmt_rate(up_bps):>7}')
             self.lbl_dn.config(text=f'{self._fmt_rate(dn_bps):>7}')
+            self._hist['net'].append(up_bps + dn_bps)
+            self._draw_spark(getattr(self, 'spark_net', None), self._hist['net'],
+                             color=self.GLASS_COLORS['net'], normalize=True)
             # swap the cell icon when the connection type changes (Wi-Fi ⇄ cable)
             kind = getattr(self._slow, 'net_kind', None)
             if (self.lbl_net_icon is not None and self._net_icon_imgs
@@ -12911,17 +13106,26 @@ class Widget:
             if sig is None:
                 self.lbl_wifi.config(text=' —', fg=self.theme['val'])
                 if self.lbl_wifi_top is not None:
-                    self.lbl_wifi_top.config(text='')
+                    self.lbl_wifi_top.config(
+                        text=('WIFI' if getattr(self, '_glass', False) else ''))
             else:
-                col = ('#f85149' if sig < 30 else ('#ffa657' if sig < 60 else self.theme['val']))
+                col = ('#f85149' if sig < 30 else ('#ffa657' if sig < 60 else
+                       ('#58a6ff' if getattr(self, '_glass', False)
+                        else self.theme['val'])))
                 self.lbl_wifi.config(text=f'{sig:3d}%', fg=col)
                 if self.lbl_wifi_top is not None:
-                    self.lbl_wifi_top.config(text=wi.get('band') or 'Wi-Fi')
+                    band = wi.get('band') or 'Wi-Fi'
+                    self.lbl_wifi_top.config(
+                        text=(f"WIFI {band.replace(' GHz', 'G')}"
+                              if getattr(self, '_glass', False)
+                              else band))
         if self.lbl_batt:
             b = self._slow.battery  # pre-fetched by _SlowPoller
             if b is not None:
                 pct = int(b.percent)
-                col = '#f85149' if pct <= 15 else ('#ffa657' if pct <= 30 else self.theme['val'])
+                col = '#f85149' if pct <= 15 else ('#ffa657' if pct <= 30 else
+                       ('#3fb950' if getattr(self, '_glass', False)
+                        else self.theme['val']))
                 plug = '⚡' if b.power_plugged else ''
                 self.lbl_batt.config(text=f'{plug}{pct}%', fg=col)
                 if b.power_plugged:
@@ -12932,20 +13136,30 @@ class Widget:
                                       f'{pct}%')
         if self.lbl_gpu:
             g = self._gpu
+            self._hist['gpu'].append(g if g is not None else 0.0)
+            self._draw_spark(getattr(self, 'spark_gpu', None), self._hist['gpu'],
+                             color=self.GLASS_COLORS['gpu'] if getattr(self, '_glass', False) else None)
             if (getattr(self, 'lbl_gpu_top', None) is None
                     and self.cfg.get('single_row_mode') == 'detail'
                     and self._gpu_mem is not None):
                 # single row in 'detail' mode → VRAM used/total
                 self.lbl_gpu.config(
                     text=self._used_total(self._gpu_mem, self._vram_total),
-                    fg=self._load_color(g if g is not None else 0))
+                    fg=self._load_color(g if g is not None else 0,
+                                        self.GLASS_COLORS['gpu']))
             else:
                 self.lbl_gpu.config(text=(f'{g:3.0f}%' if g is not None else '  —'),
-                                    fg=self._load_color(g if g is not None else 0))
+                                    fg=self._load_color(g if g is not None else 0,
+                                        self.GLASS_COLORS['gpu']))
             if getattr(self, 'lbl_gpu_top', None) is not None:
-                self.lbl_gpu_top.config(
-                    text=(self._used_total(self._gpu_mem, self._vram_total)
-                          if self._gpu_mem is not None else ''))
+                if getattr(self, '_glass', False):
+                    self.lbl_gpu_top.config(
+                        text=(f'GPU {self._gpu_mem:.1f}G'
+                              if self._gpu_mem is not None else 'GPU'))
+                else:
+                    self.lbl_gpu_top.config(
+                        text=(self._used_total(self._gpu_mem, self._vram_total)
+                              if self._gpu_mem is not None else ''))
         if getattr(self, 'lbl_wx', None):
             w = self._weather
             _u = self.cfg.get('weather_unit', 'C')
