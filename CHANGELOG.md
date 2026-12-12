@@ -16,6 +16,18 @@ All notable changes to **PulseDeck** are documented here.
   Anyone who already switched the monitor off in Settings won't see it.
   The setting itself still lives in Settings → History → Connection.
 
+### Changed
+- **Confirmations that show what will be deleted.** Clear Temp and Empty
+  Recycle Bin now scan first and show how much space will be freed and how
+  many files are involved (counting up in the dialog), with a specific red
+  *Delete* / *Empty bin* button instead of a generic *Yes*, and an
+  "cannot be undone" warning. An empty Recycle Bin disables the button.
+  Every confirmation dialog got the same treatment — icon, pill buttons,
+  Esc cancels, and Enter never confirms, so the safe choice is the
+  default. Non-destructive confirmations (restart Explorer, hibernate,
+  context menu) use a blue button instead of red. The deletion logic
+  itself is unchanged.
+
 ---
 
 ## [2.15.0] — 2026-11-23 — *Is it the internet, or is it me?*
