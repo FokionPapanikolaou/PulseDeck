@@ -13562,9 +13562,12 @@ class Widget:
         self._imgs = []
         # ── bar style: 'glass' (default) or 'classic' ──
         # Glass v2 is compact and, with transparent_bg on (the default),
-        # has NO panel at all: the cells float directly on the taskbar,
-        # their background being the adaptive chroma key (keyed out to
-        # transparent), separated by hairlines. Colours adapt to a light
+        # has NO panel at all: the cells float directly on the taskbar.
+        # Their background is one RGB step off the adaptive chroma key:
+        # visually identical to the taskbar, but NOT keyed out, so the
+        # whole cell surface receives mouse events (exact-key pixels are
+        # click-through on Windows, which made hover fire only over the
+        # glyphs/sparkline). No separators between cells. Colours adapt to a light
         # taskbar (darker metric/muted tones) so nothing washes out.
         # With transparency off, glass sits in the dark pill panel with
         # the configured opacity instead. Icons matte onto whatever the
@@ -13587,7 +13590,16 @@ class Widget:
                 f'{round(int(c1[i:i+2], 16) * (1 - t) + int(c2[i:i+2], 16) * t):02x}'
                 for i in (1, 3, 5))
         if glass_clear:
-            cell_bg = self.bg
+            # Hit background: one blue step away from the chroma key.
+            # The key itself is the sampled taskbar colour nudged +1, so
+            # stepping back lands on (or beside) the real taskbar colour —
+            # invisible, but opaque to the mouse over the full cell.
+            if _key.startswith('#') and len(_key) == 7:
+                _b = int(_key[5:7], 16)
+                _b = _b - 1 if _b > 0 else 1
+                cell_bg = f'{_key[:5]}{_b:02x}'
+            else:
+                cell_bg = self.bg
             muted = '#44546e' if light_tb else CUST_THEME['muted']
             line_col = (_blend(_key, '#44546e', 0.45) if light_tb
                         else _blend(_key, '#8a9cba', 0.4))
@@ -13723,7 +13735,10 @@ class Widget:
 
         cells = []
         def new_cell():
-            f = tk.Frame(inner, bg=cell_bg)
+            # glass: internal padding is part of the cell (and its hover
+            # hit area) — spacing comes from this, not separators
+            f = tk.Frame(inner, bg=cell_bg,
+                         padx=5 if glass else 0, pady=2 if glass else 0)
             cells.append(f)
             return f
 
@@ -13966,25 +13981,28 @@ class Widget:
             self._pomo_cell = f
             self._pomo_paint()
 
-        # place cells according to orientation (classic: no separators,
-        # tight spacing to save taskbar room; glass: hairline separators
-        # inside the pill)
+        # place cells according to orientation (no separators in either
+        # style; glass cells stretch to the full bar height/width so the
+        # hover hit area has no dead zones above/below shorter cells)
         for i, f in enumerate(cells):
-            if glass and i:
-                if vertical:
-                    tk.Frame(inner, bg=line_col, height=1).pack(
-                        side='top', fill='x', padx=6, pady=3)
-                else:
-                    tk.Frame(inner, bg=line_col, width=1).pack(
-                        side='left', fill='y', padx=3, pady=4)
             if vertical:
-                f.pack(side='top', anchor='w')
+                if glass:
+                    f.pack(side='top', anchor='w', fill='x')
+                else:
+                    f.pack(side='top', anchor='w')
+            elif glass:
+                f.pack(side='left', fill='y')
             else:
-                f.pack(side='left', padx=(0 if glass or i == 0 else 7, 0))
+                f.pack(side='left', padx=(0 if i == 0 else 7, 0))
 
         if glass:
-            # hover highlight per cell (tooltips bind afterwards with
-            # add='+', drag/right-click are unaffected)
+            # hover highlight per cell: bound on the frame AND every
+            # child, and the cell background is opaque to the mouse
+            # (see hit background above), so the full cell — padding,
+            # labels, sparkline — triggers it with no dead zones.
+            # Leave only un-highlights once the pointer is truly outside
+            # the frame, so moving between children never flickers.
+            # (tooltips bind afterwards with add='+', drag unaffected)
             def _set_cell_bg(frame, bg):
                 try:
                     frame.config(bg=bg)
@@ -14004,7 +14022,7 @@ class Widget:
                     except Exception:
                         inside = False
                     if not inside:
-                        _set_cell_bg(fr, cell_bg)   # transparent key in glass-clear
+                        _set_cell_bg(fr, cell_bg)   # invisible hit bg in glass-clear
                 for w in self._all_widgets(f):
                     w.bind('<Enter>', _enter, add='+')
                     w.bind('<Leave>', _leave, add='+')
@@ -14446,6 +14464,20 @@ class Widget:
             return f'{used:.0f}/{total:.0f}'
         return f'{used:.1f}/{total:.0f}'
 
+    @staticmethod
+    def _glass_used_total(used, total, decimals=0):
+        """Glass label 'used/total' GB: RAM '9/18', VRAM '1.2/8'.
+
+        The total keeps one decimal only when it is not (near-)whole —
+        '15.9' stays truthful instead of rounding up to a size the
+        machine does not have. No total known -> used only, with unit."""
+        def fmt(v, d):
+            s = f'{v:.{d}f}'
+            return s[:-2] if s.endswith('.0') else s
+        if not total or total <= 0:
+            return f'{used:.{decimals}f} GB'
+        return f'{fmt(used, decimals)}/{fmt(total, 1)}'
+
     def _tip_content(self, kind, extra):
         GREEN='#3fb950'; ORANGE='#ffa657'; BLUE='#58a6ff'; PURPLE='#a371f7'; RED='#f85149'
         tp = self.tip
@@ -14795,7 +14827,9 @@ class Widget:
             used_gb = vm.used / 1073741824
             if self.lbl_ram_top is not None:
                 if getattr(self, '_glass', False):
-                    self.lbl_ram_top.config(text=f'RAM · {used_gb:.1f} GB')
+                    self.lbl_ram_top.config(
+                        text='RAM · ' + self._glass_used_total(
+                            used_gb, vm.total / 1073741824))
                 else:
                     self.lbl_ram_top.config(text=self._used_total(used_gb, vm.total / 1073741824))
                 self.lbl_ram.config(text=f'{ram:3.0f}%',
@@ -14924,7 +14958,8 @@ class Widget:
             if getattr(self, 'lbl_gpu_top', None) is not None:
                 if getattr(self, '_glass', False):
                     self.lbl_gpu_top.config(
-                        text=(f'GPU · {self._gpu_mem:.1f} GB'
+                        text=('GPU · ' + self._glass_used_total(
+                                  self._gpu_mem, self._vram_total, decimals=1)
                               if self._gpu_mem is not None else 'GPU'))
                 else:
                     self.lbl_gpu_top.config(
