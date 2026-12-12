@@ -40,7 +40,15 @@ will be freed before you agree.
   normalized to the same optical size (~36-42px, cropped to its real
   content with a safety margin, centred in its column) so none render
   tiny or clipped, with clearer glyphs where the original was small
-  (Appearance 🎨, Network 🌐, Disk 💾, Power ⚡).
+  (Appearance 🎨, Network 🌐, Disk 💾, Power ⚡). A full icon audit
+  replaced every glyph the Windows emoji font renders grey/monochrome
+  (gear, wrench, trash, monitor, stopwatch, mouse) with colourful
+  equivalents or drawn Pillow icons — a blue-teal gear for General, a
+  green circuit-board for the motherboard (distinct from the monitor),
+  a red trash can in delete confirmations — and gave all 61 tools
+  unique colourful icons; page/panel headers, the About links,
+  confirmations and toasts now use the same colour-icon rendering
+  instead of monochrome text glyphs.
   Rows are compact — no tall gaps around icons. Brand badges in the
   System tab are now clean drawn logos (MSI red italic, AMD arrow,
   AOC red pill, NVIDIA eye, Intel, ASUS, Samsung, LG, Dell, HP,
