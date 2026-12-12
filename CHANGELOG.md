@@ -7,6 +7,19 @@ All notable changes to **PulseDeck** are documented here.
 ## [Unreleased]
 
 ### Added
+- **Tools tab: search, categories and favorites.** The Tools tab (53
+  tools) got its search box back — it filters as you type, matching the
+  tool name and its description, ignoring accents (typing "καδος" finds
+  "Κάδος"), with a clear button and Esc to reset. Category chips
+  (*All*, *Favorites*, then the seven categories) filter the list and
+  combine with the search. A star on every tool pins it to a *Favorites*
+  section at the top of the *All* view (saved in settings, not repeated
+  in its category). Each tool now shows its description under its name
+  in list view, and the tools that ask for confirmation first (Clear
+  Temp, Empty Recycle Bin, GPU reset, restart Explorer, hibernate,
+  classic context menu) carry an orange *confirmation* badge — panel
+  openers like DNS Boost and Speed Test are no longer colored as if
+  they were destructive. List/tiles layout works with all of the above.
 - **Connection monitor, explained once.** The first launch after updating
   shows a small card above the taskbar explaining the ping monitor (a tiny
   ping to 1.1.1.1 every 3 seconds, about 2 MB a day, results stay on this
