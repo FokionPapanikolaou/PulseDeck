@@ -31,7 +31,9 @@ will be freed before you agree.
   turn transparency off for a dark glass pill instead (the opacity
   setting is that dark background's opacity, and transparency/opacity
   changes in Settings now apply immediately). Settings sidebar entries
-  use one unified line-icon set.
+  use colourful rounded icon tiles with big bold white symbols, and
+  Tools list icons sit on high-contrast tiles so they never wash out
+  against the dark background.
   Prefer the old look? Settings → Appearance → Bar style → *Classic*
   brings back the icon-and-numbers bar exactly as before, including the
   opt-in mini graphs setting.
