@@ -670,6 +670,14 @@ TOOL_I18N = {
        'cf_yes':'Yes','cf_no':'Cancel',
        'cf_temp':'Delete temporary files? In-use files are skipped.',
        'cf_bin':'Empty the Recycle Bin? Its contents are permanently deleted.',
+       'cf_temp_title':'Delete temporary files?',
+       'cf_temp_body':'Temporary files (%TEMP%) will be deleted. Files currently in use are skipped automatically.',
+       'cf_bin_title':'Empty the Recycle Bin?',
+       'cf_bin_body':'The Recycle Bin on all drives will be emptied. Its contents are permanently deleted.',
+       'cf_delete':'Delete','cf_empty_bin':'Empty bin',
+       'cf_freed':'will be freed','cf_files':'files',
+       'cf_irreversible':'This cannot be undone.',
+       'cf_kbd':'Esc = Cancel · Enter does not delete','cf_scanning':'Scanning…',
        'tt_dns':'DNS cache flushed ✓','tt_temp':'Temp cleared — {n} freed ✓',
        'tt_bin':'Recycle Bin emptied ✓','tt_open':'Opening…'},
  'el':{'tools':'Εργαλεία','tools_sub':'Συντομεύσεις σε ενσωματωμένα εργαλεία των Windows',
@@ -686,6 +694,14 @@ TOOL_I18N = {
        'cf_yes':'Ναι','cf_no':'Άκυρο',
        'cf_temp':'Διαγραφή προσωρινών αρχείων; Τα αρχεία σε χρήση παραλείπονται.',
        'cf_bin':'Άδειασμα του Κάδου Ανακύκλωσης; Τα περιεχόμενα διαγράφονται οριστικά.',
+       'cf_temp_title':'Διαγραφή προσωρινών αρχείων;',
+       'cf_temp_body':'Θα διαγραφούν τα προσωρινά αρχεία (%TEMP%). Όσα χρησιμοποιούνται αυτή τη στιγμή παραλείπονται αυτόματα.',
+       'cf_bin_title':'Άδειασμα του Κάδου Ανακύκλωσης;',
+       'cf_bin_body':'Θα αδειάσει ο Κάδος σε όλους τους δίσκους. Τα περιεχόμενα διαγράφονται οριστικά.',
+       'cf_delete':'Διαγραφή','cf_empty_bin':'Άδειασμα κάδου',
+       'cf_freed':'θα ελευθερωθούν','cf_files':'αρχεία',
+       'cf_irreversible':'Δεν αναιρείται.',
+       'cf_kbd':'Esc = Άκυρο · το Enter δεν διαγράφει','cf_scanning':'Σκανάρισμα…',
        'tt_dns':'Η μνήμη DNS καθαρίστηκε ✓','tt_temp':'Καθαρίστηκαν τα Temp — {n} ✓',
        'tt_bin':'Ο Κάδος άδειασε ✓','tt_open':'Άνοιγμα…'},
  'es':{'tools':'Herramientas','tools_sub':'Accesos directos a herramientas de Windows',
@@ -702,6 +718,14 @@ TOOL_I18N = {
        'cf_yes':'Sí','cf_no':'Cancelar',
        'cf_temp':'¿Eliminar archivos temporales? Se omiten los archivos en uso.',
        'cf_bin':'¿Vaciar la papelera? Su contenido se elimina permanentemente.',
+       'cf_temp_title':'¿Eliminar archivos temporales?',
+       'cf_temp_body':'Se eliminarán los archivos temporales (%TEMP%). Los que estén en uso se omiten automáticamente.',
+       'cf_bin_title':'¿Vaciar la papelera?',
+       'cf_bin_body':'Se vaciará la papelera en todas las unidades. Su contenido se elimina permanentemente.',
+       'cf_delete':'Eliminar','cf_empty_bin':'Vaciar papelera',
+       'cf_freed':'se liberarán','cf_files':'archivos',
+       'cf_irreversible':'No se puede deshacer.',
+       'cf_kbd':'Esc = Cancelar · Enter no elimina','cf_scanning':'Analizando…',
        'tt_dns':'Caché DNS vaciada ✓','tt_temp':'Temp limpiado — {n} ✓',
        'tt_bin':'Papelera vaciada ✓','tt_open':'Abriendo…'},
  'de':{'tools':'Werkzeuge','tools_sub':'Verknüpfungen zu integrierten Windows-Tools',
@@ -718,6 +742,14 @@ TOOL_I18N = {
        'cf_yes':'Ja','cf_no':'Abbrechen',
        'cf_temp':'Temporäre Dateien löschen? Dateien in Verwendung werden übersprungen.',
        'cf_bin':'Papierkorb leeren? Der Inhalt wird endgültig gelöscht.',
+       'cf_temp_title':'Temporäre Dateien löschen?',
+       'cf_temp_body':'Temporäre Dateien (%TEMP%) werden gelöscht. Dateien in Verwendung werden automatisch übersprungen.',
+       'cf_bin_title':'Papierkorb leeren?',
+       'cf_bin_body':'Der Papierkorb auf allen Laufwerken wird geleert. Sein Inhalt wird endgültig gelöscht.',
+       'cf_delete':'Löschen','cf_empty_bin':'Papierkorb leeren',
+       'cf_freed':'werden frei','cf_files':'Dateien',
+       'cf_irreversible':'Das kann nicht rückgängig gemacht werden.',
+       'cf_kbd':'Esc = Abbrechen · Enter löscht nicht','cf_scanning':'Wird geprüft…',
        'tt_dns':'DNS-Cache geleert ✓','tt_temp':'Temp geleert — {n} ✓',
        'tt_bin':'Papierkorb geleert ✓','tt_open':'Wird geöffnet…'},
  'fr':{'tools':'Outils','tools_sub':'Raccourcis vers les outils intégrés de Windows',
@@ -734,6 +766,14 @@ TOOL_I18N = {
        'cf_yes':'Oui','cf_no':'Annuler',
        'cf_temp':'Supprimer les fichiers temporaires ? Les fichiers en cours d’utilisation sont ignorés.',
        'cf_bin':'Vider la corbeille ? Son contenu est supprimé définitivement.',
+       'cf_temp_title':'Supprimer les fichiers temporaires ?',
+       'cf_temp_body':'Les fichiers temporaires (%TEMP%) seront supprimés. Ceux en cours d’utilisation sont ignorés automatiquement.',
+       'cf_bin_title':'Vider la corbeille ?',
+       'cf_bin_body':'La corbeille de tous les lecteurs sera vidée. Son contenu est supprimé définitivement.',
+       'cf_delete':'Supprimer','cf_empty_bin':'Vider la corbeille',
+       'cf_freed':'seront libérés','cf_files':'fichiers',
+       'cf_irreversible':'Action irréversible.',
+       'cf_kbd':'Échap = Annuler · Entrée ne supprime pas','cf_scanning':'Analyse…',
        'tt_dns':'Cache DNS vidé ✓','tt_temp':'Temp nettoyé — {n} ✓',
        'tt_bin':'Corbeille vidée ✓','tt_open':'Ouverture…'},
  'it':{'tools':'Strumenti','tools_sub':'Scorciatoie agli strumenti integrati di Windows',
@@ -750,6 +790,14 @@ TOOL_I18N = {
        'cf_yes':'Sì','cf_no':'Annulla',
        'cf_temp':'Eliminare i file temporanei? I file in uso vengono ignorati.',
        'cf_bin':'Svuotare il cestino? Il contenuto viene eliminato definitivamente.',
+       'cf_temp_title':'Eliminare i file temporanei?',
+       'cf_temp_body':'I file temporanei (%TEMP%) verranno eliminati. Quelli in uso vengono ignorati automaticamente.',
+       'cf_bin_title':'Svuotare il cestino?',
+       'cf_bin_body':'Il cestino di tutte le unità verrà svuotato. Il contenuto viene eliminato definitivamente.',
+       'cf_delete':'Elimina','cf_empty_bin':'Svuota cestino',
+       'cf_freed':'verranno liberati','cf_files':'file',
+       'cf_irreversible':'Non è reversibile.',
+       'cf_kbd':'Esc = Annulla · Invio non elimina','cf_scanning':'Analisi…',
        'tt_dns':'Cache DNS svuotata ✓','tt_temp':'Temp pulito — {n} ✓',
        'tt_bin':'Cestino svuotato ✓','tt_open':'Apertura…'},
  'pt':{'tools':'Ferramentas','tools_sub':'Atalhos para ferramentas integradas do Windows',
@@ -766,6 +814,14 @@ TOOL_I18N = {
        'cf_yes':'Sim','cf_no':'Cancelar',
        'cf_temp':'Eliminar ficheiros temporários? Os ficheiros em uso são ignorados.',
        'cf_bin':'Esvaziar a reciclagem? O conteúdo é eliminado permanentemente.',
+       'cf_temp_title':'Eliminar ficheiros temporários?',
+       'cf_temp_body':'Os ficheiros temporários (%TEMP%) serão eliminados. Os que estiverem em uso são ignorados automaticamente.',
+       'cf_bin_title':'Esvaziar a reciclagem?',
+       'cf_bin_body':'A reciclagem de todas as unidades será esvaziada. O conteúdo é eliminado permanentemente.',
+       'cf_delete':'Eliminar','cf_empty_bin':'Esvaziar reciclagem',
+       'cf_freed':'serão libertados','cf_files':'ficheiros',
+       'cf_irreversible':'Não pode ser anulado.',
+       'cf_kbd':'Esc = Cancelar · Enter não elimina','cf_scanning':'A analisar…',
        'tt_dns':'Cache DNS limpa ✓','tt_temp':'Temp limpo — {n} ✓',
        'tt_bin':'Reciclagem esvaziada ✓','tt_open':'A abrir…'},
  'ru':{'tools':'Инструменты','tools_sub':'Ярлыки к встроенным средствам Windows',
@@ -782,6 +838,14 @@ TOOL_I18N = {
        'cf_yes':'Да','cf_no':'Отмена',
        'cf_temp':'Удалить временные файлы? Используемые файлы пропускаются.',
        'cf_bin':'Очистить корзину? Содержимое удаляется безвозвратно.',
+       'cf_temp_title':'Удалить временные файлы?',
+       'cf_temp_body':'Временные файлы (%TEMP%) будут удалены. Используемые файлы пропускаются автоматически.',
+       'cf_bin_title':'Очистить корзину?',
+       'cf_bin_body':'Корзина на всех дисках будет очищена. Содержимое удаляется безвозвратно.',
+       'cf_delete':'Удалить','cf_empty_bin':'Очистить корзину',
+       'cf_freed':'освободится','cf_files':'файлов',
+       'cf_irreversible':'Это нельзя отменить.',
+       'cf_kbd':'Esc = Отмена · Enter не удаляет','cf_scanning':'Сканирование…',
        'tt_dns':'Кэш DNS очищен ✓','tt_temp':'Temp очищен — {n} ✓',
        'tt_bin':'Корзина очищена ✓','tt_open':'Открытие…'},
 }
@@ -3730,6 +3794,65 @@ def action_empty_recyclebin():
     except Exception as _swallowed:
         _note('action_empty_recyclebin', _swallowed)
         return False
+
+def scan_temp():
+    """(bytes, files) a Clear Temp pass would roughly free, deleting
+    nothing. Mirrors action_clear_temp's scope: our own _MEIPASS folder and
+    folders a running program works from are left out entirely; individual
+    locked files still count, so this is an estimate, not a promise.
+    Returns None when there is no %TEMP% to scan. Runs on a worker thread."""
+    base = os.environ.get('TEMP') or os.environ.get('TMP')
+    if not base or not os.path.isdir(base):
+        return None
+    total = 0; count = 0
+    own = os.path.normcase(os.path.abspath(getattr(sys, '_MEIPASS', '') or ''))
+    try:
+        names = os.listdir(base)
+    except Exception as _swallowed:
+        _note('scan_temp', _swallowed)
+        return None
+    for name in names:
+        p = os.path.join(base, name)
+        try:
+            if os.path.isfile(p) or os.path.islink(p):
+                total += os.path.getsize(p); count += 1
+            elif os.path.isdir(p):
+                if os.path.normcase(os.path.abspath(p)) == own or _dir_in_use(p):
+                    continue
+                for root, _dirs, files in os.walk(p):
+                    for f in files:
+                        try:
+                            total += os.path.getsize(os.path.join(root, f))
+                            count += 1
+                        except Exception:
+                            pass
+        except Exception:
+            pass   # vanished / no access mid-scan: just leave it out
+    return total, count
+
+def scan_recyclebin():
+    """(bytes, items) in the Recycle Bin on all drives via
+    SHQueryRecycleBinW, or None if the query fails (the confirm dialog
+    then just shows '—' and works as before)."""
+    try:
+        class SHQUERYRBINFO(ctypes.Structure):
+            _fields_ = [('cbSize', ctypes.c_ulong),
+                        ('i64Size', ctypes.c_longlong),
+                        ('i64NumItems', ctypes.c_longlong)]
+        info = SHQUERYRBINFO()
+        info.cbSize = ctypes.sizeof(info)
+        hr = ctypes.windll.shell32.SHQueryRecycleBinW(None, ctypes.byref(info))
+        if hr != 0:                      # not S_OK
+            return None
+        return int(info.i64Size), int(info.i64NumItems)
+    except Exception as _swallowed:
+        _note('scan_recyclebin', _swallowed)
+        return None
+
+def _fmt_count(n, lang):
+    """File count with a thousands separator in the UI language's style."""
+    sep = {'en': ',', 'fr': ' ', 'ru': ' '}.get(lang, '.')
+    return f'{int(n):,}'.replace(',', sep)
 
 def _lnk_target_path(lnk_path):
     """Best-effort .lnk shortcut target extraction, stdlib-only (no pywin32).
@@ -7875,7 +7998,7 @@ class CustomizeWindow:
             if not n:
                 return
             msg = L.get('rn_confirm', 'Rename {n} file(s)?').replace('{n}', str(n))
-            self._confirm(msg, lambda: run_apply(plan))
+            self._confirm(msg, lambda: run_apply(plan), danger=True)
 
         def run_apply(plan):
             done, errors = apply_rename(state['folder'], plan)
@@ -9906,11 +10029,17 @@ class CustomizeWindow:
             action_flush_dns()
             self._tool_toast(L.get('tt_dns', 'DNS cache flushed'))
         elif target == 'clear_temp':
-            self._confirm(L.get('cf_temp', 'Delete temporary files?'),
-                          self._do_clear_temp)
+            self._confirm(L.get('cf_temp_body', L.get('cf_temp', 'Delete temporary files?')),
+                          self._do_clear_temp,
+                          title=L.get('cf_temp_title', 'Delete temporary files?'),
+                          yes_label=L.get('cf_delete', 'Delete'),
+                          stats=scan_temp, danger=True)
         elif target == 'empty_recyclebin':
-            self._confirm(L.get('cf_bin', 'Empty the Recycle Bin?'),
-                          self._do_empty_bin)
+            self._confirm(L.get('cf_bin_body', L.get('cf_bin', 'Empty the Recycle Bin?')),
+                          self._do_empty_bin,
+                          title=L.get('cf_bin_title', 'Empty the Recycle Bin?'),
+                          yes_label=L.get('cf_empty_bin', 'Empty bin'),
+                          stats=scan_recyclebin, danger=True)
         elif target == 'reset_gpu':
             self._confirm(L.get('cf_gpu', 'Reset the graphics driver?'),
                           self._do_gpu_reset)
@@ -10003,45 +10132,143 @@ class CustomizeWindow:
         t.start()
         _ui_pump(self._win, inbox, t.is_alive)
 
-    def _confirm(self, msg, on_yes):
-        """Small modal yes/cancel dialog centered over the Customize window."""
+    def _confirm(self, msg, on_yes, title=None, yes_label=None, stats=None,
+                 danger=False):
+        """Modal confirm dialog centered over the Customize window.
+
+        With `stats` (a callable returning (bytes, files) or None, run on a
+        worker thread) it first shows how much would be freed — Clear Temp
+        and Empty Recycle Bin — with a counting animation, an irreversible
+        warning and a specific red button. Every confirm gets the icon,
+        pill buttons and keyboard rules: Esc cancels, Enter never confirms
+        (the safe choice is the default)."""
         T = self.T; L = self.L
-        W = 380   # fixed width so the message wraps predictably
+        W = 400   # fixed width so the message wraps predictably
         dlg = tk.Toplevel(self._win); dlg.overrideredirect(True)
         dlg.configure(bg=T['panel'], highlightbackground=T['line'],
                       highlightthickness=1)
         try: dlg.attributes('-topmost', True)
         except Exception as _swallowed: _note('CustomizeWindow._confirm', _swallowed)
-        tk.Label(dlg, text=msg, fg=T['text'], bg=T['panel'], font=('Segoe UI', 10),
-                 wraplength=W - 44, justify='left').pack(
-                     anchor='w', padx=20, pady=(18, 14))
-        btns = tk.Frame(dlg, bg=T['panel']); btns.pack(fill='x', padx=20, pady=(0, 16))
+        state = {'enabled': True, 'closed': False}
         def _close():
+            if state['closed']:
+                return
+            state['closed'] = True
             try: dlg.grab_release()
             except Exception as _swallowed: _note('CustomizeWindow._confirm._close', _swallowed)
             try: dlg.destroy()
             except Exception as _swallowed: _note('CustomizeWindow._confirm._close', _swallowed)
+        # header: icon + title/body
+        head = tk.Frame(dlg, bg=T['panel']); head.pack(fill='x', padx=20, pady=(18, 0))
+        tk.Label(head, text='🗑' if danger else '⚠',
+                 fg=T['red'] if danger else T['orange'],
+                 bg='#2a1518' if danger else T['bg2'],
+                 font=('Segoe UI', 14), width=3, pady=6).pack(side='left', anchor='n')
+        texts = tk.Frame(head, bg=T['panel']); texts.pack(side='left', fill='x',
+                                                          expand=True, padx=(12, 0))
+        tk.Label(texts, text=title or msg, fg=T['text'], bg=T['panel'],
+                 font=('Segoe UI', 11, 'bold'), wraplength=W - 110,
+                 justify='left').pack(anchor='w')
+        if title:
+            tk.Label(texts, text=msg, fg=T['muted'], bg=T['panel'],
+                     font=('Segoe UI', 9), wraplength=W - 110,
+                     justify='left').pack(anchor='w', pady=(3, 0))
+        size_lbl = count_lbl = size_cap = None
+        if stats is not None:
+            row = tk.Frame(dlg, bg=T['panel']); row.pack(fill='x', padx=20, pady=(14, 0))
+            boxes = []
+            for caption in (L.get('cf_scanning', 'Scanning…'),
+                            L.get('cf_files', 'files')):
+                box = tk.Frame(row, bg=T['bg'], highlightbackground=T['line'],
+                               highlightthickness=1)
+                box.pack(side='left', fill='x', expand=True,
+                         padx=(0, 8) if not boxes else 0)
+                val = tk.Label(box, text='…', fg=T['text'], bg=T['bg'],
+                               font=('Segoe UI', 13, 'bold'))
+                val.pack(pady=(8, 0))
+                cap = tk.Label(box, text=caption, fg=T['muted'], bg=T['bg'],
+                               font=('Segoe UI', 8))
+                cap.pack(pady=(0, 8))
+                boxes.append((val, cap))
+            (size_lbl, size_cap), (count_lbl, _count_cap) = boxes
+            tk.Label(dlg, text='⚠  ' + L.get('cf_irreversible',
+                                              'This cannot be undone.'),
+                     fg=T['orange'], bg=T['panel'],
+                     font=('Segoe UI', 9)).pack(anchor='w', padx=20, pady=(10, 0))
+        # buttons: Cancel left, specific action right, equal widths, pills
+        btns = tk.Frame(dlg, bg=T['panel']); btns.pack(fill='x', padx=20, pady=(16, 4))
         no = tk.Label(btns, text=L.get('cf_no', 'Cancel'), fg=T['muted'], bg=T['bg2'],
-                      font=('Segoe UI', 10), padx=16, pady=6, cursor='hand2')
-        no.pack(side='right')
+                      font=('Segoe UI', 10), padx=16, pady=7, cursor='hand2')
+        no.pack(side='left', fill='x', expand=True, padx=(0, 8))
         no.bind('<Button-1>', lambda e: _close())
-        yes = tk.Label(btns, text=L.get('cf_yes', 'Yes'), fg='white', bg=T['red'],
-                       font=('Segoe UI', 10, 'bold'), padx=16, pady=6, cursor='hand2')
-        yes.pack(side='right', padx=(0, 8))
-        def _go(_e):
+        yes = tk.Label(btns, text=yes_label or L.get('cf_yes', 'Yes'), fg='white',
+                       bg='#da3633' if danger else '#1f6feb',
+                       font=('Segoe UI', 10, 'bold'), padx=16, pady=7, cursor='hand2')
+        yes.pack(side='left', fill='x', expand=True)
+        def _go(_e=None):
+            if not state['enabled']:
+                return
             _close()
             try: on_yes()
             except Exception as _swallowed: _note('CustomizeWindow._confirm._go', _swallowed)
         yes.bind('<Button-1>', _go)
+        if stats is not None:
+            tk.Label(dlg, text=L.get('cf_kbd', 'Esc = Cancel · Enter does not delete'),
+                     fg=T['muted'], bg=T['panel'],
+                     font=('Segoe UI', 8)).pack(pady=(4, 12))
+        else:
+            tk.Frame(dlg, bg=T['panel'], height=10).pack()
+        # keyboard: Esc cancels; Enter is swallowed, never confirms
+        dlg.bind('<Escape>', lambda e: _close())
+        dlg.bind('<Return>', lambda e: 'break')
+        dlg.bind('<KP_Enter>', lambda e: 'break')
         # height from content (width is fixed), then center over the window
         dlg.update_idletasks()
-        h_ = max(108, dlg.winfo_reqheight())
+        h_ = max(120, dlg.winfo_reqheight())
         px = self._win.winfo_rootx() + (self._win.winfo_width() - W) // 2
         py = self._win.winfo_rooty() + (self._win.winfo_height() - h_) // 2
         dlg.geometry(f'{W}x{h_}+{max(0, px)}+{max(0, py)}')
         dlg.lift(); dlg.update()
         try: dlg.grab_set()
         except Exception as _swallowed: _note('CustomizeWindow._confirm', _swallowed)
+        try: dlg.focus_force()
+        except Exception as _swallowed: _note('CustomizeWindow._confirm', _swallowed)
+        if stats is not None:
+            # scan off the UI thread; the dialog stays usable (Cancel works,
+            # and the action button too — the scan is only information,
+            # except an empty result disables it: nothing to delete).
+            inbox = queue.SimpleQueue()
+            def _apply(result):
+                if state['closed'] or not dlg.winfo_exists():
+                    return
+                size_cap.config(text=L.get('cf_freed', 'will be freed'))
+                if not result:
+                    size_lbl.config(text='—'); count_lbl.config(text='—')
+                    return
+                total, count = result
+                if count == 0:
+                    state['enabled'] = False
+                    yes.config(fg=T['muted'], bg=T['bg2'], cursor='')
+                steps = 22
+                def _tick(i=1):
+                    if state['closed'] or not dlg.winfo_exists():
+                        return
+                    f = min(1.0, i / steps)
+                    size_lbl.config(text=_human_bytes(total * f))
+                    count_lbl.config(text=_fmt_count(round(count * f), self.lang))
+                    if f < 1.0:
+                        dlg.after(35, _tick, i + 1)
+                _tick()
+            def _bg():
+                try:
+                    result = stats()
+                except Exception as _swallowed:
+                    _note('CustomizeWindow._confirm.stats', _swallowed)
+                    result = None
+                inbox.put(lambda: _apply(result))
+            t = threading.Thread(target=_bg, daemon=True, name='ConfirmScan')
+            t.start()
+            _ui_pump(dlg, inbox, t.is_alive)
 
     # ── DNS Boost tab (v2.8): benchmark resolvers, no system changes ──
     def _tab_dns(self):
@@ -10244,7 +10471,7 @@ class CustomizeWindow:
                 _load()
             self._confirm(
                 L.get('startup_confirm', 'Remove "{}" from startup?').format(it['name']),
-                _go)
+                _go, danger=True)
 
         def _row(parent, it):
             row = tk.Frame(parent, bg=T['panel']); row.pack(fill='x', padx=10, pady=2)
