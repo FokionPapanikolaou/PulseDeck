@@ -7784,11 +7784,53 @@ def _pill_register(win):
 
 
 # ── Big colourful icons (v2.16): large emoji, no tiles ─────────────────
-# Segoe UI Emoji at ~20pt renders ~28-32px colour glyphs on Windows;
-# plain Segoe UI falls back to small monochrome outlines, which is why
-# the old icons looked washed out. GPU gets a drawn graphics card.
+# Tk text labels render Segoe UI Emoji as monochrome outlines, so each
+# emoji is rasterised to a colour image with Pillow + seguiemj.ttf
+# (embedded_color) and cached. GPU gets a drawn graphics card.
 _EMOJI_FONT = 'Segoe UI Emoji'
 _GPU_CARD_CACHE = {}
+_EMOJI_PHOTO_CACHE = {}
+
+def _emoji_photo(master, icon, px):
+    """Colour emoji image (~px square), supersampled, cached per
+    toplevel window. None if the colour font/Pillow is unavailable or
+    the glyph renders empty — callers fall back to a text label."""
+    try:
+        top = master.winfo_toplevel()
+    except Exception:
+        top = master
+    key = (str(top), icon, px)
+    if key in _EMOJI_PHOTO_CACHE:
+        return _EMOJI_PHOTO_CACHE[key]
+    img = None
+    try:
+        import os as _os
+        from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageTk
+        windir = _os.environ.get('WINDIR', r'C:\Windows')
+        font_path = _os.path.join(windir, 'Fonts', 'seguiemj.ttf')
+        s = 3                                   # supersample factor
+        font = ImageFont.truetype(font_path, px * s)
+        pad = 4 * s
+        canvas = Image.new('RGBA', (px * s + 2 * pad, px * s + 2 * pad),
+                           (0, 0, 0, 0))
+        d = ImageDraw.Draw(canvas)
+        d.text((pad + px * s // 2, pad + px * s // 2), icon, font=font,
+               embedded_color=True, anchor='mm')
+        if canvas.getchannel('A').getextrema()[1] == 0:
+            raise ValueError('empty glyph')
+        # soft drop shadow from the glyph silhouette
+        shadow = Image.new('RGBA', canvas.size, (0, 0, 0, 0))
+        alpha = canvas.getchannel('A').point(lambda a: a * 3 // 5)
+        shadow.paste((0, 0, 0), (0, 2 * s), alpha)
+        shadow = shadow.filter(ImageFilter.GaussianBlur(2 * s))
+        out = Image.alpha_composite(shadow, canvas)
+        out = out.resize((px + 8, px + 8), Image.LANCZOS)
+        img = ImageTk.PhotoImage(out, master=top)
+    except Exception as _swallowed:
+        _note('_emoji_photo', _swallowed)
+        img = None
+    _EMOJI_PHOTO_CACHE[key] = img
+    return img
 
 def _gpu_card_photo(master):
     """Drawn graphics-card icon (purple-blue card, fan, gold PCIe
@@ -7860,6 +7902,13 @@ def _big_icon(parent, icon, bg, size=20):
             lbl.image = img
             return lbl
         icon = '🎮'
+    px = max(24, round(size * 1.7))
+    img = _emoji_photo(parent, icon, px)
+    if img is not None:
+        lbl = tk.Label(parent, image=img, bg=bg, bd=0,
+                       width=px + 10, height=px + 8)
+        lbl.image = img
+        return lbl
     return tk.Label(parent, text=icon, bg=bg, fg='#ffffff',
                     font=(_EMOJI_FONT, size), width=2, bd=0)
 
@@ -8200,6 +8249,11 @@ class CustomizeWindow:
             'weather': '⛅', 'history': '🕰️', 'system': '🏠',
             'tools': '🧰', 'about': '💡',
         }
+        img = _emoji_photo(c, icons.get(tid, '•'), 34)
+        if img is not None:
+            c._nav_img = img
+            c.create_image(cx, cy, image=img)
+            return
         c.create_text(cx + 2, cy + 1, text=icons.get(tid, '•'),
                       fill='#000000', font=(_EMOJI_FONT, 20))
         c.create_text(cx, cy, text=icons.get(tid, '•'),
@@ -10906,8 +10960,8 @@ class CustomizeWindow:
         sbox = tk.Frame(sr, bg=T['panel'], highlightbackground=T['line'],
                         highlightthickness=1)
         sbox.pack(side='left', fill='x', expand=True)
-        tk.Label(sbox, text='🔎', bg=T['panel'], fg=T['muted'],
-                 font=(_EMOJI_FONT, 12)).pack(side='left', padx=(10, 2), pady=4)
+        _big_icon(sbox, '🔎', T['panel'], size=12).pack(
+            side='left', padx=(8, 0), pady=2)
         svar = tk.StringVar()
         sentry = tk.Entry(sbox, textvariable=svar, bg=T['panel'],
                           fg=T['muted'], insertbackground=T['text'],
@@ -10960,29 +11014,38 @@ class CustomizeWindow:
         _chips = {}
         def _style_chips():
             for key, b in _chips.items():
-                if key == _cat[0]:
-                    b.config(bg='#1f6feb', fg='white')
-                else:
-                    b.config(bg=T['panel'], fg=T['muted'])
+                bg = '#1f6feb' if key == _cat[0] else T['panel']
+                fg = 'white' if key == _cat[0] else T['muted']
+                b.config(bg=bg)
+                for ch in b.winfo_children():
+                    try: ch.config(bg=bg, fg=fg)
+                    except Exception: ch.config(bg=bg)
         def _set_cat(key):
             if _cat[0] == key:
                 return
             _cat[0] = key
             _style_chips(); _paint()
-        _chip_defs = [('all', L.get('tools_all', 'All')),
-                      ('favorites', '★ ' + L.get('tools_favorites', 'Favorites'))]
-        _chip_defs += [(ck, _ci + ' ' + L.get(ck, ck).split('&')[0].strip())
+        _chip_defs = [('all', L.get('tools_all', 'All'), None),
+                      ('favorites', L.get('tools_favorites', 'Favorites'), '⭐')]
+        _chip_defs += [(ck, L.get(ck, ck).split('&')[0].strip(), _ci)
                        for ck, _ci, _tools in TOOLS_CATALOG]
         _chip_rows = [tk.Frame(self._content, bg=T['bg']),
                       tk.Frame(self._content, bg=T['bg'])]
         _chip_rows[0].pack(side='top', fill='x', padx=24, pady=(8, 0))
         _chip_rows[1].pack(side='top', fill='x', padx=24, pady=(2, 2))
-        for _idx, (_key, _label) in enumerate(_chip_defs):
-            b = tk.Label(_chip_rows[0] if _idx < 6 else _chip_rows[1],
-                         text=_label, font=('Segoe UI', 9), padx=12, pady=4,
-                         bg=T['panel'], fg=T['muted'], cursor='hand2')
+        for _idx, (_key, _label, _cicon) in enumerate(_chip_defs):
+            b = tk.Frame(_chip_rows[0] if _idx < 6 else _chip_rows[1],
+                         bg=T['panel'], cursor='hand2')
             b.pack(side='left', padx=2, pady=1)
-            b.bind('<Button-1>', lambda e, k=_key: _set_cat(k))
+            if _cicon:
+                _big_icon(b, _cicon, T['panel'], size=11).pack(
+                    side='left', padx=(8, 0), pady=1)
+            tk.Label(b, text=_label, font=('Segoe UI', 9),
+                     padx=8 if _cicon else 12, pady=5,
+                     bg=T['panel'], fg=T['muted'],
+                     cursor='hand2').pack(side='left')
+            for _w in (b, *b.winfo_children()):
+                _w.bind('<Button-1>', lambda e, k=_key: _set_cat(k))
             _chips[_key] = b
         _style_chips()
         # scrollable body

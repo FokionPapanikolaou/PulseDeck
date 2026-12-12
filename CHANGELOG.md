@@ -34,8 +34,9 @@ will be freed before you agree.
   big, clean, colourful emoji with no tiles — Settings sidebar, Metrics
   rows, System section headers, category chips and all 61 tools in list
   and tile view (RAM is a memory ruler, GPU a drawn graphics card with
-  fan and gold PCIe contacts) — so nothing washes out against the dark
-  background.
+  fan and gold PCIe contacts) — rendered as colour images from the
+  Windows colour-emoji font, since Tk text glyphs come out monochrome,
+  so nothing washes out against the dark background.
   Prefer the old look? Settings → Appearance → Bar style → *Classic*
   brings back the icon-and-numbers bar exactly as before, including the
   opt-in mini graphs setting.
