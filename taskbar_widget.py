@@ -4004,6 +4004,7 @@ DEFAULTS = {
     'orientation': 'horizontal',  # horizontal | vertical
     'stacked':   True,    # label on top, value below (like the net rows)
     'transparent_bg': True,   # fully transparent background (chroma-key) + click-through
+    'glass_clear_migrated': False,  # one-time: glass starts transparent (v2.16)
     'follow_taskbar': True,  # always hide when taskbar hides (fullscreen apps)
     'on_taskbar': True,      # sit ON the taskbar band (vs floating just above it)
     'net_unit':  'bits',     # bits (Mbps) | bytes (MB/s)
@@ -4071,6 +4072,15 @@ def load_config():
             cfg.update(data)
     except (OSError, ValueError):
         pass
+    # One-time migration (v2.16): existing configs may carry
+    # transparent_bg=False / opacity=1.0 from the old opacity menu, which
+    # made the new glass bar come up with a dark box. Glass starts
+    # transparent after the update; the setting still toggles it back.
+    if not cfg.get('glass_clear_migrated'):
+        cfg['glass_clear_migrated'] = True
+        if cfg.get('bar_style', 'glass') == 'glass':
+            cfg['transparent_bg'] = True
+        save_config(cfg)
     return cfg
 
 def save_config(cfg):
@@ -8103,56 +8113,102 @@ class CustomizeWindow:
                     'imgconv', 'pomodoro', 'syscheck')
 
     def _draw_nav_icon(self, c, tid, cx, cy, fg):
-        """Unified 16px line icon for a sidebar entry — same stroke style
-        for all eight (the old mixed emoji rendered at different weights
-        and sizes). Drawn, so no new assets and the colour follows the
-        entry state (dark on the active cyan pill, muted/bright else)."""
+        """Coloured rounded tile (~32px, saturated gradient) with a big
+        bold white symbol filling ~70% of the tile, dark shadow for
+        contrast. Drawn, so no new assets."""
         import math
-        wdt = 2
-        def line(*pts):
-            c.create_line(*pts, fill=fg, width=wdt, capstyle='round',
-                          joinstyle='round')
-        def oval(x0, y0, x1, y1):
-            c.create_oval(x0, y0, x1, y1, outline=fg, width=wdt)
-        if tid == 'general':            # gear
-            oval(cx - 3.5, cy - 3.5, cx + 3.5, cy + 3.5)
-            for i in range(8):
-                a = i * math.pi / 4
-                line(cx + 5.5 * math.cos(a), cy + 5.5 * math.sin(a),
-                     cx + 8 * math.cos(a), cy + 8 * math.sin(a))
-        elif tid == 'metrics':          # bars
-            line(cx - 8, cy + 8, cx + 8, cy + 8)
-            for dx, hh in ((-5, 6), (0, 11), (5, 8)):
-                line(cx + dx, cy + 8, cx + dx, cy + 8 - hh)
-        elif tid == 'appearance':       # sliders
-            for dy, dx in ((-6, 2), (0, -3), (6, 4)):
-                line(cx - 8, cy + dy, cx + 8, cy + dy)
-                oval(cx + dx - 2.5, cy + dy - 2.5, cx + dx + 2.5, cy + dy + 2.5)
-        elif tid == 'weather':          # cloud
-            c.create_polygon(cx - 7, cy + 6, cx - 8, cy + 1, cx - 4, cy - 3,
-                             cx - 1, cy - 7, cx + 4, cy - 6, cx + 7, cy - 2,
-                             cx + 8, cy + 3, cx + 6, cy + 6,
-                             smooth=True, outline=fg, fill='', width=wdt)
-        elif tid == 'history':          # clock with back arrow
-            c.create_arc(cx - 8, cy - 8, cx + 8, cy + 8, start=40,
-                         extent=300, style='arc', outline=fg, width=wdt)
-            line(cx + 8, cy - 5, cx + 5, cy - 8, cx + 8, cy - 8)
-            line(cx, cy, cx, cy - 5)
-            line(cx, cy, cx + 4, cy + 2)
-        elif tid == 'system':           # monitor
-            c.create_rectangle(cx - 8, cy - 7, cx + 8, cy + 4,
-                               outline=fg, width=wdt)
-            line(cx, cy + 4, cx, cy + 8)
-            line(cx - 5, cy + 8, cx + 5, cy + 8)
-        elif tid == 'tools':            # wrench
-            c.create_arc(cx - 1, cy - 9, cx + 9, cy + 1, start=50,
-                         extent=270, style='arc', outline=fg, width=wdt)
-            line(cx + 3, cy - 2, cx - 6, cy + 7)
-            line(cx - 8, cy + 5, cx - 4, cy + 9)
-        elif tid == 'about':            # info
-            oval(cx - 8, cy - 8, cx + 8, cy + 8)
-            c.create_oval(cx - 1, cy - 5, cx + 1, cy - 3, fill=fg, outline=fg)
-            line(cx, cy - 1, cx, cy + 5)
+        TILES = {
+            'general':    ('#6b7280', '#1f2937'),
+            'metrics':    ('#22c55e', '#14532d'),
+            'appearance': ('#ec4899', '#6d28d9'),
+            'weather':    ('#0ea5e9', '#1e3a8a'),
+            'history':    ('#f97316', '#7c2d12'),
+            'system':     ('#475569', '#0f172a'),
+            'tools':      ('#ef4444', '#7f1d1d'),
+            'about':      ('#14b8a6', '#134e4a'),
+        }
+        top, bot = TILES.get(tid, ('#475569', '#0f172a'))
+        def blend(c1, c2, t):
+            return '#' + ''.join(
+                f'{round(int(c1[i:i+2], 16) * (1 - t) + int(c2[i:i+2], 16) * t):02x}'
+                for i in (1, 3, 5))
+        # gradient tile: horizontal bands, corners inset by radius
+        R, half = 9, 16
+        for row in range(-half, half):
+            dy = abs(row)
+            inset = 0
+            if dy > half - R:
+                inset = R - math.sqrt(max(0, R * R - (dy - (half - R)) ** 2))
+            c.create_line(cx - half + inset, cy + row + 0.5,
+                          cx + half - inset, cy + row + 0.5,
+                          fill=blend(top, bot, (row + half) / (2 * half)),
+                          width=1)
+        # symbol, scaled to fill the tile, shadow then white
+        S = 1.35
+        def P(x, y, dx=0, dy=0):
+            return (cx + (x - cx) * S + dx, cy + (y - cy) * S + dy)
+        def draw(col, dx=0, dy=0):
+            wdt = 3.2
+            def line(*pts):
+                pp = []
+                for i in range(0, len(pts), 2):
+                    pp += P(pts[i], pts[i + 1], dx, dy)
+                c.create_line(*pp, fill=col, width=wdt, capstyle='round',
+                              joinstyle='round')
+            def oval(x0, y0, x1, y1, fill=''):
+                a = P(x0, y0, dx, dy); b = P(x1, y1, dx, dy)
+                c.create_oval(*a, *b, outline=col, fill=fill, width=wdt)
+            if tid == 'general':
+                oval(cx - 3.5, cy - 3.5, cx + 3.5, cy + 3.5)
+                for i in range(8):
+                    a = i * math.pi / 4
+                    line(cx + 5.5 * math.cos(a), cy + 5.5 * math.sin(a),
+                         cx + 8.5 * math.cos(a), cy + 8.5 * math.sin(a))
+            elif tid == 'metrics':
+                line(cx - 8, cy + 8, cx + 8, cy + 8)
+                for ddx, hh in ((-5, 6), (0, 11), (5, 8)):
+                    line(cx + ddx, cy + 8, cx + ddx, cy + 8 - hh)
+            elif tid == 'appearance':
+                for ddy, ddx in ((-6, 2), (0, -3), (6, 4)):
+                    line(cx - 8, cy + ddy, cx + 8, cy + ddy)
+                    oval(cx + ddx - 2.5, cy + ddy - 2.5,
+                         cx + ddx + 2.5, cy + ddy + 2.5, fill=col)
+            elif tid == 'weather':
+                pts = [cx - 7, cy + 6, cx - 8, cy + 1, cx - 4, cy - 3,
+                       cx - 1, cy - 7, cx + 4, cy - 6, cx + 7, cy - 2,
+                       cx + 8, cy + 3, cx + 6, cy + 6]
+                pp = []
+                for i in range(0, len(pts), 2):
+                    pp += P(pts[i], pts[i + 1], dx, dy)
+                c.create_polygon(*pp, smooth=True, outline=col, fill=col,
+                                 width=wdt)
+            elif tid == 'history':
+                a = P(cx - 8, cy - 8, dx, dy); b = P(cx + 8, cy + 8, dx, dy)
+                c.create_arc(*a, *b, start=40, extent=300, style='arc',
+                             outline=col, width=wdt)
+                line(cx + 8, cy - 5, cx + 5, cy - 8, cx + 8, cy - 8)
+                line(cx, cy, cx, cy - 5)
+                line(cx, cy, cx + 4, cy + 2)
+            elif tid == 'system':
+                a = P(cx - 8, cy - 7, dx, dy); b = P(cx + 8, cy + 4, dx, dy)
+                c.create_rectangle(*a, *b, outline=col, width=wdt)
+                line(cx, cy + 4, cx, cy + 8)
+                line(cx - 5, cy + 8, cx + 5, cy + 8)
+            elif tid == 'tools':
+                # big clear wrench: open jaw + thick handle
+                a = P(cx - 1, cy - 9, dx, dy); b = P(cx + 9, cy + 1, dx, dy)
+                c.create_arc(*a, *b, start=50, extent=270, style='arc',
+                             outline=col, width=4.2)
+                pp = []
+                for x, y in ((cx + 3, cy - 2), (cx - 6, cy + 7)):
+                    pp += P(x, y, dx, dy)
+                c.create_line(*pp, fill=col, width=4.6, capstyle='round')
+            elif tid == 'about':
+                oval(cx - 8, cy - 8, cx + 8, cy + 8)
+                oval(cx - 1.2, cy - 5.2, cx + 1.2, cy - 2.8, fill=col)
+                line(cx, cy - 1, cx, cy + 5)
+        draw('#000000', 1, 1)      # shadow / outline for contrast
+        draw('#ffffff')
 
     def _paint_tab(self, c, state=None):
         """Draw one sidebar entry: 'active' = cyan pill, 'hover' = soft pill."""
@@ -8172,7 +8228,7 @@ class CustomizeWindow:
                 c.create_image(0, 0, image=img, anchor='nw')
             fg = '#0b0f18' if st == 'active' else (T['text'] if st == 'hover' else T['muted'])
             self._draw_nav_icon(c, getattr(c, '_tid', ''), 24, h // 2, fg)
-            c.create_text(44, h // 2, text=c._label, anchor='w', fill=fg,
+            c.create_text(48, h // 2, text=c._label, anchor='w', fill=fg,
                           font=('Segoe UI', 10, 'bold' if st == 'active' else 'normal'))
         except Exception as _swallowed:
             _note('CustomizeWindow._paint_tab', _swallowed)
@@ -10967,10 +11023,14 @@ class CustomizeWindow:
                             highlightthickness=1)
         def _hover(row, kids, tkey, action, star):
             def _enter(_e):
-                for c in kids: c.config(bg=T['bg2'])
+                for c in kids:
+                    if not getattr(c, '_icon_tile', False):
+                        c.config(bg=T['bg2'])
                 _hint(tkey)
             def _leave(_e):
-                for c in kids: c.config(bg=T['panel'])
+                for c in kids:
+                    if not getattr(c, '_icon_tile', False):
+                        c.config(bg=T['panel'])
                 _hint_clear()
             def _click(_e): self._run_tool(action)
             for wgt in kids:
@@ -10983,8 +11043,11 @@ class CustomizeWindow:
             row = tk.Frame(parent, bg=T['panel'], cursor='hand2')
             row.pack(fill='x', padx=10, pady=2)
             inner = tk.Frame(row, bg=T['panel']); inner.pack(fill='x', padx=8, pady=6)
-            tk.Label(inner, text=ticon, bg=T['panel'], fg=T['text'],
-                     font=('Segoe UI', 11), width=2).pack(side='left')
+            _ic = tk.Label(inner, text=ticon, bg='#2b3d5c', fg='#ffffff',
+                           font=('Segoe UI', 14, 'bold'), width=2,
+                           padx=3, pady=3)
+            _ic._icon_tile = True
+            _ic.pack(side='left')
             texts = tk.Frame(inner, bg=T['panel'])
             texts.pack(side='left', fill='x', expand=True, padx=(4, 6))
             tk.Label(texts, text=label, bg=T['panel'],
@@ -11010,8 +11073,10 @@ class CustomizeWindow:
                             highlightbackground=T['line'], highlightthickness=1,
                             width=TILE_W - 14, height=82)
             tile.pack_propagate(False)
-            tk.Label(tile, text=ticon, bg=T['panel'], fg=T['text'],
-                     font=('Segoe UI', 16)).pack(pady=(13, 1))
+            _ic = tk.Label(tile, text=ticon, bg='#2b3d5c', fg='#ffffff',
+                           font=('Segoe UI', 20, 'bold'), padx=8, pady=4)
+            _ic._icon_tile = True
+            _ic.pack(pady=(9, 1))
             tk.Label(tile, text=label, bg=T['panel'],
                      fg=(T['orange'] if confirm else T['text']),
                      font=('Segoe UI', 8), wraplength=TILE_W - 24,
@@ -13596,6 +13661,10 @@ class Widget:
                     self.root.attributes('-transparentcolor', self.bg)
                 except Exception as _swallowed:
                     _note('Widget._rebuild', _swallowed)
+                if not getattr(self, '_adaptive_key', None):
+                    # just switched to transparent: sample the taskbar so
+                    # anti-aliased fringes blend into the real colour
+                    self.root.after(300, self._adapt_key_color)
             _trace('rebuild done')
         except Exception as e:
             _note('Widget._rebuild', e, tb=True)
@@ -13627,11 +13696,14 @@ class Widget:
         # ── bar style: 'glass' (default) or 'classic' ──
         # Glass v2 is compact and, with transparent_bg on (the default),
         # has NO panel at all: the cells float directly on the taskbar.
-        # Their background is one RGB step off the adaptive chroma key:
-        # visually identical to the taskbar, but NOT keyed out, so the
-        # whole cell surface receives mouse events (exact-key pixels are
-        # click-through on Windows, which made hover fire only over the
-        # glyphs/sparkline). No separators between cells. Colours adapt to a light
+        # Their background is the EXACT chroma key, so Windows keys it
+        # out completely. (One RGB step off the key was tried for mouse
+        # hit-testing, but on acrylic/gradient taskbars the sampled
+        # colour never matches what's really behind the bar, so the
+        # whole bar showed as a visible box.) Hover/tooltip come from
+        # pointer polling, which needs no hit surface; drag/click work
+        # on the glyphs, as in classic transparent mode. No separators
+        # between cells. Colours adapt to a light
         # taskbar (darker metric/muted tones) so nothing washes out.
         # With transparency off, glass sits in the dark pill panel with
         # the configured opacity instead. Icons matte onto whatever the
@@ -13654,16 +13726,9 @@ class Widget:
                 f'{round(int(c1[i:i+2], 16) * (1 - t) + int(c2[i:i+2], 16) * t):02x}'
                 for i in (1, 3, 5))
         if glass_clear:
-            # Hit background: one blue step away from the chroma key.
-            # The key itself is the sampled taskbar colour nudged +1, so
-            # stepping back lands on (or beside) the real taskbar colour —
-            # invisible, but opaque to the mouse over the full cell.
-            if _key.startswith('#') and len(_key) == 7:
-                _b = int(_key[5:7], 16)
-                _b = _b - 1 if _b > 0 else 1
-                cell_bg = f'{_key[:5]}{_b:02x}'
-            else:
-                cell_bg = self.bg
+            # Exact chroma key: fully keyed out, no visible box even on
+            # acrylic/gradient taskbars where no sampled colour matches.
+            cell_bg = self.bg
             muted = '#44546e' if light_tb else CUST_THEME['muted']
             line_col = (_blend(_key, '#44546e', 0.45) if light_tb
                         else _blend(_key, '#8a9cba', 0.4))
