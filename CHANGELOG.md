@@ -7,6 +7,15 @@ All notable changes to **PulseDeck** are documented here.
 ## [Unreleased]
 
 ### Added
+- **Glass pill bar style (new default).** The taskbar widget now sits in a
+  dark glass pill with a small muted metric name, a coloured value and a
+  live mini graph (sparkline) for CPU, RAM, GPU and network throughput —
+  blue, green, purple and orange, turning red over 85% load, with a hover
+  highlight per metric. The pill keeps the adaptive chroma-key
+  transparency around its rounded corners, so it still blends into light
+  and dark taskbars. Prefer the old look? Settings → Appearance → Bar
+  style → *Classic* brings back the icon-and-numbers bar exactly as
+  before, including the opt-in mini graphs setting.
 - **Tools tab: search, categories and favorites.** The Tools tab (53
   tools) got its search box back — it filters as you type, matching the
   tool name and its description, ignoring accents (typing "καδος" finds
