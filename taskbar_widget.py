@@ -1392,6 +1392,243 @@ for _lng, _d in {
 }.items():
     CUST_LABELS.setdefault(_lng, {}).update(_d)
 
+# ── New tools batch 2 (image converter, Pomodoro, restore & system check) ──
+for _lng, _d in {
+ 'en': {'t_imgconv':'Image converter','desc__t_imgconv':'Convert & shrink many images at once',
+        't_pomodoro':'Pomodoro','desc__t_pomodoro':'Focus timer, visible on the bar',
+        't_syscheck':'Restore & system check','desc__t_syscheck':'Restore point + SFC/DISM repair scan',
+        'img_sub':'Many images at once — format, max width and quality. Originals are never touched; results go to a "converted" folder next to them.',
+        'img_choose':'Choose images…','img_none':'No images chosen yet',
+        'img_selected':'{n} images · {size} total','img_width':'Max width','img_quality':'Quality',
+        'img_convert':'Convert','img_converting':'Converting {i}/{n}…',
+        'img_done':'✓ Done — {n} images, {before} → {after} ({pct}%)',
+        'img_failed':'{n} could not be converted (skipped).',
+        'pomo_sub':'Focus, then a break — the time also shows on the PulseDeck bar. Click the bar cell to come back here.',
+        'pomo_focus':'Focus','pomo_break':'Break','pomo_start':'Start','pomo_pause':'Pause',
+        'pomo_resume':'Resume','pomo_reset':'Reset','pomo_ready':'Ready to focus',
+        'pomo_focusing':'Focusing…','pomo_breaking':'Break time','pomo_paused':'Paused',
+        'pomo_done_focus':'Focus done — break time!','pomo_done_break':'Break over — ready for another round?',
+        'sys_sub':'For when "something broke" — always with confirmation and an admin prompt, never silently.',
+        'sys_rp':'Restore point','sys_rp_desc':'Create a restore point before changes or installs',
+        'sys_rp_btn':'Create','sys_rp_title':'Create a restore point?',
+        'sys_rp_confirm':'Windows will ask for admin approval. Nothing else changes.',
+        'sys_rp_done':'✓ Restore point created.',
+        'sys_rp_fail':'Could not create it — System Protection may be off, or Windows allows only one restore point per day.',
+        'sys_check':'System file check','sys_check_desc':'SFC + DISM — finds and repairs damaged Windows files (takes a while)',
+        'sys_check_btn':'Check','sys_check_title':'Run the system check?',
+        'sys_check_confirm':'Windows will ask for admin approval. SFC and DISM can take 10–30 minutes; you can close this panel meanwhile.',
+        'sys_check_sfc':'Running SFC — verifying system files…',
+        'sys_check_dism':'Running DISM — checking the Windows image…',
+        'sys_check_ok':'✓ Check complete — no unrepaired problems reported.',
+        'sys_check_restart':'✓ Repairs done — restart Windows to finish.',
+        'sys_check_fail':'The check reported problems it could not repair, or admin approval was declined.',
+        'sys_msix':'Not available in the Microsoft Store version — the sandbox blocks admin tools.'},
+ 'el': {'t_imgconv':'Μετατροπέας εικόνων','desc__t_imgconv':'Μετατροπή & σμίκρυνση πολλών εικόνων μαζί',
+        't_pomodoro':'Pomodoro','desc__t_pomodoro':'Χρονόμετρο εστίασης, ορατό στη μπάρα',
+        't_syscheck':'Επαναφορά & έλεγχος συστήματος','desc__t_syscheck':'Σημείο επαναφοράς + έλεγχος SFC/DISM',
+        'img_sub':'Πολλές εικόνες μαζί — μορφή, μέγιστο πλάτος και ποιότητα. Τα πρωτότυπα δεν πειράζονται· τα αποτελέσματα πάνε σε φάκελο «converted» δίπλα τους.',
+        'img_choose':'Επιλογή εικόνων…','img_none':'Δεν επιλέχθηκαν εικόνες ακόμη',
+        'img_selected':'{n} εικόνες · σύνολο {size}','img_width':'Μέγιστο πλάτος','img_quality':'Ποιότητα',
+        'img_convert':'Μετατροπή','img_converting':'Μετατροπή {i}/{n}…',
+        'img_done':'✓ Έτοιμο — {n} εικόνες, {before} → {after} ({pct}%)',
+        'img_failed':'{n} δεν μετατράπηκαν (παραλείφθηκαν).',
+        'pomo_sub':'Εστίαση και μετά διάλειμμα — ο χρόνος φαίνεται και στη μπάρα του PulseDeck. Κλικ στο κελί της μπάρας για επιστροφή εδώ.',
+        'pomo_focus':'Εστίαση','pomo_break':'Διάλειμμα','pomo_start':'Ξεκίνα','pomo_pause':'Παύση',
+        'pomo_resume':'Συνέχεια','pomo_reset':'Μηδενισμός','pomo_ready':'Έτοιμο για εστίαση',
+        'pomo_focusing':'Εστίαση…','pomo_breaking':'Ώρα για διάλειμμα','pomo_paused':'Σε παύση',
+        'pomo_done_focus':'Τέλος εστίασης — διάλειμμα!','pomo_done_break':'Τέλος διαλείμματος — άλλος γύρος;',
+        'sys_sub':'Για όταν «κάτι χάλασε» — πάντα με επιβεβαίωση και έγκριση διαχειριστή, τίποτα σιωπηλά.',
+        'sys_rp':'Σημείο επαναφοράς','sys_rp_desc':'Δημιουργεί restore point πριν από αλλαγές/εγκαταστάσεις',
+        'sys_rp_btn':'Δημιουργία','sys_rp_title':'Δημιουργία σημείου επαναφοράς;',
+        'sys_rp_confirm':'Τα Windows θα ζητήσουν έγκριση διαχειριστή. Τίποτα άλλο δεν αλλάζει.',
+        'sys_rp_done':'✓ Το σημείο επαναφοράς δημιουργήθηκε.',
+        'sys_rp_fail':'Δεν δημιουργήθηκε — ίσως η Προστασία Συστήματος είναι κλειστή ή τα Windows επιτρέπουν ένα σημείο επαναφοράς τη μέρα.',
+        'sys_check':'Έλεγχος αρχείων συστήματος','sys_check_desc':'SFC + DISM — βρίσκει και επιδιορθώνει κατεστραμμένα αρχεία Windows (κρατάει ώρα)',
+        'sys_check_btn':'Έλεγχος','sys_check_title':'Έναρξη ελέγχου συστήματος;',
+        'sys_check_confirm':'Τα Windows θα ζητήσουν έγκριση διαχειριστή. SFC και DISM μπορεί να κρατήσουν 10–30 λεπτά· μπορείς να κλείσεις το panel εν τω μεταξύ.',
+        'sys_check_sfc':'SFC σε εξέλιξη — επαλήθευση αρχείων συστήματος…',
+        'sys_check_dism':'DISM σε εξέλιξη — έλεγχος εικόνας Windows…',
+        'sys_check_ok':'✓ Έλεγχος ολοκληρώθηκε — δεν αναφέρθηκαν προβλήματα που δεν επιδιορθώθηκαν.',
+        'sys_check_restart':'✓ Οι επιδιορθώσεις έγιναν — επανεκκίνηση των Windows για ολοκλήρωση.',
+        'sys_check_fail':'Ο έλεγχος ανέφερε προβλήματα που δεν επιδιορθώθηκαν ή απορρίφθηκε η έγκριση διαχειριστή.',
+        'sys_msix':'Δεν είναι διαθέσιμο στην έκδοση Microsoft Store — το sandbox μπλοκάρει εργαλεία διαχειριστή.'},
+ 'es': {'t_imgconv':'Conversor de imágenes','desc__t_imgconv':'Convierte y reduce muchas imágenes a la vez',
+        't_pomodoro':'Pomodoro','desc__t_pomodoro':'Temporizador de enfoque, visible en la barra',
+        't_syscheck':'Restaurar y comprobar sistema','desc__t_syscheck':'Punto de restauración + escaneo SFC/DISM',
+        'img_sub':'Muchas imágenes a la vez — formato, ancho máximo y calidad. Los originales no se tocan; los resultados van a una carpeta «converted».',
+        'img_choose':'Elegir imágenes…','img_none':'Aún no hay imágenes',
+        'img_selected':'{n} imágenes · {size} en total','img_width':'Ancho máximo','img_quality':'Calidad',
+        'img_convert':'Convertir','img_converting':'Convirtiendo {i}/{n}…',
+        'img_done':'✓ Listo — {n} imágenes, {before} → {after} ({pct}%)',
+        'img_failed':'{n} no se pudieron convertir (omitidas).',
+        'pomo_sub':'Enfoque y luego descanso — el tiempo también se ve en la barra. Haz clic en la celda para volver aquí.',
+        'pomo_focus':'Enfoque','pomo_break':'Descanso','pomo_start':'Iniciar','pomo_pause':'Pausa',
+        'pomo_resume':'Seguir','pomo_reset':'Reiniciar','pomo_ready':'Listo para enfocarse',
+        'pomo_focusing':'Enfocando…','pomo_breaking':'Hora de descansar','pomo_paused':'En pausa',
+        'pomo_done_focus':'Enfoque terminado — ¡descanso!','pomo_done_break':'Descanso terminado — ¿otra ronda?',
+        'sys_sub':'Para cuando «algo se rompió» — siempre con confirmación y aprobación de administrador.',
+        'sys_rp':'Punto de restauración','sys_rp_desc':'Crea un punto de restauración antes de cambios o instalaciones',
+        'sys_rp_btn':'Crear','sys_rp_title':'¿Crear un punto de restauración?',
+        'sys_rp_confirm':'Windows pedirá aprobación de administrador. Nada más cambia.',
+        'sys_rp_done':'✓ Punto de restauración creado.',
+        'sys_rp_fail':'No se pudo crear — la Protección del sistema puede estar desactivada, o Windows permite solo uno al día.',
+        'sys_check':'Comprobación de archivos','sys_check_desc':'SFC + DISM — encuentra y repara archivos de Windows dañados (tarda)',
+        'sys_check_btn':'Comprobar','sys_check_title':'¿Ejecutar la comprobación?',
+        'sys_check_confirm':'Windows pedirá aprobación de administrador. SFC y DISM pueden tardar 10–30 minutos; puedes cerrar este panel.',
+        'sys_check_sfc':'SFC en curso — verificando archivos del sistema…',
+        'sys_check_dism':'DISM en curso — comprobando la imagen de Windows…',
+        'sys_check_ok':'✓ Comprobación completa — sin problemas sin reparar.',
+        'sys_check_restart':'✓ Reparaciones hechas — reinicia Windows para terminar.',
+        'sys_check_fail':'La comprobación informó de problemas sin reparar, o se rechazó la aprobación.',
+        'sys_msix':'No disponible en la versión de Microsoft Store.'},
+ 'de': {'t_imgconv':'Bildkonverter','desc__t_imgconv':'Viele Bilder auf einmal umwandeln & verkleinern',
+        't_pomodoro':'Pomodoro','desc__t_pomodoro':'Fokus-Timer, sichtbar in der Leiste',
+        't_syscheck':'Wiederherstellung & Systemprüfung','desc__t_syscheck':'Wiederherstellungspunkt + SFC/DISM-Scan',
+        'img_sub':'Viele Bilder auf einmal — Format, Maximalbreite und Qualität. Originale bleiben unberührt; Ergebnisse kommen in einen „converted“-Ordner daneben.',
+        'img_choose':'Bilder wählen…','img_none':'Noch keine Bilder gewählt',
+        'img_selected':'{n} Bilder · {size} gesamt','img_width':'Maximalbreite','img_quality':'Qualität',
+        'img_convert':'Umwandeln','img_converting':'Wandle um {i}/{n}…',
+        'img_done':'✓ Fertig — {n} Bilder, {before} → {after} ({pct}%)',
+        'img_failed':'{n} konnten nicht umgewandelt werden (übersprungen).',
+        'pomo_sub':'Fokus, dann Pause — die Zeit steht auch in der PulseDeck-Leiste. Klick auf die Zelle führt hierher zurück.',
+        'pomo_focus':'Fokus','pomo_break':'Pause','pomo_start':'Start','pomo_pause':'Pause',
+        'pomo_resume':'Weiter','pomo_reset':'Zurücksetzen','pomo_ready':'Bereit für Fokus',
+        'pomo_focusing':'Fokussieren…','pomo_breaking':'Pausenzeit','pomo_paused':'Pausiert',
+        'pomo_done_focus':'Fokus fertig — Pause!','pomo_done_break':'Pause vorbei — noch eine Runde?',
+        'sys_sub':'Wenn „etwas kaputtging“ — immer mit Bestätigung und Admin-Freigabe, nie still.',
+        'sys_rp':'Wiederherstellungspunkt','sys_rp_desc':'Erstellt einen Punkt vor Änderungen oder Installationen',
+        'sys_rp_btn':'Erstellen','sys_rp_title':'Wiederherstellungspunkt erstellen?',
+        'sys_rp_confirm':'Windows fragt nach Admin-Freigabe. Sonst ändert sich nichts.',
+        'sys_rp_done':'✓ Wiederherstellungspunkt erstellt.',
+        'sys_rp_fail':'Konnte nicht erstellt werden — Systemschutz evtl. aus, oder Windows erlaubt nur einen pro Tag.',
+        'sys_check':'Systemdateiprüfung','sys_check_desc':'SFC + DISM — findet und repariert beschädigte Windows-Dateien (dauert)',
+        'sys_check_btn':'Prüfen','sys_check_title':'Systemprüfung starten?',
+        'sys_check_confirm':'Windows fragt nach Admin-Freigabe. SFC und DISM können 10–30 Minuten dauern; das Panel kann geschlossen werden.',
+        'sys_check_sfc':'SFC läuft — Systemdateien werden geprüft…',
+        'sys_check_dism':'DISM läuft — Windows-Image wird geprüft…',
+        'sys_check_ok':'✓ Prüfung fertig — keine unreparierten Probleme gemeldet.',
+        'sys_check_restart':'✓ Reparaturen fertig — Windows neu starten zum Abschluss.',
+        'sys_check_fail':'Die Prüfung meldete unreparierte Probleme, oder die Admin-Freigabe wurde abgelehnt.',
+        'sys_msix':'In der Microsoft-Store-Version nicht verfügbar.'},
+ 'fr': {'t_imgconv':'Convertisseur d’images','desc__t_imgconv':'Convertir et réduire plein d’images d’un coup',
+        't_pomodoro':'Pomodoro','desc__t_pomodoro':'Minuteur de concentration, visible sur la barre',
+        't_syscheck':'Restauration & vérification système','desc__t_syscheck':'Point de restauration + scan SFC/DISM',
+        'img_sub':'Plein d’images d’un coup — format, largeur max et qualité. Les originaux ne sont jamais touchés ; résultats dans un dossier « converted » à côté.',
+        'img_choose':'Choisir des images…','img_none':'Aucune image choisie',
+        'img_selected':'{n} images · {size} au total','img_width':'Largeur max','img_quality':'Qualité',
+        'img_convert':'Convertir','img_converting':'Conversion {i}/{n}…',
+        'img_done':'✓ Terminé — {n} images, {before} → {after} ({pct}%)',
+        'img_failed':'{n} n’ont pas pu être converties (ignorées).',
+        'pomo_sub':'Concentration, puis pause — le temps s’affiche aussi sur la barre PulseDeck. Cliquez la cellule pour revenir ici.',
+        'pomo_focus':'Concentration','pomo_break':'Pause','pomo_start':'Démarrer','pomo_pause':'Pause',
+        'pomo_resume':'Reprendre','pomo_reset':'Réinitialiser','pomo_ready':'Prêt à se concentrer',
+        'pomo_focusing':'Concentration…','pomo_breaking':'C’est la pause','pomo_paused':'En pause',
+        'pomo_done_focus':'Concentration terminée — pause !','pomo_done_break':'Pause terminée — un autre tour ?',
+        'sys_sub':'Quand « quelque chose a cassé » — toujours avec confirmation et approbation admin, jamais en silence.',
+        'sys_rp':'Point de restauration','sys_rp_desc':'Crée un point avant changements ou installations',
+        'sys_rp_btn':'Créer','sys_rp_title':'Créer un point de restauration ?',
+        'sys_rp_confirm':'Windows demandera une approbation admin. Rien d’autre ne change.',
+        'sys_rp_done':'✓ Point de restauration créé.',
+        'sys_rp_fail':'Création impossible — la Protection du système est peut-être désactivée, ou Windows n’en permet qu’un par jour.',
+        'sys_check':'Vérification des fichiers système','sys_check_desc':'SFC + DISM — trouve et répare les fichiers Windows endommagés (long)',
+        'sys_check_btn':'Vérifier','sys_check_title':'Lancer la vérification système ?',
+        'sys_check_confirm':'Windows demandera une approbation admin. SFC et DISM peuvent prendre 10–30 minutes ; vous pouvez fermer ce panneau.',
+        'sys_check_sfc':'SFC en cours — vérification des fichiers système…',
+        'sys_check_dism':'DISM en cours — vérification de l’image Windows…',
+        'sys_check_ok':'✓ Vérification terminée — aucun problème non réparé signalé.',
+        'sys_check_restart':'✓ Réparations faites — redémarrez Windows pour finir.',
+        'sys_check_fail':'La vérification a signalé des problèmes non réparés, ou l’approbation a été refusée.',
+        'sys_msix':'Non disponible dans la version Microsoft Store.'},
+ 'it': {'t_imgconv':'Convertitore immagini','desc__t_imgconv':'Converti e riduci molte immagini insieme',
+        't_pomodoro':'Pomodoro','desc__t_pomodoro':'Timer di concentrazione, visibile sulla barra',
+        't_syscheck':'Ripristino e controllo sistema','desc__t_syscheck':'Punto di ripristino + scansione SFC/DISM',
+        'img_sub':'Molte immagini insieme — formato, larghezza massima e qualità. Gli originali non vengono toccati; risultati in una cartella «converted» accanto.',
+        'img_choose':'Scegli immagini…','img_none':'Nessuna immagine scelta',
+        'img_selected':'{n} immagini · {size} in totale','img_width':'Larghezza max','img_quality':'Qualità',
+        'img_convert':'Converti','img_converting':'Conversione {i}/{n}…',
+        'img_done':'✓ Fatto — {n} immagini, {before} → {after} ({pct}%)',
+        'img_failed':'{n} non convertite (saltate).',
+        'pomo_sub':'Concentrazione, poi pausa — il tempo si vede anche sulla barra PulseDeck. Clicca la cella per tornare qui.',
+        'pomo_focus':'Concentrazione','pomo_break':'Pausa','pomo_start':'Avvia','pomo_pause':'Pausa',
+        'pomo_resume':'Riprendi','pomo_reset':'Azzera','pomo_ready':'Pronto a concentrarti',
+        'pomo_focusing':'Concentrazione…','pomo_breaking':'Tempo di pausa','pomo_paused':'In pausa',
+        'pomo_done_focus':'Concentrazione finita — pausa!','pomo_done_break':'Pausa finita — un altro giro?',
+        'sys_sub':'Quando «qualcosa si è rotto» — sempre con conferma e approvazione admin, mai in silenzio.',
+        'sys_rp':'Punto di ripristino','sys_rp_desc':'Crea un punto prima di modifiche o installazioni',
+        'sys_rp_btn':'Crea','sys_rp_title':'Creare un punto di ripristino?',
+        'sys_rp_confirm':'Windows chiederà l’approvazione admin. Nient’altro cambia.',
+        'sys_rp_done':'✓ Punto di ripristino creato.',
+        'sys_rp_fail':'Impossibile crearlo — Protezione sistema forse disattivata, o Windows ne consente uno al giorno.',
+        'sys_check':'Controllo file di sistema','sys_check_desc':'SFC + DISM — trova e ripara file Windows danneggiati (lungo)',
+        'sys_check_btn':'Controlla','sys_check_title':'Avviare il controllo di sistema?',
+        'sys_check_confirm':'Windows chiederà l’approvazione admin. SFC e DISM possono richiedere 10–30 minuti; puoi chiudere il pannello.',
+        'sys_check_sfc':'SFC in corso — verifica file di sistema…',
+        'sys_check_dism':'DISM in corso — controllo immagine Windows…',
+        'sys_check_ok':'✓ Controllo completo — nessun problema non riparato segnalato.',
+        'sys_check_restart':'✓ Riparazioni fatte — riavvia Windows per finire.',
+        'sys_check_fail':'Il controllo ha segnalato problemi non riparati, o approvazione rifiutata.',
+        'sys_msix':'Non disponibile nella versione Microsoft Store.'},
+ 'pt': {'t_imgconv':'Conversor de imagens','desc__t_imgconv':'Converter e reduzir muitas imagens de uma vez',
+        't_pomodoro':'Pomodoro','desc__t_pomodoro':'Temporizador de foco, visível na barra',
+        't_syscheck':'Restauro e verificação do sistema','desc__t_syscheck':'Ponto de restauro + análise SFC/DISM',
+        'img_sub':'Muitas imagens de uma vez — formato, largura máxima e qualidade. Os originais nunca são tocados; resultados numa pasta «converted» ao lado.',
+        'img_choose':'Escolher imagens…','img_none':'Nenhuma imagem escolhida',
+        'img_selected':'{n} imagens · {size} no total','img_width':'Largura máxima','img_quality':'Qualidade',
+        'img_convert':'Converter','img_converting':'A converter {i}/{n}…',
+        'img_done':'✓ Pronto — {n} imagens, {before} → {after} ({pct}%)',
+        'img_failed':'{n} não foram convertidas (ignoradas).',
+        'pomo_sub':'Foco e depois pausa — o tempo também aparece na barra do PulseDeck. Clica na célula para voltar aqui.',
+        'pomo_focus':'Foco','pomo_break':'Pausa','pomo_start':'Iniciar','pomo_pause':'Pausa',
+        'pomo_resume':'Continuar','pomo_reset':'Reiniciar','pomo_ready':'Pronto para focar',
+        'pomo_focusing':'A focar…','pomo_breaking':'Hora da pausa','pomo_paused':'Em pausa',
+        'pomo_done_focus':'Foco terminado — pausa!','pomo_done_break':'Pausa terminada — outra ronda?',
+        'sys_sub':'Para quando «algo avariou» — sempre com confirmação e aprovação de administrador, nunca em silêncio.',
+        'sys_rp':'Ponto de restauro','sys_rp_desc':'Cria um ponto antes de alterações ou instalações',
+        'sys_rp_btn':'Criar','sys_rp_title':'Criar um ponto de restauro?',
+        'sys_rp_confirm':'O Windows pedirá aprovação de administrador. Nada mais muda.',
+        'sys_rp_done':'✓ Ponto de restauro criado.',
+        'sys_rp_fail':'Não foi possível criar — a Proteção do Sistema pode estar desligada, ou o Windows permite só um por dia.',
+        'sys_check':'Verificação de ficheiros do sistema','sys_check_desc':'SFC + DISM — encontra e repara ficheiros Windows danificados (demora)',
+        'sys_check_btn':'Verificar','sys_check_title':'Iniciar a verificação do sistema?',
+        'sys_check_confirm':'O Windows pedirá aprovação de administrador. SFC e DISM podem demorar 10–30 minutos; podes fechar este painel.',
+        'sys_check_sfc':'SFC em curso — a verificar ficheiros do sistema…',
+        'sys_check_dism':'DISM em curso — a verificar a imagem do Windows…',
+        'sys_check_ok':'✓ Verificação completa — sem problemas por reparar.',
+        'sys_check_restart':'✓ Reparações feitas — reinicia o Windows para terminar.',
+        'sys_check_fail':'A verificação reportou problemas por reparar, ou a aprovação foi recusada.',
+        'sys_msix':'Não disponível na versão Microsoft Store.'},
+ 'ru': {'t_imgconv':'Конвертер изображений','desc__t_imgconv':'Конвертировать и сжать много изображений сразу',
+        't_pomodoro':'Pomodoro','desc__t_pomodoro':'Таймер фокуса, виден на панели',
+        't_syscheck':'Восстановление и проверка системы','desc__t_syscheck':'Точка восстановления + сканирование SFC/DISM',
+        'img_sub':'Много изображений сразу — формат, максимальная ширина и качество. Оригиналы не трогаются; результаты — в папку «converted» рядом.',
+        'img_choose':'Выбрать изображения…','img_none':'Изображения ещё не выбраны',
+        'img_selected':'{n} изображений · всего {size}','img_width':'Макс. ширина','img_quality':'Качество',
+        'img_convert':'Конвертировать','img_converting':'Конвертация {i}/{n}…',
+        'img_done':'✓ Готово — {n} изображений, {before} → {after} ({pct}%)',
+        'img_failed':'{n} не удалось конвертировать (пропущены).',
+        'pomo_sub':'Фокус, затем перерыв — время видно и на панели PulseDeck. Клик по ячейке вернёт сюда.',
+        'pomo_focus':'Фокус','pomo_break':'Перерыв','pomo_start':'Старт','pomo_pause':'Пауза',
+        'pomo_resume':'Продолжить','pomo_reset':'Сброс','pomo_ready':'Готово к фокусу',
+        'pomo_focusing':'Фокус…','pomo_breaking':'Время перерыва','pomo_paused':'Пауза',
+        'pomo_done_focus':'Фокус завершён — перерыв!','pomo_done_break':'Перерыв окончен — ещё раунд?',
+        'sys_sub':'Когда «что-то сломалось» — всегда с подтверждением и запросом администратора, никогда молча.',
+        'sys_rp':'Точка восстановления','sys_rp_desc':'Создаёт точку перед изменениями или установками',
+        'sys_rp_btn':'Создать','sys_rp_title':'Создать точку восстановления?',
+        'sys_rp_confirm':'Windows запросит подтверждение администратора. Больше ничего не меняется.',
+        'sys_rp_done':'✓ Точка восстановления создана.',
+        'sys_rp_fail':'Не удалось создать — защита системы может быть выключена, или Windows разрешает одну в день.',
+        'sys_check':'Проверка системных файлов','sys_check_desc':'SFC + DISM — находит и исправляет повреждённые файлы Windows (долго)',
+        'sys_check_btn':'Проверить','sys_check_title':'Запустить проверку системы?',
+        'sys_check_confirm':'Windows запросит подтверждение администратора. SFC и DISM могут занять 10–30 минут; панель можно закрыть.',
+        'sys_check_sfc':'SFC выполняется — проверка системных файлов…',
+        'sys_check_dism':'DISM выполняется — проверка образа Windows…',
+        'sys_check_ok':'✓ Проверка завершена — неисправленных проблем не отмечено.',
+        'sys_check_restart':'✓ Исправления внесены — перезагрузите Windows.',
+        'sys_check_fail':'Проверка сообщила о неисправленных проблемах, или подтверждение отклонено.',
+        'sys_msix':'Недоступно в версии из Microsoft Store.'},
+}.items():
+    CUST_LABELS.setdefault(_lng, {}).update(_d)
+
 # "Startup manager" hover hint — one consolidated list (Run keys + Startup
 # folders) with orphan detection, vs. the OS's own startupapps page
 _STARTUPLIST_DESC = {
@@ -4537,6 +4774,8 @@ TOOLS_CATALOG = [
         ('t_hash',        '🔐', ('action', 'hash_check')),
         ('t_qr',          '▦', ('action', 'qr_gen')),
         ('t_password',    '🔑', ('action', 'password_gen')),
+        ('t_imgconv',     '🖼', ('action', 'image_convert')),
+        ('t_pomodoro',    '🍅', ('action', 'pomodoro')),
     ]),
     ('cat_net', '🌐', [
         ('t_dnsboost',    '🚀', ('action', 'dns_boost')),
@@ -4553,6 +4792,7 @@ TOOLS_CATALOG = [
         ('t_update',      '⬇', ('settings', 'ms-settings:windowsupdate')),
         ('t_security',    '🛡', ('settings', 'windowsdefender:')),
         ('t_restore',     '⏮', ('exe', ['rstrui.exe'])),
+        ('t_syscheck',    '🛡', ('action', 'sys_check')),
         ('t_devmgr',      '🧷', ('msc', 'devmgmt.msc')),
         ('t_lock',        '🔒', ('action', 'lock_screen')),
         ('t_lightswitch', '🌓', ('action', 'toggle_theme')),
@@ -4585,7 +4825,8 @@ try:
     if sys.getwindowsversion().build < 22000:
         _hidden.add('t_classicmenu')
     if _is_msix():
-        _hidden.update(('t_classicmenu', 't_lightswitch', 't_dnsapply'))
+        _hidden.update(('t_classicmenu', 't_lightswitch', 't_dnsapply',
+                        't_syscheck'))
     try:
         if psutil.sensors_battery() is None:
             _hidden.add('t_batthealth')     # desktops: nothing to report on
@@ -4887,6 +5128,148 @@ def copy_image_to_clipboard(img):
     except Exception as _swallowed:
         _note('copy_image_to_clipboard', _swallowed)
         return False
+
+def convert_images(paths, fmt, max_width, quality, progress=None):
+    """Batch-convert images to fmt ('WEBP'|'JPEG'|'PNG'), shrinking wider
+    ones to max_width (never enlarging). Results land in a 'converted'
+    folder next to each original; originals are never overwritten and an
+    existing output name gets a -1/-2 suffix instead of being replaced.
+    EXIF orientation is applied; alpha is flattened onto white for JPEG.
+    A file that fails is skipped, the batch continues.
+    Returns {'done','failed','before','after'} (bytes for the sizes)."""
+    from PIL import Image, ImageOps
+    ext = {'WEBP': '.webp', 'JPEG': '.jpg', 'PNG': '.png'}[fmt]
+    out = {'done': 0, 'failed': 0, 'before': 0, 'after': 0}
+    for i, path in enumerate(paths):
+        if progress:
+            progress(i, len(paths))
+        try:
+            out['before'] += os.path.getsize(path)
+            with Image.open(path) as im:
+                im.seek(0)                      # animated: first frame
+                im = ImageOps.exif_transpose(im)
+                if max_width and im.width > max_width:
+                    h = max(1, round(im.height * max_width / im.width))
+                    im = im.resize((max_width, h), Image.LANCZOS)
+                if fmt == 'JPEG':
+                    if im.mode in ('RGBA', 'LA', 'P'):
+                        im = im.convert('RGBA')
+                        bg = Image.new('RGB', im.size, 'white')
+                        bg.paste(im, mask=im.split()[-1])
+                        im = bg
+                    elif im.mode != 'RGB':
+                        im = im.convert('RGB')
+                elif fmt == 'WEBP' and im.mode not in ('RGB', 'RGBA'):
+                    im = im.convert('RGBA' if 'A' in im.getbands() else 'RGB')
+                folder = os.path.join(os.path.dirname(os.path.abspath(path)),
+                                      'converted')
+                os.makedirs(folder, exist_ok=True)
+                stem = os.path.splitext(os.path.basename(path))[0]
+                dest = os.path.join(folder, stem + ext)
+                n = 1
+                while os.path.exists(dest):
+                    dest = os.path.join(folder, f'{stem}-{n}{ext}')
+                    n += 1
+                if fmt == 'PNG':
+                    im.save(dest, 'PNG', optimize=True)
+                else:
+                    im.save(dest, fmt, quality=int(quality), optimize=True)
+            out['after'] += os.path.getsize(dest)
+            out['done'] += 1
+        except Exception as _swallowed:
+            _note('convert_images', _swallowed)
+            out['failed'] += 1
+    if progress:
+        progress(len(paths), len(paths))
+    return out
+
+def _elevated_ps_proc(inner):
+    """Start a fixed PowerShell script elevated (one UAC prompt) and return
+    the unelevated launcher process, whose exit code is the elevated
+    script's. The script travels as -EncodedCommand (base64), so quoting
+    can never break it; only fixed strings built here ever reach it."""
+    import base64
+    enc = base64.b64encode(inner.encode('utf-16-le')).decode('ascii')
+    outer = ("try { $p = Start-Process powershell -Verb RunAs -Wait -PassThru "
+             "-WindowStyle Hidden -ArgumentList '-NoProfile','-NonInteractive',"
+             f"'-EncodedCommand','{enc}'; exit $p.ExitCode }} catch {{ exit 1 }}")
+    return subprocess.Popen(
+        [_sys32(r'WindowsPowerShell\v1.0\powershell.exe'),
+         '-NoProfile', '-NonInteractive', '-Command', outer],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        startupinfo=_silent_startupinfo())
+
+def create_restore_point():
+    """Create a System Restore point via one elevated PowerShell.
+    True on success; declining UAC, System Protection being off, or the
+    one-restore-point-per-day limit all come back False."""
+    inner = ("try { Checkpoint-Computer -Description 'PulseDeck' "
+             "-RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop; "
+             "exit 0 } catch { exit 1 }")
+    try:
+        return _elevated_ps_proc(inner).wait(timeout=300) == 0
+    except Exception as _swallowed:
+        _note('create_restore_point', _swallowed)
+        return False
+
+def run_syscheck(stage_cb=None):
+    """SFC /scannow then DISM /RestoreHealth in one elevated PowerShell.
+    The elevated script reports its stage ('sfc'/'dism'/'done <sfc> <dism>')
+    through a small file in %TEMP% — an elevated hidden process has no
+    usable stdout — which this polls while waiting, calling stage_cb.
+    Returns (sfc_exit, dism_exit), or None if UAC was declined / it failed
+    to run at all. The stage file is removed afterwards."""
+    import tempfile
+    stage_path = os.path.join(
+        tempfile.gettempdir(),
+        f'pulsedeck_syscheck_{os.getpid()}_{random.randrange(10**6)}.txt')
+    if not re.fullmatch(r'[A-Za-z0-9_:\\.\- ]+', stage_path):
+        return None                     # never quote anything odd into PS
+    inner = (
+        "try { "
+        f"'sfc' | Out-File -Encoding ascii -FilePath '{stage_path}'; "
+        "& \"$env:SystemRoot\\System32\\sfc.exe\" /scannow | Out-Null; "
+        "$s = $LASTEXITCODE; "
+        f"'dism' | Out-File -Encoding ascii -FilePath '{stage_path}'; "
+        "& \"$env:SystemRoot\\System32\\Dism.exe\" /Online "
+        "/Cleanup-Image /RestoreHealth | Out-Null; "
+        "$d = $LASTEXITCODE; "
+        f"\"done $s $d\" | Out-File -Encoding ascii -FilePath '{stage_path}'; "
+        "exit 0 } catch { exit 1 }")
+    try:
+        proc = _elevated_ps_proc(inner)
+        deadline = time.time() + 2 * 3600
+        seen = ''
+        while proc.poll() is None:
+            if time.time() > deadline:
+                proc.kill()
+                return None
+            try:
+                with open(stage_path, 'r', encoding='ascii',
+                          errors='ignore') as fh:
+                    stage = fh.read().strip()
+            except OSError:
+                stage = ''
+            if stage and stage != seen:
+                seen = stage
+                if stage_cb:
+                    stage_cb(stage)
+            time.sleep(1.0)
+        if proc.returncode != 0:
+            return None                 # UAC declined or script failed
+        with open(stage_path, 'r', encoding='ascii', errors='ignore') as fh:
+            parts = fh.read().strip().split()
+        if len(parts) == 3 and parts[0] == 'done':
+            return int(parts[1]), int(parts[2])
+        return None
+    except Exception as _swallowed:
+        _note('run_syscheck', _swallowed)
+        return None
+    finally:
+        try:
+            os.remove(stage_path)
+        except OSError:
+            pass
 
 def _active_net_kind():
     """'wifi' | 'eth' | None — what carries the default route right now.
@@ -7715,7 +8098,8 @@ class CustomizeWindow:
             self._show_tab_now(tid)
 
     _TOOL_PANELS = ('dns', 'speedtest', 'rename', 'startup', 'diskusage',
-                    'battery', 'port', 'hash', 'qr', 'password')
+                    'battery', 'port', 'hash', 'qr', 'password',
+                    'imgconv', 'pomodoro', 'syscheck')
 
     def _paint_tab(self, c, state=None):
         """Draw one sidebar entry: 'active' = cyan pill, 'hover' = soft pill."""
@@ -10694,6 +11078,15 @@ class CustomizeWindow:
         if target == 'password_gen':
             self.show_tab('password')
             return
+        if target == 'image_convert':
+            self.show_tab('imgconv')
+            return
+        if target == 'pomodoro':
+            self.show_tab('pomodoro')
+            return
+        if target == 'sys_check':
+            self.show_tab('syscheck')
+            return
         if target == 'speed_test':
             self.show_tab('speedtest')
             return
@@ -11314,6 +11707,311 @@ class CustomizeWindow:
         scale.config(command=lambda _v: _gen())
         _gen()
 
+    def _tab_imgconv(self):
+        T = self.T; L = self.L
+        self._panel_head('🖼', L.get('t_imgconv', 'Image converter'),
+                         L.get('img_sub', ''))
+        state = {'paths': [], 'fmt': 'WEBP', 'busy': False}
+        row = tk.Frame(self._content, bg=T['bg'])
+        row.pack(side='top', fill='x', padx=24, pady=(12, 4))
+        sel_lbl = tk.Label(row, text=L.get('img_none', ''),
+                           fg=T['text'], bg=T['bg'], font=('Segoe UI', 10),
+                           anchor='w')
+        sel_lbl.pack(side='left', fill='x', expand=True)
+        chips = tk.Frame(self._content, bg=T['bg'])
+        chips.pack(side='top', anchor='w', padx=24, pady=(8, 0))
+        chip_btns = {}
+        def _paint_chips():
+            for fmt, b in chip_btns.items():
+                on = fmt == state['fmt']
+                b.config(bg='#1f6feb' if on else T['bg2'],
+                         fg='white' if on else T['text'])
+            q_scale.config(state='disabled' if state['fmt'] == 'PNG'
+                           else 'normal')
+        for fmt, label in (('WEBP', 'WebP'), ('JPEG', 'JPG'), ('PNG', 'PNG')):
+            b = self._tool_btn(chips, label,
+                               lambda f=fmt: (state.update(fmt=f),
+                                              _paint_chips()), 'ghost')
+            b.pack(side='left', padx=(0, 8))
+            chip_btns[fmt] = b
+        def _slider(label_key, lo, hi, value, resolution, fmt_fn):
+            srow = tk.Frame(self._content, bg=T['bg'])
+            srow.pack(side='top', fill='x', padx=24, pady=(10, 0))
+            tk.Label(srow, text=L.get(label_key, ''), fg=T['muted'],
+                     bg=T['bg'], font=('Segoe UI', 9)).pack(side='left')
+            var = tk.IntVar(value=value)
+            val_lbl = tk.Label(srow, text=fmt_fn(value), fg=T['text'],
+                               bg=T['bg'], font=('Segoe UI', 10, 'bold'),
+                               width=9)
+            val_lbl.pack(side='right')
+            scale = tk.Scale(srow, from_=lo, to=hi, resolution=resolution,
+                             orient='horizontal', variable=var, bg=T['bg'],
+                             fg=T['text'], troughcolor=T['bg2'],
+                             highlightthickness=0, showvalue=False, bd=0,
+                             command=lambda _v: val_lbl.config(
+                                 text=fmt_fn(int(var.get()))))
+            scale.pack(side='left', fill='x', expand=True, padx=10)
+            return var, scale
+        w_var, _w_scale = _slider('img_width', 640, 3840, 1920, 160,
+                                  lambda v: f'{v} px')
+        q_var, q_scale = _slider('img_quality', 40, 100, 85, 1,
+                                 lambda v: f'{v}%')
+        bar_bg = tk.Frame(self._content, bg=T['bg2'], height=7)
+        bar_bg.pack(side='top', fill='x', padx=24, pady=(14, 2))
+        bar = tk.Frame(bar_bg, bg=T['green'], height=7)
+        bar.place(x=0, y=0, relwidth=0)
+        status = tk.Label(self._content, text='', fg=T['muted'], bg=T['bg'],
+                          font=('Segoe UI', 10), wraplength=520,
+                          justify='left')
+        status.pack(side='top', anchor='w', padx=24)
+        def _choose():
+            try:
+                from tkinter import filedialog
+                paths = filedialog.askopenfilenames(
+                    parent=self._win,
+                    filetypes=[('Images', '*.jpg *.jpeg *.png *.webp '
+                                         '*.bmp *.gif *.tif *.tiff')])
+            except Exception:
+                paths = None
+            if not paths:
+                return
+            state['paths'] = list(paths)
+            total = 0
+            for p in state['paths']:
+                try:
+                    total += os.path.getsize(p)
+                except OSError:
+                    pass
+            sel_lbl.config(text=L.get('img_selected', '').format(
+                n=len(state['paths']), size=_human_bytes(total)))
+            status.config(text='')
+            bar.place_configure(relwidth=0)
+        def _convert():
+            if state['busy'] or not state['paths']:
+                return
+            state['busy'] = True
+            paths = list(state['paths'])
+            fmt, width, quality = state['fmt'], int(w_var.get()), int(q_var.get())
+            inbox = queue.SimpleQueue()
+            def _progress(i, n):
+                inbox.put(lambda i=i, n=n: _show_progress(i, n))
+            def _show_progress(i, n):
+                if not status.winfo_exists():
+                    return
+                bar.place_configure(relwidth=(i / n if n else 0))
+                status.config(text=L.get('img_converting', '').format(i=i, n=n),
+                              fg=T['muted'])
+            def _bg():
+                result = convert_images(paths, fmt, width, quality, _progress)
+                inbox.put(lambda: _done(result))
+            def _done(result):
+                state['busy'] = False
+                if not status.winfo_exists():
+                    return
+                bar.place_configure(relwidth=1)
+                pct = (round((1 - result['after'] / result['before']) * 100)
+                       if result['before'] else 0)
+                msg = L.get('img_done', '').format(
+                    n=result['done'], before=_human_bytes(result['before']),
+                    after=_human_bytes(result['after']), pct=pct)
+                if result['failed']:
+                    msg += '\n' + L.get('img_failed', '').format(
+                        n=result['failed'])
+                status.config(text=msg, fg=T['green'])
+            t = threading.Thread(target=_bg, daemon=True, name='ImgConvert')
+            t.start()
+            _ui_pump(self._win, inbox, t.is_alive)
+        self._tool_btn(row, '📂  ' + L.get('img_choose', 'Choose images…'),
+                       _choose, 'ghost').pack(side='right')
+        brow = tk.Frame(self._content, bg=T['bg'])
+        brow.pack(side='top', fill='x', padx=24, pady=(12, 0))
+        self._tool_btn(brow, '🖼  ' + L.get('img_convert', 'Convert'),
+                       _convert).pack(side='left')
+        _paint_chips()
+
+    def _tab_pomodoro(self):
+        T = self.T; L = self.L
+        self._panel_head('🍅', L.get('t_pomodoro', 'Pomodoro'),
+                         L.get('pomo_sub', ''))
+        w = self.w
+        ring = tk.Canvas(self._content, width=170, height=170, bg=T['bg'],
+                         highlightthickness=0)
+        ring.pack(side='top', pady=(10, 0))
+        clock = tk.Label(self._content, text='25:00', fg=T['text'],
+                         bg=T['bg'], font=('Segoe UI', 34, 'bold'))
+        clock.pack(side='top')
+        phase_lbl = tk.Label(self._content, text='', fg=T['muted'],
+                             bg=T['bg'], font=('Segoe UI', 10))
+        phase_lbl.pack(side='top')
+        chips = tk.Frame(self._content, bg=T['bg'])
+        chips.pack(side='top', pady=(12, 0))
+        tk.Label(chips, text=L.get('pomo_focus', 'Focus') + ':',
+                 fg=T['muted'], bg=T['bg'],
+                 font=('Segoe UI', 9)).pack(side='left', padx=(0, 8))
+        chip_btns = {}
+        for minutes in (15, 25, 50):
+            b = self._tool_btn(
+                chips, f'{minutes}′',
+                lambda m=minutes: (w.pomo_set_focus(m), _paint()), 'ghost')
+            b.pack(side='left', padx=(0, 8))
+            chip_btns[minutes] = b
+        tk.Label(chips, text=f"{L.get('pomo_break', 'Break')}: 5′",
+                 fg=T['muted'], bg=T['bg'],
+                 font=('Segoe UI', 9)).pack(side='left', padx=(6, 0))
+        brow = tk.Frame(self._content, bg=T['bg'])
+        brow.pack(side='top', pady=(14, 0))
+        start_btn = self._tool_btn(brow, L.get('pomo_start', 'Start'),
+                                   lambda: (w.pomo_toggle(), _paint()))
+        start_btn.pack(side='left', padx=(0, 8))
+        self._tool_btn(brow, L.get('pomo_reset', 'Reset'),
+                       lambda: (w.pomo_reset(), _paint()),
+                       'ghost').pack(side='left')
+        def _paint():
+            if not clock.winfo_exists():
+                return
+            p = w._pomo
+            total = (p['focus_min'] if p['phase'] == 'focus'
+                     else p['break_min']) * 60
+            left = w.pomo_remaining()
+            frac = max(0.0, min(1.0, left / total)) if total else 0
+            color = T['green'] if p['phase'] == 'break' else T['red']
+            ring.delete('all')
+            ring.create_oval(12, 12, 158, 158, outline=T['bg2'], width=11)
+            if frac > 0:
+                ring.create_arc(12, 12, 158, 158, start=90,
+                                extent=-360 * frac, style='arc',
+                                outline=color, width=11)
+            secs = int(round(left))
+            clock.config(text=f'{secs // 60:02d}:{secs % 60:02d}')
+            if p['running']:
+                phase_lbl.config(text=L.get(
+                    'pomo_focusing' if p['phase'] == 'focus'
+                    else 'pomo_breaking', ''))
+                start_btn.config(text=L.get('pomo_pause', 'Pause'))
+            elif p['active']:
+                phase_lbl.config(text=L.get('pomo_paused', 'Paused'))
+                start_btn.config(text=L.get('pomo_resume', 'Resume'))
+            else:
+                phase_lbl.config(text=L.get('pomo_ready', 'Ready to focus'))
+                start_btn.config(text=L.get('pomo_start', 'Start'))
+            for minutes, b in chip_btns.items():
+                on = minutes == p['focus_min']
+                b.config(bg='#1f6feb' if on else T['bg2'],
+                         fg='white' if on else T['text'])
+        def _tick():
+            if not clock.winfo_exists():
+                return
+            _paint()
+            self._win.after(500, _tick)
+        _paint()
+        self._win.after(500, _tick)
+
+    def _tab_syscheck(self):
+        T = self.T; L = self.L
+        self._panel_head('🛡', L.get('t_syscheck', 'Restore & system check'),
+                         L.get('sys_sub', ''))
+        state = self.w._syscheck
+        if _is_msix():
+            tk.Label(self._content, text=L.get('sys_msix', ''),
+                     fg=T['orange'], bg=T['bg'], font=('Segoe UI', 10),
+                     wraplength=520, justify='left').pack(
+                         side='top', anchor='w', padx=24, pady=14)
+            return
+        def _card(icon, title_key, desc_key, btn_key, command):
+            card = tk.Frame(self._content, bg=T['panel'])
+            card.pack(side='top', fill='x', padx=24, pady=(12, 0))
+            inner = tk.Frame(card, bg=T['panel'])
+            inner.pack(fill='x', padx=14, pady=12)
+            texts = tk.Frame(inner, bg=T['panel'])
+            texts.pack(side='left', fill='x', expand=True)
+            tk.Label(texts, text=icon + '  ' + L.get(title_key, ''),
+                     fg=T['text'], bg=T['panel'],
+                     font=('Segoe UI', 11, 'bold'), anchor='w').pack(anchor='w')
+            tk.Label(texts, text=L.get(desc_key, ''), fg=T['muted'],
+                     bg=T['panel'], font=('Segoe UI', 9), wraplength=380,
+                     justify='left', anchor='w').pack(anchor='w', pady=(2, 0))
+            self._tool_btn(inner, L.get(btn_key, ''), command).pack(
+                side='right', padx=(10, 0))
+            return card
+        status = tk.Label(self._content, text='', fg=T['muted'], bg=T['bg'],
+                          font=('Segoe UI', 10), wraplength=520,
+                          justify='left')
+        def _show(text, color=None):
+            if status.winfo_exists():
+                status.config(text=text, fg=color or T['muted'])
+        def _result_text():
+            return {'ok': (L.get('sys_check_ok', ''), T['green']),
+                    'restart': (L.get('sys_check_restart', ''), T['green']),
+                    'fail': (L.get('sys_check_fail', ''), T['orange'])}
+        def _paint_state():
+            if state['running']:
+                _show(L.get('sys_check_dism' if state['stage'] == 'dism'
+                            else 'sys_check_sfc', ''))
+            elif state['result'] in _result_text():
+                text, color = _result_text()[state['result']]
+                _show(text, color)
+        def _restore_point():
+            def _go():
+                _show(L.get('sys_rp_btn', 'Create') + '…')
+                inbox = queue.SimpleQueue()
+                def _bg():
+                    ok = create_restore_point()
+                    inbox.put(lambda: _show(
+                        L.get('sys_rp_done' if ok else 'sys_rp_fail', ''),
+                        T['green'] if ok else T['orange']))
+                t = threading.Thread(target=_bg, daemon=True,
+                                     name='RestorePoint')
+                t.start()
+                _ui_pump(self.w.root, inbox, t.is_alive)
+            self._confirm(L.get('sys_rp_confirm', ''), _go,
+                          title=L.get('sys_rp_title', ''),
+                          yes_label=L.get('sys_rp_btn', 'Create'))
+        def _sys_check():
+            if state['running']:
+                _paint_state()
+                return
+            def _go():
+                state.update(running=True, stage='sfc', result='')
+                _paint_state()
+                inbox = queue.SimpleQueue()
+                def _bg():
+                    result = run_syscheck(
+                        lambda stage: state.update(stage=stage))
+                    if result is None:
+                        code = 'fail'
+                    elif 3010 in result:
+                        code = 'restart'
+                    elif result == (0, 0):
+                        code = 'ok'
+                    else:
+                        code = 'fail'
+                    state.update(running=False, stage='', result=code)
+                    def _done():
+                        text, color = _result_text()[code]
+                        _show(text, color)
+                        self.w._toast(text, ms=5000)
+                    inbox.put(_done)
+                t = threading.Thread(target=_bg, daemon=True, name='SysCheck')
+                t.start()
+                # pump on the bar root: the scan (and its toast) must
+                # survive this panel/window being closed meanwhile
+                _ui_pump(self.w.root, inbox, t.is_alive)
+            self._confirm(L.get('sys_check_confirm', ''), _go,
+                          title=L.get('sys_check_title', ''),
+                          yes_label=L.get('sys_check_btn', 'Check'))
+        _card('⏮', 'sys_rp', 'sys_rp_desc', 'sys_rp_btn', _restore_point)
+        _card('🩺', 'sys_check', 'sys_check_desc', 'sys_check_btn',
+              _sys_check)
+        status.pack(side='top', anchor='w', padx=24, pady=(14, 0))
+        _paint_state()
+        def _poll():
+            if not status.winfo_exists():
+                return
+            if state['running']:
+                _paint_state()
+            self._win.after(1500, _poll)
+        self._win.after(1500, _poll)
+
     def _tab_dns(self):
         T = self.T; L = self.L
         f = tk.Frame(self._content, bg=T['bg'])
@@ -11811,6 +12509,16 @@ class Widget:
                 self._hotkeys = None
         # customize window (v2.6)
         self._customize = None
+        # Pomodoro timer (Tools): in-memory only; the bar shows a cell
+        # while it runs or is paused. 'left' is seconds remaining when
+        # paused; while running, 'deadline' (monotonic) is the truth.
+        self._pomo = {'phase': 'focus', 'focus_min': 25, 'break_min': 5,
+                      'left': 25 * 60, 'deadline': None,
+                      'running': False, 'active': False}
+        self.lbl_pomo = None
+        # Restore & system check state, so reopening the panel mid-scan
+        # still shows the stage/result (the scan outlives the panel)
+        self._syscheck = {'running': False, 'stage': '', 'result': ''}
         # rolling history for sparklines
         from collections import deque
         self._hist = {'cpu': deque(maxlen=32), 'ram': deque(maxlen=32),
@@ -12459,19 +13167,114 @@ class Widget:
             MI(t('close'), lambda i, it: self._ui(self._act_quit)),
         )
 
-    def _open_customize(self):
+    def _open_customize(self, tab=None):
         """Open the customize window. Only one instance at a time."""
         try:
             if getattr(self, '_customize', None) is not None:
                 try:
                     self._customize._win.lift(); self._customize._win.focus_force()
+                    if tab:
+                        self._customize.show_tab(tab)
                     return
                 except Exception:
                     self._customize = None
             self._customize = CustomizeWindow(self)
+            if tab:
+                self._customize.show_tab(tab)
         except Exception:
             import traceback as _tb
             _tb.print_exc()
+
+    # ── Pomodoro (Tools) ───────────────────────────────────────────────
+    def pomo_remaining(self):
+        p = self._pomo
+        if p['running'] and p['deadline'] is not None:
+            return max(0.0, p['deadline'] - time.monotonic())
+        return float(p['left'])
+
+    def pomo_toggle(self):
+        """Start / pause / resume. Starting shows the bar cell."""
+        p = self._pomo
+        if p['running']:
+            p['left'] = self.pomo_remaining()
+            p['running'] = False
+            p['deadline'] = None
+        else:
+            if p['left'] <= 0:
+                p['left'] = (p['focus_min'] if p['phase'] == 'focus'
+                             else p['break_min']) * 60
+            p['deadline'] = time.monotonic() + p['left']
+            p['running'] = True
+            if not p['active']:
+                p['active'] = True
+                self._rebuild()         # bar cell appears
+        self._pomo_paint()
+
+    def pomo_reset(self):
+        p = self._pomo
+        was_active = p['active']
+        p.update(phase='focus', left=p['focus_min'] * 60, deadline=None,
+                 running=False, active=False)
+        if was_active:
+            self._rebuild()             # bar cell goes away
+        self._pomo_paint()
+
+    def pomo_set_focus(self, minutes):
+        p = self._pomo
+        if p['running']:
+            return
+        p['focus_min'] = minutes
+        if p['phase'] == 'focus':
+            p['left'] = minutes * 60
+        self._pomo_paint()
+
+    def _pomo_paint(self):
+        lbl = getattr(self, 'lbl_pomo', None)
+        if lbl is None:
+            return
+        try:
+            left = int(round(self.pomo_remaining()))
+            lbl.config(text=f'{left // 60:02d}:{left % 60:02d}',
+                       fg=('#3fb950' if self._pomo['phase'] == 'break'
+                           else '#f85149') if self._pomo['running']
+                       else '#8a9cba')
+        except Exception as _swallowed:
+            _note('Widget._pomo_paint', _swallowed)
+
+    def _pomo_notify(self, body):
+        L = CUST_LABELS.get(self.lang, CUST_LABELS['en'])
+        if getattr(self, '_tray', None):
+            try:
+                self._tray.notify(body, L.get('t_pomodoro', 'Pomodoro'))
+            except Exception as _swallowed:
+                _note('Widget._pomo_notify', _swallowed)
+        try:
+            ctypes.windll.user32.MessageBeep(0x40)
+        except Exception:
+            pass
+        self._toast('🍅  ' + body, ms=4000)
+
+    def _pomo_tick(self):
+        """Called from the update tick: phase transitions + bar countdown."""
+        p = getattr(self, '_pomo', None)
+        if not p or not p['active']:
+            return
+        if p['running'] and self.pomo_remaining() <= 0:
+            L = CUST_LABELS.get(self.lang, CUST_LABELS['en'])
+            if p['phase'] == 'focus':
+                p['phase'] = 'break'
+                p['left'] = p['break_min'] * 60
+                p['deadline'] = time.monotonic() + p['left']
+                self._pomo_notify(L.get('pomo_done_focus',
+                                        'Focus done — break time!'))
+            else:
+                p.update(phase='focus', left=p['focus_min'] * 60,
+                         deadline=None, running=False, active=False)
+                self._pomo_notify(L.get('pomo_done_break',
+                                        'Break over — another round?'))
+                self._rebuild()         # bar cell goes away
+                return
+        self._pomo_paint()
 
     # ── GPU background polling (PDH) ───────────────────────────────────
     def _ensure_gpu_thread(self):
@@ -13092,6 +13895,22 @@ class Widget:
             except Exception as _swallowed:
                 _note('Widget._build_ui', _swallowed)
 
+        # Pomodoro cell: only while a timer runs or is paused, last in
+        # the bar in both styles. Fixed-width time so the bar never
+        # resizes per second; click (without dragging) opens the panel.
+        self.lbl_pomo = None
+        self._pomo_cell = None
+        if getattr(self, '_pomo', {}).get('active'):
+            f = new_cell()
+            tk.Label(f, text='🍅', fg=valcol, bg=cell_bg,
+                     font=('Segoe UI', big), padx=2).pack(side='left')
+            self.lbl_pomo = tk.Label(f, text='25:00', fg='#f85149',
+                                     bg=cell_bg, font=vf, width=5,
+                                     anchor='w', padx=2)
+            self.lbl_pomo.pack(side='left')
+            self._pomo_cell = f
+            self._pomo_paint()
+
         # place cells according to orientation (classic: no separators,
         # tight spacing to save taskbar room; glass: hairline separators
         # inside the pill)
@@ -13143,6 +13962,20 @@ class Widget:
         # (re)bind drag + right-click to all the new widgets
         if hasattr(self, '_show_menu'):
             self._bind_events()
+
+        # Pomodoro cell click -> panel (added after drag binding; a real
+        # drag moves >5px and must not open anything)
+        if getattr(self, '_pomo_cell', None) is not None:
+            press = {}
+            def _pomo_press(e):
+                press['xy'] = (e.x_root, e.y_root)
+            def _pomo_release(e):
+                x0, y0 = press.get('xy', (e.x_root, e.y_root))
+                if abs(e.x_root - x0) <= 5 and abs(e.y_root - y0) <= 5:
+                    self._open_customize('pomodoro')
+            for w in self._all_widgets(self._pomo_cell):
+                w.bind('<Button-1>', _pomo_press, add='+')
+                w.bind('<ButtonRelease-1>', _pomo_release, add='+')
 
     # ── colors ─────────────────────────────────────────────────────────
     # glass metric colours (also used for the sparklines)
@@ -13837,6 +14670,7 @@ class Widget:
             _note('Widget._update', _swallowed)
 
     def _update_tick(self):
+        self._pomo_tick()
         self._follow_taskbar()
         # CPU% is always sampled so history stays continuous for sparklines
         try:    per = psutil.cpu_percent(percpu=True)

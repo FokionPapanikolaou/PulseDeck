@@ -109,7 +109,11 @@ full report* writes that report to your Downloads folder. The *Port
 checker*, *SHA-256 file check*, *QR generator* and *password generator*
 tools also work entirely on your PC: file contents, QR text and generated
 passwords are never sent anywhere (a copied password is cleared from the
-clipboard after 30 seconds).
+clipboard after 30 seconds). The same goes for the *image converter*
+(images are converted locally, originals untouched) and the *Pomodoro*
+timer (kept in memory only). *Restore & system check* runs Windows' own
+restore-point, SFC and DISM tools locally after your confirmation and an
+admin prompt; nothing is sent anywhere.
 
 No other feature makes network requests, apart from the update check below.
 (The earthquake alerts that existed in older versions were removed in 2.8.5.)

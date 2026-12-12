@@ -7,6 +7,20 @@ All notable changes to **PulseDeck** are documented here.
 ## [Unreleased]
 
 ### Added
+- **Three more tools (61 total).** *Image converter* — pick many images,
+  convert to WebP/JPG/PNG with a max-width and quality slider, progress
+  and a before/after size summary; originals are never touched (results
+  go to a `converted` folder, existing names get a suffix), EXIF
+  orientation is respected. *Pomodoro* — focus/break timer (15/25/50
+  minutes + 5-minute break) with a progress ring; while it runs, the
+  countdown also shows as a cell on the bar (both Glass and Classic),
+  clicking it reopens the panel, and phase changes notify via tray,
+  toast and sound. *Restore & system check* — create a restore point
+  and run an SFC + DISM repair scan, each behind a confirmation and one
+  UAC prompt, with the current stage and result shown in the panel (the
+  scan keeps running if the panel closes); hidden in the Microsoft
+  Store version. All three join the Tools tab with search, favorites,
+  descriptions and all 8 languages.
 - **Five new tools (58 total).** *Port checker* — type a port, see which
   app is using it (name, PID, path, protocol) and close it after a
   confirmation; system processes and PulseDeck itself are protected.
