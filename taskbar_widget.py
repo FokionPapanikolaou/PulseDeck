@@ -19,6 +19,7 @@ from ctypes import wintypes
 import faulthandler
 import socket
 import random
+import unicodedata
 
 APP_NAME = 'PulseDeck'       # internal identity: config dir, mutex, registry, Store package
 DISPLAY_NAME = 'PulseDeck'   # user-visible product name (rebrand)
@@ -1580,6 +1581,37 @@ for _lng in list(CUST_LABELS):
 
 for _lng, _v in {'en': 'Handy tools', 'el': 'Χρήσιμα εργαλεία', 'es': 'Utilidades', 'de': 'Praktische Tools', 'fr': 'Outils pratiques', 'it': 'Strumenti utili', 'pt': 'Ferramentas úteis', 'ru': 'Полезные инструменты'}.items():
     CUST_LABELS.setdefault(_lng, {})['cat_utils'] = _v
+
+
+# Tools tab search / category chips / favorites (search placeholder
+# 'tool_search' already exists in TOOL_I18N for all 8 languages)
+for _lng, _d in {
+ 'en': {'tools_all': 'All', 'tools_favorites': 'Favorites',
+        'tools_confirm_badge': 'confirmation',
+        'tools_fav_empty': 'No favorites yet — tap the \u2605 on a tool to pin it here.'},
+ 'el': {'tools_all': 'Όλα', 'tools_favorites': 'Αγαπημένα',
+        'tools_confirm_badge': 'επιβεβαίωση',
+        'tools_fav_empty': 'Δεν έχεις αγαπημένα ακόμη — πάτα το \u2605 σε ένα εργαλείο για να το καρφιτσώσεις εδώ.'},
+ 'es': {'tools_all': 'Todo', 'tools_favorites': 'Favoritos',
+        'tools_confirm_badge': 'confirmación',
+        'tools_fav_empty': 'Aún no hay favoritos: toca la \u2605 de una herramienta para fijarla aquí.'},
+ 'de': {'tools_all': 'Alle', 'tools_favorites': 'Favoriten',
+        'tools_confirm_badge': 'Bestätigung',
+        'tools_fav_empty': 'Noch keine Favoriten — tippe auf den \u2605 eines Tools, um es hier anzuheften.'},
+ 'fr': {'tools_all': 'Tout', 'tools_favorites': 'Favoris',
+        'tools_confirm_badge': 'confirmation',
+        'tools_fav_empty': "Aucun favori pour le moment — touchez le \u2605 d'un outil pour l'épingler ici."},
+ 'it': {'tools_all': 'Tutti', 'tools_favorites': 'Preferiti',
+        'tools_confirm_badge': 'conferma',
+        'tools_fav_empty': 'Nessun preferito — tocca la \u2605 di uno strumento per fissarlo qui.'},
+ 'pt': {'tools_all': 'Tudo', 'tools_favorites': 'Favoritos',
+        'tools_confirm_badge': 'confirmação',
+        'tools_fav_empty': 'Ainda sem favoritos — toque na \u2605 de uma ferramenta para a fixar aqui.'},
+ 'ru': {'tools_all': 'Все', 'tools_favorites': 'Избранное',
+        'tools_confirm_badge': 'подтверждение',
+        'tools_fav_empty': 'Пока нет избранного — нажмите \u2605 у инструмента, чтобы закрепить его здесь.'},
+}.items():
+    CUST_LABELS.setdefault(_lng, {}).update(_d)
 
 
 for _lng, _v in {'en': 'Performance alerts (CPU/RAM/battery)', 'el': 'Ειδοποιήσεις επιδόσεων (CPU/RAM/μπαταρία)', 'es': 'Alertas de rendimiento (CPU/RAM/batería)', 'de': 'Leistungswarnungen (CPU/RAM/Akku)', 'fr': 'Alertes de performance (CPU/RAM/batterie)', 'it': 'Avvisi prestazioni (CPU/RAM/batteria)', 'pt': 'Alertas de desempenho (CPU/RAM/bateria)', 'ru': 'Оповещения о нагрузке (ЦП/ОЗУ/батарея)'}.items():
@@ -3459,6 +3491,7 @@ DEFAULTS = {
     'tooltips':  True,       # hover a metric -> details popup
     'bar_labels': 'icon',    # bar metric marker: 'icon' (glyph) or 'text' (CPU/RAM/…)
     'tools_layout': 'list',  # Tools tab view: 'list' or 'grid' (responsive tiles)
+    'tools_favorites': [],   # Tools tab: starred tool keys, pinned on top
     'sys_view': 'summary',   # System tab view: 'summary' (Speccy-like) or 'advanced'
     'check_updates': True,   # check GitHub for a newer release on launch
     'last_update_check': 0,  # epoch seconds of the last check (throttle)
@@ -9845,6 +9878,32 @@ class CustomizeWindow:
             sub_lbl.config(text=_default_sub, fg=T['muted'])
         tk.Frame(self._content, bg=T['line'], height=1).pack(
             side='top', fill='x', padx=24, pady=(6, 0))
+        # Tools state: search text, active category chip, starred favorites.
+        # The category resets to "All" on every open; favorites persist.
+        _cat = ['all']
+        _favs = [k for k in (self.w.cfg.get('tools_favorites') or [])
+                 if isinstance(k, str)]
+        _last_key = [None]   # (query, category, favorites, layout) painted
+        # Actions that ask for confirmation before running (orange badge).
+        # Panel openers (DNS Boost, Speed Test, Startup Manager, ...) are
+        # NOT destructive and no longer get the orange treatment.
+        _CONFIRM_ACTIONS = ('clear_temp', 'empty_recyclebin', 'reset_gpu',
+                            'restart_explorer', 'hibernate', 'classic_context')
+        def _fold(txt):
+            """Lowercase + strip accents, so 'καδος' finds 'Κάδος'."""
+            return ''.join(c for c in unicodedata.normalize('NFKD', txt or '')
+                           if not unicodedata.combining(c)).casefold()
+        def _needs_confirm(action):
+            return action[0] == 'action' and action[1] in _CONFIRM_ACTIONS
+        def _desc(tkey):
+            return L.get('desc__' + tkey, '')
+        def _toggle_fav(tkey):
+            if tkey in _favs:
+                _favs.remove(tkey)
+            else:
+                _favs.append(tkey)
+            self.w._set('tools_favorites', list(_favs))
+            _paint()
         # search box + layout toggle (one row)
         sr = tk.Frame(self._content, bg=T['bg'])
         sr.pack(side='top', fill='x', padx=24, pady=(10, 2))
@@ -9862,7 +9921,6 @@ class CustomizeWindow:
             if self.w.cfg.get('tools_layout') == mode:
                 return
             self.w._set('tools_layout', mode)
-            _last_q[0] = '\x00'      # force a rebuild: same query, new layout
             _style_toggle(); _paint()
         for mode, icon in (('list', '≣'), ('grid', '▦')):
             b = tk.Label(toggle, text=icon, font=('Segoe UI', 13), padx=10, pady=2,
@@ -9870,10 +9928,90 @@ class CustomizeWindow:
             b.pack(side='left', padx=1)
             b.bind('<Button-1>', lambda e, m=mode: _set_layout(m))
             _btns[mode] = b
-        # section title on the left of the toggle row (search removed)
-        tk.Label(sr, text=L.get('tools', 'Tools'), fg=T['muted'], bg=T['bg'],
-                 font=('Segoe UI', 10), anchor='w').pack(side='left')
-        svar = tk.StringVar()          # always empty → the list shows everything
+        # search field (pill) filling the rest of the row. It is built once
+        # and never rebuilt by _paint, so typing keeps keyboard focus.
+        sbox = tk.Frame(sr, bg=T['panel'], highlightbackground=T['line'],
+                        highlightthickness=1)
+        sbox.pack(side='left', fill='x', expand=True)
+        tk.Label(sbox, text='🔎', bg=T['panel'], fg=T['muted'],
+                 font=('Segoe UI', 10)).pack(side='left', padx=(10, 2), pady=4)
+        svar = tk.StringVar()
+        sentry = tk.Entry(sbox, textvariable=svar, bg=T['panel'],
+                          fg=T['muted'], insertbackground=T['text'],
+                          relief='flat', highlightthickness=0,
+                          font=('Segoe UI', 10))
+        sentry.pack(side='left', fill='x', expand=True, pady=4)
+        clear_lbl = tk.Label(sbox, text='✕', bg=T['panel'], fg=T['muted'],
+                             font=('Segoe UI', 10), cursor='hand2')
+        _ph = [True]   # placeholder text is showing (query is really empty)
+        def _query():
+            return '' if _ph[0] else svar.get().strip()
+        def _set_placeholder():
+            _ph[0] = True
+            svar.set(L.get('tool_search', 'Search tools…'))
+            sentry.config(fg=T['muted'])
+            clear_lbl.pack_forget()
+        def _on_focus_in(_e=None):
+            if _ph[0]:
+                _ph[0] = False
+                svar.set('')
+                sentry.config(fg=T['text'])
+        def _on_focus_out(_e=None):
+            if not svar.get().strip():
+                _set_placeholder()
+                _paint()
+        def _clear_search(_e=None):
+            _ph[0] = False
+            svar.set('')
+            sentry.config(fg=T['text'])
+            clear_lbl.pack_forget()
+            _paint()
+            sentry.focus_set()
+            return 'break'
+        def _on_key(_e=None):
+            if _ph[0]:
+                return
+            if svar.get():
+                clear_lbl.pack(side='right', padx=(2, 10))
+            else:
+                clear_lbl.pack_forget()
+            _paint()
+        sentry.bind('<FocusIn>', _on_focus_in)
+        sentry.bind('<FocusOut>', _on_focus_out)
+        sentry.bind('<KeyRelease>', _on_key)
+        sentry.bind('<Escape>', _clear_search)
+        clear_lbl.bind('<Button-1>', _clear_search)
+        _set_placeholder()
+        # category chips: All, Favorites, then the catalog categories
+        # (short label = text before '&'; full name stays in the header)
+        _chips = {}
+        def _style_chips():
+            for key, b in _chips.items():
+                if key == _cat[0]:
+                    b.config(bg='#1f6feb', fg='white')
+                else:
+                    b.config(bg=T['panel'], fg=T['muted'])
+        def _set_cat(key):
+            if _cat[0] == key:
+                return
+            _cat[0] = key
+            _style_chips(); _paint()
+        _chip_defs = [('all', L.get('tools_all', 'All')),
+                      ('favorites', '★ ' + L.get('tools_favorites', 'Favorites'))]
+        _chip_defs += [(ck, L.get(ck, ck).split('&')[0].strip())
+                       for ck, _ci, _tools in TOOLS_CATALOG]
+        _chip_rows = [tk.Frame(self._content, bg=T['bg']),
+                      tk.Frame(self._content, bg=T['bg'])]
+        _chip_rows[0].pack(side='top', fill='x', padx=24, pady=(8, 0))
+        _chip_rows[1].pack(side='top', fill='x', padx=24, pady=(2, 2))
+        for _idx, (_key, _label) in enumerate(_chip_defs):
+            b = tk.Label(_chip_rows[0] if _idx < 6 else _chip_rows[1],
+                         text=_label, font=('Segoe UI', 9), padx=12, pady=4,
+                         bg=T['panel'], fg=T['muted'], cursor='hand2')
+            b.pack(side='left', padx=2, pady=1)
+            b.bind('<Button-1>', lambda e, k=_key: _set_cat(k))
+            _chips[_key] = b
+        _style_chips()
         # scrollable body
         TILE_W = 150
         _grid_groups = []   # [(container_frame, [tile_widgets])]
@@ -9895,47 +10033,26 @@ class CustomizeWindow:
                 _relayout_grid()
         canvas, body = self._scroll_area(on_resize=_on_resize)
 
-        def _tool_row(parent, tkey, ticon, label, action):
-            destructive = action[0] == 'action' and action[1] not in (
-                'flush_dns', 'classic_context', 'toggle_awake', 'toggle_theme')
-            row = tk.Frame(parent, bg=T['panel'], cursor='hand2')
-            row.pack(fill='x', padx=10, pady=2)
-            inner = tk.Frame(row, bg=T['panel']); inner.pack(fill='x', padx=8, pady=7)
-            tk.Label(inner, text=ticon, bg=T['panel'], fg=T['text'],
-                     font=('Segoe UI', 11), width=2).pack(side='left')
-            tk.Label(inner, text=label, bg=T['panel'],
-                     fg=(T['orange'] if destructive else T['text']),
-                     font=('Segoe UI', 10), anchor='w').pack(side='left', padx=(4, 0))
-            tk.Label(inner, text='›', bg=T['panel'], fg=T['muted'],
-                     font=('Segoe UI', 12)).pack(side='right')
-            kids = [inner] + list(inner.winfo_children())
-            def _enter(_e):
-                row.config(bg=T['bg2'])
-                for c in kids: c.config(bg=T['bg2'])
-                _hint(tkey)
-            def _leave(_e):
-                row.config(bg=T['panel'])
-                for c in kids: c.config(bg=T['panel'])
-                _hint_clear()
-            def _click(_e): self._run_tool(action)
-            for wgt in (row, *kids):
-                wgt.bind('<Enter>', _enter); wgt.bind('<Leave>', _leave)
-                wgt.bind('<Button-1>', _click)
-
-        def _tool_tile(parent, tkey, ticon, label, action):
-            destructive = action[0] == 'action' and action[1] not in (
-                'flush_dns', 'classic_context', 'toggle_awake', 'toggle_theme')
-            tile = tk.Frame(parent, bg=T['panel'], cursor='hand2',
-                            highlightbackground=T['line'], highlightthickness=1,
-                            width=TILE_W - 14, height=82)
-            tile.pack_propagate(False)
-            tk.Label(tile, text=ticon, bg=T['panel'], fg=T['text'],
-                     font=('Segoe UI', 16)).pack(pady=(13, 1))
-            tk.Label(tile, text=label, bg=T['panel'],
-                     fg=(T['orange'] if destructive else T['text']),
-                     font=('Segoe UI', 8), wraplength=TILE_W - 24,
-                     justify='center').pack()
-            kids = [tile] + list(tile.winfo_children())
+        def _kids(w):
+            out = [w]
+            for c in w.winfo_children():
+                out += _kids(c)
+            return out
+        def _star(parent, tkey, bg):
+            on = tkey in _favs
+            st = tk.Label(parent, text='★', bg=bg,
+                          fg=('#f5c542' if on else T['muted']),
+                          font=('Segoe UI', 12), cursor='hand2')
+            # Only the star toggles the favorite; it never runs the tool.
+            st.bind('<Button-1>', lambda e, k=tkey: _toggle_fav(k))
+            return st
+        def _badge(parent, bg):
+            return tk.Label(parent,
+                            text=L.get('tools_confirm_badge', 'confirmation'),
+                            bg=bg, fg=T['orange'], font=('Segoe UI', 8),
+                            padx=6, pady=1, highlightbackground=T['orange'],
+                            highlightthickness=1)
+        def _hover(row, kids, tkey, action, star):
             def _enter(_e):
                 for c in kids: c.config(bg=T['bg2'])
                 _hint(tkey)
@@ -9945,33 +10062,113 @@ class CustomizeWindow:
             def _click(_e): self._run_tool(action)
             for wgt in kids:
                 wgt.bind('<Enter>', _enter); wgt.bind('<Leave>', _leave)
-                wgt.bind('<Button-1>', _click)
+                if wgt is not star:
+                    wgt.bind('<Button-1>', _click)
+
+        def _tool_row(parent, tkey, ticon, label, action):
+            confirm = _needs_confirm(action)
+            row = tk.Frame(parent, bg=T['panel'], cursor='hand2')
+            row.pack(fill='x', padx=10, pady=2)
+            inner = tk.Frame(row, bg=T['panel']); inner.pack(fill='x', padx=8, pady=6)
+            tk.Label(inner, text=ticon, bg=T['panel'], fg=T['text'],
+                     font=('Segoe UI', 11), width=2).pack(side='left')
+            texts = tk.Frame(inner, bg=T['panel'])
+            texts.pack(side='left', fill='x', expand=True, padx=(4, 6))
+            tk.Label(texts, text=label, bg=T['panel'],
+                     fg=(T['orange'] if confirm else T['text']),
+                     font=('Segoe UI', 10), anchor='w').pack(anchor='w')
+            d = _desc(tkey)
+            if d:
+                if len(d) > 95:
+                    d = d[:94].rstrip() + '…'
+                tk.Label(texts, text=d, bg=T['panel'], fg=T['muted'],
+                         font=('Segoe UI', 8), anchor='w').pack(anchor='w')
+            tk.Label(inner, text='›', bg=T['panel'], fg=T['muted'],
+                     font=('Segoe UI', 12)).pack(side='right')
+            star = _star(inner, tkey, T['panel'])
+            star.pack(side='right', padx=(2, 6))
+            if confirm:
+                _badge(inner, T['panel']).pack(side='right', padx=(2, 4))
+            _hover(row, _kids(row), tkey, action, star)
+
+        def _tool_tile(parent, tkey, ticon, label, action):
+            confirm = _needs_confirm(action)
+            tile = tk.Frame(parent, bg=T['panel'], cursor='hand2',
+                            highlightbackground=T['line'], highlightthickness=1,
+                            width=TILE_W - 14, height=82)
+            tile.pack_propagate(False)
+            tk.Label(tile, text=ticon, bg=T['panel'], fg=T['text'],
+                     font=('Segoe UI', 16)).pack(pady=(13, 1))
+            tk.Label(tile, text=label, bg=T['panel'],
+                     fg=(T['orange'] if confirm else T['text']),
+                     font=('Segoe UI', 8), wraplength=TILE_W - 24,
+                     justify='center').pack()
+            star = _star(tile, tkey, T['panel'])
+            star.place(relx=1.0, x=-4, y=1, anchor='ne')
+            if confirm:
+                _badge(tile, T['panel']).place(relx=0.5, rely=1.0, y=-4,
+                                               anchor='s')
+            _hover(tile, _kids(tile), tkey, action, star)
             return tile
 
-        _last_q = ['\x00']   # sentinel; closure-local so it resets per tab build
         def _paint(*_a):
-            q = svar.get().strip().lower()
-            # Only rebuild when the effective query actually changed.  Clearing
-            # the placeholder ('' → '') yields the same list, so skipping the
-            # destroy+rebuild here keeps the search Entry's keyboard focus alive
+            q = _fold(_query())
+            mode = self.w.cfg.get('tools_layout', 'list')
+            key = (q, _cat[0], tuple(_favs), mode)
+            # Only rebuild when something actually changed. Skipping the
+            # destroy+rebuild keeps the search Entry's keyboard focus alive
             # (rebuilding mid-click was stealing focus and reloading the tab).
-            if q == _last_q[0]:
+            if key == _last_key[0]:
                 return
-            _last_q[0] = q
+            _last_key[0] = key
             for c in body.winfo_children():
                 c.destroy()
             _grid_groups.clear()
-            mode = self.w.cfg.get('tools_layout', 'list')
-            shown = False
-            for cat_key, cicon, tools in TOOLS_CATALOG:
-                matches = [(tkey, ticon, action) for tkey, ticon, action in tools
-                           if q in L.get(tkey, tkey).lower()]
-                if not matches:
-                    continue
-                shown = True
+            fav_set = set(_favs)
+            def _matches(tkey):
+                if not q:
+                    return True
+                hay = _fold(L.get(tkey, tkey)) + ' ' + _fold(_desc(tkey))
+                if q in hay:
+                    return True
+                # Greek inflection: 'καδος' should still find 'Κάδου', so a
+                # non-ASCII query also matches without its final letter.
+                return (len(q) >= 4 and not q.isascii()
+                        and q[:-1] in hay)
+            def _fav_tools():
+                return [(tkey, ticon, action)
+                        for _ck, _ci, tools in TOOLS_CATALOG
+                        for tkey, ticon, action in tools
+                        if tkey in fav_set and _matches(tkey)]
+            sections = []   # [(header_text, [(tkey, ticon, action), ...])]
+            if _cat[0] == 'favorites':
+                favs = _fav_tools()
+                if favs:
+                    sections.append(('★ ' + L.get('tools_favorites',
+                                                  'Favorites'), favs))
+            else:
+                # "All" with no search: favorites pinned first, and not
+                # repeated inside their own categories below.
+                pin = _cat[0] == 'all' and not q and bool(fav_set)
+                if pin:
+                    favs = _fav_tools()
+                    if favs:
+                        sections.append(('★ ' + L.get('tools_favorites',
+                                                      'Favorites'), favs))
+                for cat_key, cicon, tools in TOOLS_CATALOG:
+                    if _cat[0] not in ('all', cat_key):
+                        continue
+                    matches = [(tkey, ticon, action)
+                               for tkey, ticon, action in tools
+                               if _matches(tkey)
+                               and not (pin and tkey in fav_set)]
+                    if matches:
+                        sections.append((cicon + '  ' + L.get(cat_key, cat_key),
+                                         matches))
+            for header, matches in sections:
                 sf = tk.Frame(body, bg=T['panel']); sf.pack(fill='x', pady=(6, 4))
                 hdr = tk.Frame(sf, bg=T['panel']); hdr.pack(fill='x', padx=12, pady=(8, 4))
-                tk.Label(hdr, text=cicon + '  ' + L.get(cat_key, cat_key), fg=T['cyan'],
+                tk.Label(hdr, text=header, fg=T['cyan'],
                          bg=T['panel'], font=('Segoe UI', 11, 'bold')).pack(side='left')
                 if mode == 'grid':
                     cont = tk.Frame(sf, bg=T['panel'])
@@ -9983,9 +10180,15 @@ class CustomizeWindow:
                     for tkey, ticon, action in matches:
                         _tool_row(sf, tkey, ticon, L.get(tkey, tkey), action)
                     tk.Frame(sf, bg=T['panel'], height=8).pack()
-            if not shown:
-                tk.Label(body, text=L.get('no_match', 'No matching tools'),
-                         fg=T['muted'], bg=T['bg'], font=('Segoe UI', 10)).pack(pady=24)
+            if not sections:
+                if _cat[0] == 'favorites' and not q:
+                    msg = L.get('tools_fav_empty',
+                                'No favorites yet — tap the ★ on a tool to pin it here.')
+                else:
+                    msg = L.get('no_match', 'No matching tools')
+                tk.Label(body, text=msg, fg=T['muted'], bg=T['bg'],
+                         font=('Segoe UI', 10), wraplength=520,
+                         justify='center').pack(pady=24)
             if mode == 'grid' and _grid_groups:
                 self._win.after_idle(_relayout_grid)
             try: canvas.configure(scrollregion=canvas.bbox('all'))
