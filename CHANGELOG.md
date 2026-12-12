@@ -48,7 +48,12 @@ will be freed before you agree.
   a red trash can in delete confirmations — and gave all 61 tools
   unique colourful icons; page/panel headers, the About links,
   confirmations and toasts now use the same colour-icon rendering
-  instead of monochrome text glyphs.
+  instead of monochrome text glyphs. A final pass replaced the last
+  small/unclear glyphs with drawn colourful icons: stacked storage
+  cylinders (Storage + Storage settings), a speedometer (Optimize
+  drives), the red trash can (Empty Recycle Bin), a pipette with a
+  colour drop (Colour picker), a name tag (Bulk rename) and a globe
+  with a lightning bolt (DNS Boost).
   Rows are compact — no tall gaps around icons. Brand badges in the
   System tab are now clean drawn logos (MSI red italic, AMD arrow,
   AOC red pill, NVIDIA eye, Intel, ASUS, Samsung, LG, Dell, HP,
