@@ -2840,14 +2840,14 @@ for _lng, _d in V215_I18N.items():
 POLISH_I18N = {
  'en': {
         'ap_bar_style': 'Bar style', 'style_glass': 'Glass pill', 'style_classic': 'Classic',
-        'ap_transparent': 'Transparent background', 'ap_opacity': 'Background opacity',
+        'ap_transparent': 'Transparent background', 'ap_opacity': 'Dark-bg opacity',
         'ap_netunit': 'Network speed in', 'wx_unit': 'Temperature unit',
         'cell_net': 'Network', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Disk I/O',
         'cell_batt': 'Battery', 'cell_power': 'Power', 'cell_weather': 'Weather',
         'theme_default': 'Default'},
  'el': {
         'ap_bar_style': 'Στυλ μπάρας', 'style_glass': 'Γυάλινο pill', 'style_classic': 'Κλασικό',
-        'ap_transparent': 'Διάφανο φόντο', 'ap_opacity': 'Αδιαφάνεια φόντου',
+        'ap_transparent': 'Διάφανο φόντο', 'ap_opacity': 'Αδιαφάνεια σκούρου',
         'ap_netunit': 'Ταχύτητα δικτύου σε', 'wx_unit': 'Μονάδα θερμοκρασίας',
         'cell_net': 'Δίκτυο', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Δίσκος (ανάγνωση/εγγραφή)',
         'cell_batt': 'Μπαταρία', 'cell_power': 'Κατανάλωση', 'cell_weather': 'Καιρός',
@@ -2855,42 +2855,42 @@ POLISH_I18N = {
         't_awake': 'Αποτροπή ύπνου'},
  'es': {
         'ap_bar_style': 'Estilo de barra', 'style_glass': 'Píldora de cristal', 'style_classic': 'Clásico',
-        'ap_transparent': 'Fondo transparente', 'ap_opacity': 'Opacidad del fondo',
+        'ap_transparent': 'Fondo transparente', 'ap_opacity': 'Opacidad oscura',
         'ap_netunit': 'Velocidad de red en', 'wx_unit': 'Unidad de temperatura',
         'cell_net': 'Red', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Disco (lectura/escritura)',
         'cell_batt': 'Batería', 'cell_power': 'Consumo', 'cell_weather': 'Tiempo',
         'theme_default': 'Predeterminado', 't_gpureset': 'Reiniciar el controlador de GPU'},
  'de': {
         'ap_bar_style': 'Leistenstil', 'style_glass': 'Glas-Pille', 'style_classic': 'Klassisch',
-        'ap_transparent': 'Transparenter Hintergrund', 'ap_opacity': 'Deckkraft des Hintergrunds',
+        'ap_transparent': 'Transparenter Hintergrund', 'ap_opacity': 'Deckkraft dunkel',
         'ap_netunit': 'Netzwerktempo in', 'wx_unit': 'Temperatureinheit',
         'cell_net': 'Netzwerk', 'cell_wifi': 'WLAN', 'cell_disk': 'Datenträger (Lesen/Schreiben)',
         'cell_batt': 'Akku', 'cell_power': 'Leistung', 'cell_weather': 'Wetter',
         'theme_default': 'Standard'},
  'fr': {
         'ap_bar_style': 'Style de barre', 'style_glass': 'Pilule en verre', 'style_classic': 'Classique',
-        'ap_transparent': 'Fond transparent', 'ap_opacity': 'Opacité du fond',
+        'ap_transparent': 'Fond transparent', 'ap_opacity': 'Opacité sombre',
         'ap_netunit': 'Débit réseau en', 'wx_unit': 'Unité de température',
         'cell_net': 'Réseau', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Disque (lecture/écriture)',
         'cell_batt': 'Batterie', 'cell_power': 'Consommation', 'cell_weather': 'Météo',
         'theme_default': 'Par défaut'},
  'it': {
         'ap_bar_style': 'Stile barra', 'style_glass': 'Pillola in vetro', 'style_classic': 'Classico',
-        'ap_transparent': 'Sfondo trasparente', 'ap_opacity': 'Opacità dello sfondo',
+        'ap_transparent': 'Sfondo trasparente', 'ap_opacity': 'Opacità scura',
         'ap_netunit': 'Velocità di rete in', 'wx_unit': 'Unità di temperatura',
         'cell_net': 'Rete', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Disco (lettura/scrittura)',
         'cell_batt': 'Batteria', 'cell_power': 'Consumo', 'cell_weather': 'Meteo',
         'theme_default': 'Predefinito'},
  'pt': {
         'ap_bar_style': 'Estilo da barra', 'style_glass': 'Pílula de vidro', 'style_classic': 'Clássico',
-        'ap_transparent': 'Fundo transparente', 'ap_opacity': 'Opacidade do fundo',
+        'ap_transparent': 'Fundo transparente', 'ap_opacity': 'Opacidade escura',
         'ap_netunit': 'Velocidade de rede em', 'wx_unit': 'Unidade de temperatura',
         'cell_net': 'Rede', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Disco (leitura/escrita)',
         'cell_batt': 'Bateria', 'cell_power': 'Consumo', 'cell_weather': 'Tempo',
         'theme_default': 'Predefinido', 't_gpureset': 'Reiniciar o controlador da GPU'},
  'ru': {
         'ap_bar_style': 'Стиль панели', 'style_glass': 'Стеклянная пилюля', 'style_classic': 'Классический',
-        'ap_transparent': 'Прозрачный фон', 'ap_opacity': 'Непрозрачность фона',
+        'ap_transparent': 'Прозрачный фон', 'ap_opacity': 'Непрозр. тёмного',
         'ap_netunit': 'Скорость сети в', 'wx_unit': 'Единица температуры',
         'cell_net': 'Сеть', 'cell_wifi': 'Wi-Fi', 'cell_disk': 'Диск (чтение/запись)',
         'cell_batt': 'Батарея', 'cell_power': 'Потребление', 'cell_weather': 'Погода',
@@ -7932,7 +7932,8 @@ class CustomizeWindow:
             c = tk.Canvas(tabs, height=38, bg=T['bg2'], highlightthickness=0, bd=0,
                           cursor='hand2')
             c.pack(fill='x', padx=10, pady=(2 if tid != 'general' else 12, 2))
-            c._label = f'{icon}   {self.L[key]}'
+            c._label = self.L[key]
+            c._tid = tid
             c._state = 'idle'
             c.bind('<Configure>', lambda e, c=c: self._paint_tab(c))
             c.bind('<Button-1>', lambda e, t=tid: self.show_tab(t))
@@ -8101,6 +8102,58 @@ class CustomizeWindow:
                     'battery', 'port', 'hash', 'qr', 'password',
                     'imgconv', 'pomodoro', 'syscheck')
 
+    def _draw_nav_icon(self, c, tid, cx, cy, fg):
+        """Unified 16px line icon for a sidebar entry — same stroke style
+        for all eight (the old mixed emoji rendered at different weights
+        and sizes). Drawn, so no new assets and the colour follows the
+        entry state (dark on the active cyan pill, muted/bright else)."""
+        import math
+        wdt = 2
+        def line(*pts):
+            c.create_line(*pts, fill=fg, width=wdt, capstyle='round',
+                          joinstyle='round')
+        def oval(x0, y0, x1, y1):
+            c.create_oval(x0, y0, x1, y1, outline=fg, width=wdt)
+        if tid == 'general':            # gear
+            oval(cx - 3.5, cy - 3.5, cx + 3.5, cy + 3.5)
+            for i in range(8):
+                a = i * math.pi / 4
+                line(cx + 5.5 * math.cos(a), cy + 5.5 * math.sin(a),
+                     cx + 8 * math.cos(a), cy + 8 * math.sin(a))
+        elif tid == 'metrics':          # bars
+            line(cx - 8, cy + 8, cx + 8, cy + 8)
+            for dx, hh in ((-5, 6), (0, 11), (5, 8)):
+                line(cx + dx, cy + 8, cx + dx, cy + 8 - hh)
+        elif tid == 'appearance':       # sliders
+            for dy, dx in ((-6, 2), (0, -3), (6, 4)):
+                line(cx - 8, cy + dy, cx + 8, cy + dy)
+                oval(cx + dx - 2.5, cy + dy - 2.5, cx + dx + 2.5, cy + dy + 2.5)
+        elif tid == 'weather':          # cloud
+            c.create_polygon(cx - 7, cy + 6, cx - 8, cy + 1, cx - 4, cy - 3,
+                             cx - 1, cy - 7, cx + 4, cy - 6, cx + 7, cy - 2,
+                             cx + 8, cy + 3, cx + 6, cy + 6,
+                             smooth=True, outline=fg, fill='', width=wdt)
+        elif tid == 'history':          # clock with back arrow
+            c.create_arc(cx - 8, cy - 8, cx + 8, cy + 8, start=40,
+                         extent=300, style='arc', outline=fg, width=wdt)
+            line(cx + 8, cy - 5, cx + 5, cy - 8, cx + 8, cy - 8)
+            line(cx, cy, cx, cy - 5)
+            line(cx, cy, cx + 4, cy + 2)
+        elif tid == 'system':           # monitor
+            c.create_rectangle(cx - 8, cy - 7, cx + 8, cy + 4,
+                               outline=fg, width=wdt)
+            line(cx, cy + 4, cx, cy + 8)
+            line(cx - 5, cy + 8, cx + 5, cy + 8)
+        elif tid == 'tools':            # wrench
+            c.create_arc(cx - 1, cy - 9, cx + 9, cy + 1, start=50,
+                         extent=270, style='arc', outline=fg, width=wdt)
+            line(cx + 3, cy - 2, cx - 6, cy + 7)
+            line(cx - 8, cy + 5, cx - 4, cy + 9)
+        elif tid == 'about':            # info
+            oval(cx - 8, cy - 8, cx + 8, cy + 8)
+            c.create_oval(cx - 1, cy - 5, cx + 1, cy - 3, fill=fg, outline=fg)
+            line(cx, cy - 1, cx, cy + 5)
+
     def _paint_tab(self, c, state=None):
         """Draw one sidebar entry: 'active' = cyan pill, 'hover' = soft pill."""
         T = self.T
@@ -8118,7 +8171,8 @@ class CustomizeWindow:
                 c._img = img
                 c.create_image(0, 0, image=img, anchor='nw')
             fg = '#0b0f18' if st == 'active' else (T['text'] if st == 'hover' else T['muted'])
-            c.create_text(16, h // 2, text=c._label, anchor='w', fill=fg,
+            self._draw_nav_icon(c, getattr(c, '_tid', ''), 24, h // 2, fg)
+            c.create_text(44, h // 2, text=c._label, anchor='w', fill=fg,
                           font=('Segoe UI', 10, 'bold' if st == 'active' else 'normal'))
         except Exception as _swallowed:
             _note('CustomizeWindow._paint_tab', _swallowed)
@@ -13530,6 +13584,10 @@ class Widget:
             _note('Widget._rebuild', _swallowed)
         _trace('rebuild start')
         try:
+            # Re-apply transparent/opacity mode too: Settings Apply only
+            # merged cfg + rebuilt, so toggling transparency or opacity
+            # there never reached the window (stale alpha/colour key).
+            self._apply_bg_mode()
             self._build_ui(); self._position()
             # Re-assert the colour key: after the window resizes, Windows can
             # stop keying out the background and show it as a dark box.
@@ -13550,6 +13608,12 @@ class Widget:
 
     # ── UI ─────────────────────────────────────────────────────────────
     def _build_ui(self):
+        _job = getattr(self, '_hover_poll_job', None)
+        if _job:
+            try: self.root.after_cancel(_job)
+            except Exception: pass
+            self._hover_poll_job = None
+        self._hover_cell = None
         # Destroy only the bar cells — skip Toplevel children so that any
         # open dialogs (Customize window, donate card, history popup, etc.)
         # survive a rebuild.
@@ -13708,7 +13772,7 @@ class Widget:
 
         # metrics container — outer frame stays on the chroma key so the
         # pill's rounded corners key out to transparent on the taskbar
-        mc = tk.Frame(self.root, bg=self.bg)
+        mc = tk.Frame(self.root, bg=(cell_bg if glass_clear else self.bg))
         mc.pack(side='top', anchor='w')
         if glass and not glass_clear:
             pill_cv = tk.Canvas(mc, bg=self.bg, highlightthickness=0, bd=0)
@@ -13757,15 +13821,15 @@ class Widget:
                 # coloured value below, natural widths (no fixed boxes,
                 # so no empty space) — the sparkline sits right beside it
                 f = new_cell()
-                col = tk.Frame(f, bg=cell_bg); col.pack(side='left', padx=1)
+                col = tk.Frame(f, bg=cell_bg); col.pack(side='left', padx=1, fill='y')
                 top = tk.Label(col, text=name, fg=muted, bg=cell_bg,
                                font=('Segoe UI', max(7, small - 3), 'bold'),
                                anchor='w', padx=1, pady=0)
-                top.pack(side='top', anchor='w')
+                top.pack(side='top', anchor='w', fill='x')
                 v = tk.Label(col, text='', fg=color or valcol, bg=cell_bg,
                              font=('Segoe UI', big + 1, 'bold'),
                              anchor='w', padx=1, pady=0)
-                v.pack(side='top', anchor='w'); self._rgb_targets.append(v)
+                v.pack(side='top', anchor='w', fill='x'); self._rgb_targets.append(v)
                 return f, v, (top if has_top else None)
             f = new_cell(); icon(icon_name, f)
             # In transparent mode, an oversize `width=` chunk of the label
@@ -13996,13 +14060,14 @@ class Widget:
                 f.pack(side='left', padx=(0 if i == 0 else 7, 0))
 
         if glass:
-            # hover highlight per cell: bound on the frame AND every
-            # child, and the cell background is opaque to the mouse
-            # (see hit background above), so the full cell — padding,
-            # labels, sparkline — triggers it with no dead zones.
-            # Leave only un-highlights once the pointer is truly outside
-            # the frame, so moving between children never flickers.
-            # (tooltips bind afterwards with add='+', drag unaffected)
+            # Hover by POINTER POLLING, not Enter/Leave: exact-key pixels
+            # are click-through on Windows and child widgets fragment
+            # Enter/Leave, which left dead spots all over the transparent
+            # bar (gaps, padding, above/below shorter cells, icon edges).
+            # Polling the pointer against the bar rect + cell rects makes
+            # EVERY point of the bar belong to its nearest cell — hover
+            # highlight and tooltip alike — with no flicker between
+            # children. Drag/tooltips/pomodoro click are unaffected.
             def _set_cell_bg(frame, bg):
                 try:
                     frame.config(bg=bg)
@@ -14011,24 +14076,53 @@ class Widget:
                         except Exception: pass
                 except Exception as _swallowed:
                     _note('Widget._build_ui._set_cell_bg', _swallowed)
-            for f in cells:
-                def _enter(_e, fr=f):
-                    _set_cell_bg(fr, hover_bg)
-                def _leave(_e, fr=f):
-                    try:
-                        x, y = fr.winfo_pointerxy()
-                        inside = (fr.winfo_rootx() <= x < fr.winfo_rootx() + fr.winfo_width()
-                                  and fr.winfo_rooty() <= y < fr.winfo_rooty() + fr.winfo_height())
-                    except Exception:
-                        inside = False
-                    if not inside:
-                        _set_cell_bg(fr, cell_bg)   # invisible hit bg in glass-clear
-                for w in self._all_widgets(f):
-                    w.bind('<Enter>', _enter, add='+')
-                    w.bind('<Leave>', _leave, add='+')
+            _tip_map = {id(fr): (k, x, fr) for fr, k, x in self._tip_cells}
+            self._glass_cells = cells
+            def _hover_poll():
+                try:
+                    cur = None
+                    if self._visible and cells:
+                        x, y = self.root.winfo_pointerxy()
+                        bx, by = self._bar_screen_xy()
+                        bw = self.root.winfo_width(); bh = self.root.winfo_height()
+                        if bx <= x < bx + bw and by <= y < by + bh:
+                            best = None
+                            for f in cells:
+                                fx, fy = f.winfo_rootx(), f.winfo_rooty()
+                                fw, fh = f.winfo_width(), f.winfo_height()
+                                if fx <= x < fx + fw and fy <= y < fy + fh:
+                                    cur = f; break
+                                d = (abs(fy + fh / 2 - y) if vertical
+                                     else abs(fx + fw / 2 - x))
+                                if best is None or d < best[0]:
+                                    best = (d, f)
+                            if cur is None and best is not None:
+                                cur = best[1]
+                    if cur is not getattr(self, '_hover_cell', None):
+                        prev = getattr(self, '_hover_cell', None)
+                        if prev is not None:
+                            _set_cell_bg(prev, cell_bg)
+                        self._hover_cell = cur
+                        if cur is not None:
+                            _set_cell_bg(cur, hover_bg)
+                            tip = _tip_map.get(id(cur))
+                            if tip and self.cfg.get('tooltips') and \
+                                    getattr(self, '_tip_for', None) != tip:
+                                if self._tip_hide_job:
+                                    try: self.root.after_cancel(self._tip_hide_job)
+                                    except Exception: pass
+                                    self._tip_hide_job = None
+                                self._show_tip(*tip)
+                        elif getattr(self, '_tip', None) is not None and \
+                                not self._tip_hide_job:
+                            self._tip_hide_job = self.root.after(180, self._hide_tip)
+                except Exception as _swallowed:
+                    _note('Widget._build_ui._hover_poll', _swallowed)
+                self._hover_poll_job = self.root.after(40, _hover_poll)
+            self._hover_poll_job = self.root.after(40, _hover_poll)
 
         # hover tooltips with details
-        if self.cfg.get('tooltips'):
+        if self.cfg.get('tooltips') and not glass:
             for frame, kind, extra in self._tip_cells:
                 self._bind_hover(frame, kind, extra)
 
@@ -15056,7 +15150,14 @@ class Widget:
         except Exception as _swallowed: _note('Widget._update_once', _swallowed)
 
     def _set_opacity(self, v):
-        self._set('opacity', v); self.root.attributes('-alpha', v)
+        # Opacity is the DARK background's opacity; picking a value while
+        # fully transparent means the user wants that dark bg back.
+        self._set('opacity', v)
+        if self.cfg.get('transparent_bg'):
+            self._set('transparent_bg', False)
+            self._apply_bg_mode(); self._pending_rebuild = True
+        else:
+            self.root.attributes('-alpha', v)
 
     def _set_scale(self, v):
         self._set('font_scale', v); self._pending_rebuild = True

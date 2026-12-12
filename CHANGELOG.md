@@ -21,13 +21,17 @@ will be freed before you agree.
   metric shows a small muted label (e.g. *CPU · 4.5 GHz*), a big coloured
   value and a live mini graph (sparkline) for CPU, RAM, GPU and network —
   blue, green, purple and orange, turning red over 85% load, with a hover
-  highlight that catches over the whole cell (padding included, no dead
-  zones), arrows-only network rates and the weather city under the
+  highlight and tooltip that catch over the whole bar surface (pointer
+  polling — no dead zones in gaps or padding), arrows-only network
+  rates and the weather city under the
   temperature. RAM and VRAM labels show used/total (e.g. *RAM · 9/18*,
   *GPU · 1.2/8*). By default the background is fully transparent:
   the cells float directly on the taskbar (adaptive chroma key, colours
   adjusted for light taskbars) with no separators and no dark box;
-  turn transparency off for a dark glass pill with opacity instead.
+  turn transparency off for a dark glass pill instead (the opacity
+  setting is that dark background's opacity, and transparency/opacity
+  changes in Settings now apply immediately). Settings sidebar entries
+  use one unified line-icon set.
   Prefer the old look? Settings → Appearance → Bar style → *Classic*
   brings back the icon-and-numbers bar exactly as before, including the
   opt-in mini graphs setting.
