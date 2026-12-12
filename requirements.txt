@@ -12,3 +12,5 @@ Pillow>=13,<14
 # pin these after the next release build records what was used.
 psutil
 pystray
+# QR generator (pure Python, no native deps):
+segno
