@@ -13560,27 +13560,60 @@ class Widget:
                 _note('Widget._build_ui', _swallowed)
             w.destroy()
         self._imgs = []
-        # ── bar style: 'glass' pill (default) or 'classic' ──
-        # Glass keeps the chroma key OUTSIDE the pill: the root/container
-        # background stays self.bg (the adaptive key, keyed out to
-        # transparent), while everything inside the pill sits on the dark
-        # panel colour. Icons are matted onto the panel (see _matte_icon)
-        # so no key-coloured halo appears on light taskbars.
+        # ── bar style: 'glass' (default) or 'classic' ──
+        # Glass v2 is compact and, with transparent_bg on (the default),
+        # has NO panel at all: the cells float directly on the taskbar,
+        # their background being the adaptive chroma key (keyed out to
+        # transparent), separated by hairlines. Colours adapt to a light
+        # taskbar (darker metric/muted tones) so nothing washes out.
+        # With transparency off, glass sits in the dark pill panel with
+        # the configured opacity instead. Icons matte onto whatever the
+        # cells sit on (key or panel) so no halo appears.
         glass = self.cfg.get('bar_style', 'glass') == 'glass'
         self._glass = glass
-        panel = CUST_THEME['panel']; hover_bg = CUST_THEME['bg2']
-        line_col = '#2b3648'; muted = CUST_THEME['muted']
-        cell_bg = panel if glass else self.bg
-        self._icon_matte = panel if glass else None
-        MCOL = {'cpu': '#58a6ff', 'ram': '#3fb950', 'gpu': '#bc8cff',
-                'net': '#ffa657', 'wifi': '#58a6ff', 'disk': '#ffa657',
-                'batt': '#3fb950', 'power': '#ffd64a', 'weather': '#3fc3ff'}
+        glass_clear = glass and bool(self.cfg.get('transparent_bg'))
+        self._glass_clear = glass_clear
+        panel = CUST_THEME['panel']
+        # light taskbar? judge by the adaptive key luminance
+        _key = self.bg if isinstance(getattr(self, 'bg', None), str) else ''
+        _lum = 0.0
+        if _key.startswith('#') and len(_key) == 7:
+            _r, _g, _b = (int(_key[i:i + 2], 16) for i in (1, 3, 5))
+            _lum = (0.2126 * _r + 0.7152 * _g + 0.0722 * _b) / 255.0
+        light_tb = glass_clear and _lum > 0.6
+        self._glass_light = light_tb
+        def _blend(c1, c2, t):
+            return '#' + ''.join(
+                f'{round(int(c1[i:i+2], 16) * (1 - t) + int(c2[i:i+2], 16) * t):02x}'
+                for i in (1, 3, 5))
+        if glass_clear:
+            cell_bg = self.bg
+            muted = '#44546e' if light_tb else CUST_THEME['muted']
+            line_col = (_blend(_key, '#44546e', 0.45) if light_tb
+                        else _blend(_key, '#8a9cba', 0.4))
+            hover_bg = _blend(_key, '#000000' if light_tb else '#ffffff', 0.14)
+        else:
+            cell_bg = panel if glass else self.bg
+            muted = CUST_THEME['muted']; line_col = '#2b3648'
+            hover_bg = CUST_THEME['bg2']
+        self._icon_matte = panel if (glass and not glass_clear) else None
+        self._spark_bg = cell_bg if (isinstance(cell_bg, str)
+                                     and cell_bg.startswith('#')) else panel
+        if light_tb:
+            MCOL = {'cpu': '#0969da', 'ram': '#1a7f37', 'gpu': '#8250df',
+                    'net': '#bc4c00', 'wifi': '#0969da', 'disk': '#bc4c00',
+                    'batt': '#1a7f37', 'power': '#9a6700', 'weather': '#0b7285'}
+        else:
+            MCOL = {'cpu': '#58a6ff', 'ram': '#3fb950', 'gpu': '#bc8cff',
+                    'net': '#ffa657', 'wifi': '#58a6ff', 'disk': '#ffa657',
+                    'batt': '#3fb950', 'power': '#ffd64a', 'weather': '#3fc3ff'}
+        self._glass_colors = MCOL
         # sparkline width budget: many cells -> narrower, then none
         _vis = sum(1 for k in ('show_cpu', 'show_ram', 'show_gpu', 'show_net',
                                'show_wifi', 'show_disk', 'show_batt',
                                'show_power', 'show_weather')
                    if self.cfg.get(k)) + len(self.cfg.get('disks') or [])
-        spark_w = 36 if _vis <= 6 else (26 if _vis <= 8 else 0)
+        spark_w = 44 if _vis <= 6 else (34 if _vis <= 8 else 0)
         # (re)load the weather glyphs against the CURRENT chroma key —
         # see _load_wx_icons for why this can't happen in __init__
         self._wx_icons = self._load_wx_icons()
@@ -13656,7 +13689,7 @@ class Widget:
             else:
                 return None
             c = tk.Canvas(parent, width=w,
-                          height=18 if glass else max(14, (self.H if not vertical else 18) - 6),
+                          height=22 if glass else max(14, (self.H if not vertical else 18) - 6),
                           bg=cell_bg, highlightthickness=0, bd=0)
             c.pack(side='left', padx=(1, 2))
             return c
@@ -13665,11 +13698,11 @@ class Widget:
         # pill's rounded corners key out to transparent on the taskbar
         mc = tk.Frame(self.root, bg=self.bg)
         mc.pack(side='top', anchor='w')
-        if glass:
+        if glass and not glass_clear:
             pill_cv = tk.Canvas(mc, bg=self.bg, highlightthickness=0, bd=0)
             pill_cv.place(x=0, y=0, relwidth=1, relheight=1)
             inner = tk.Frame(mc, bg=panel)
-            inner.pack(padx=10, pady=4)
+            inner.pack(padx=7, pady=2)
             def _draw_pill(_e=None):
                 try:
                     w = mc.winfo_width(); h = mc.winfo_height()
@@ -13705,14 +13738,18 @@ class Widget:
             Glass: small muted name (+detail) on top, coloured value below,
             no glyph — the sparkline next to it carries the identity."""
             if glass and name:
+                # compact v2 cell: muted "CPU · 4.5 GHz" on top, big
+                # coloured value below, natural widths (no fixed boxes,
+                # so no empty space) — the sparkline sits right beside it
                 f = new_cell()
-                col = tk.Frame(f, bg=cell_bg); col.pack(side='left', padx=2)
+                col = tk.Frame(f, bg=cell_bg); col.pack(side='left', padx=1)
                 top = tk.Label(col, text=name, fg=muted, bg=cell_bg,
-                               font=('Segoe UI', max(7, small - 2), 'bold'),
-                               anchor='w', padx=2, pady=0, width=9)
+                               font=('Segoe UI', max(7, small - 3), 'bold'),
+                               anchor='w', padx=1, pady=0)
                 top.pack(side='top', anchor='w')
                 v = tk.Label(col, text='', fg=color or valcol, bg=cell_bg,
-                             font=vf, anchor='w', padx=2, pady=0, width=9)
+                             font=('Segoe UI', big + 1, 'bold'),
+                             anchor='w', padx=1, pady=0)
                 v.pack(side='top', anchor='w'); self._rgb_targets.append(v)
                 return f, v, (top if has_top else None)
             f = new_cell(); icon(icon_name, f)
@@ -13746,7 +13783,7 @@ class Widget:
         self.lbl_disk_r = self.lbl_disk_w = None
         self.lbl_batt = None
         self.lbl_wifi = self.lbl_wifi_top = None
-        self.lbl_wx = self.lbl_wx_icon = None
+        self.lbl_wx = self.lbl_wx_icon = self.lbl_wx_city = None
         self.lbl_net_icon = None
         self._net_icon_imgs = {}
         self.lbl_power = self.lbl_power_top = None
@@ -13773,7 +13810,9 @@ class Widget:
             # topology for cable, the globe when undetermined (e.g. offline)
             _NET_FILE = {'wifi': 'net_wifi.png', 'eth': 'net_eth.png'}
             kind = getattr(self._slow, 'net_kind', None)
-            self.lbl_net_icon = icon(_NET_FILE.get(kind, 'net.png'), f)
+            # glass: arrows only, no cable/globe glyph (it dwarfed the cell)
+            self.lbl_net_icon = (None if glass
+                                 else icon(_NET_FILE.get(kind, 'net.png'), f))
             self._net_kind_shown = kind
             self._net_icon_imgs = {}
             if self.lbl_net_icon is not None:
@@ -13868,10 +13907,26 @@ class Widget:
             self.lbl_wx_icon = tk.Label(f, image=self._wx_icons.get('wx_cloudy'),
                                         bg=cell_bg, bd=0)
             self.lbl_wx_icon.pack(side='left', padx=(4, 1))
-            self.lbl_wx = tk.Label(f, text='', fg=(MCOL['weather'] if glass else valcol),
-                                   bg=cell_bg,
-                                   font=(vf if not stacked else nf), width=5, anchor='w', padx=2)
-            self.lbl_wx.pack(side='left'); self._rgb_targets.append(self.lbl_wx)
+            if glass:
+                # temperature big, city muted underneath
+                col = tk.Frame(f, bg=cell_bg); col.pack(side='left', padx=1)
+                self.lbl_wx = tk.Label(col, text='', fg=MCOL['weather'],
+                                       bg=cell_bg,
+                                       font=('Segoe UI', big + 1, 'bold'),
+                                       anchor='w', padx=1, pady=0)
+                self.lbl_wx.pack(side='top', anchor='w')
+                self._rgb_targets.append(self.lbl_wx)
+                self.lbl_wx_city = tk.Label(col, text='', fg=muted,
+                                            bg=cell_bg,
+                                            font=('Segoe UI', max(7, small - 3)),
+                                            anchor='w', padx=1, pady=0)
+                self.lbl_wx_city.pack(side='top', anchor='w')
+            else:
+                self.lbl_wx_city = None
+                self.lbl_wx = tk.Label(f, text='', fg=valcol,
+                                       bg=cell_bg,
+                                       font=(vf if not stacked else nf), width=5, anchor='w', padx=2)
+                self.lbl_wx.pack(side='left'); self._rgb_targets.append(self.lbl_wx)
             self._tip_cells.append((f, 'weather', None))
         builders = {'cpu': b_cpu, 'ram': b_ram, 'gpu': b_gpu, 'net': b_net,
                     'wifi': b_wifi, 'disk': b_disk, 'batt': b_batt, 'power': b_power,
@@ -13921,7 +13976,7 @@ class Widget:
                         side='top', fill='x', padx=6, pady=3)
                 else:
                     tk.Frame(inner, bg=line_col, width=1).pack(
-                        side='left', fill='y', padx=4, pady=5)
+                        side='left', fill='y', padx=3, pady=4)
             if vertical:
                 f.pack(side='top', anchor='w')
             else:
@@ -13949,7 +14004,7 @@ class Widget:
                     except Exception:
                         inside = False
                     if not inside:
-                        _set_cell_bg(fr, panel)
+                        _set_cell_bg(fr, cell_bg)   # transparent key in glass-clear
                 for w in self._all_widgets(f):
                     w.bind('<Enter>', _enter, add='+')
                     w.bind('<Leave>', _leave, add='+')
@@ -13988,8 +14043,12 @@ class Widget:
         if p >= 85: return '#f85149'
         if p >= 70: return '#ff7b72'
         if p >= 50: return '#ffa657'
-        # glass: calm state keeps the metric's own colour
+        # glass: calm state keeps the metric's own colour (darker variant
+        # on a light taskbar, where the bright tones wash out)
         if base and getattr(self, '_glass', False):
+            if getattr(self, '_glass_light', False):
+                return {'#58a6ff': '#0969da', '#3fb950': '#1a7f37',
+                        '#bc8cff': '#8250df'}.get(base, base)
             return base
         return self.theme['val']
 
@@ -14023,11 +14082,13 @@ class Widget:
         elif glass and not normalize and vals[-1] >= 85:
             col = '#f85149'               # over the limit: red, like the value
         if glass:
-            # soft fill under the line: metric colour blended into the panel
+            # soft fill under the line: metric colour blended into whatever
+            # the cell sits on (taskbar key when transparent, else panel)
             try:
-                panel = CUST_THEME['panel']
+                panel = getattr(self, '_spark_bg', CUST_THEME['panel'])
+                _a = 0.18 if getattr(self, '_glass_clear', False) else 0.28
                 mix = '#' + ''.join(
-                    f'{int(int(col[i:i+2], 16) * 0.28 + int(panel[i:i+2], 16) * 0.72):02x}'
+                    f'{int(int(col[i:i+2], 16) * _a + int(panel[i:i+2], 16) * (1 - _a)):02x}'
                     for i in (1, 3, 5))
                 canvas.create_polygon(
                     flat + [pts[-1][0], h - 1, pts[0][0], h - 1],
@@ -14707,7 +14768,7 @@ class Widget:
                 # stacked: GHz on top, % below (glass: name + short detail)
                 if getattr(self, '_glass', False):
                     self.lbl_cpu_top.config(
-                        text=(f'CPU {ghz:.1f}G' if ghz else 'CPU'))
+                        text=(f'CPU · {ghz:.1f} GHz' if ghz else 'CPU'))
                 else:
                     self.lbl_cpu_top.config(text=(f'{ghz:.1f} GHz' if ghz else ''))
                 self.lbl_cpu.config(text=f'{cpu:3.0f}%',
@@ -14734,7 +14795,7 @@ class Widget:
             used_gb = vm.used / 1073741824
             if self.lbl_ram_top is not None:
                 if getattr(self, '_glass', False):
-                    self.lbl_ram_top.config(text=f'RAM {used_gb:.1f}G')
+                    self.lbl_ram_top.config(text=f'RAM · {used_gb:.1f} GB')
                 else:
                     self.lbl_ram_top.config(text=self._used_total(used_gb, vm.total / 1073741824))
                 self.lbl_ram.config(text=f'{ram:3.0f}%',
@@ -14825,7 +14886,7 @@ class Widget:
                 if self.lbl_wifi_top is not None:
                     band = wi.get('band') or 'Wi-Fi'
                     self.lbl_wifi_top.config(
-                        text=(f"WIFI {band.replace(' GHz', 'G')}"
+                        text=(f'WIFI · {band}'
                               if getattr(self, '_glass', False)
                               else band))
         if self.lbl_batt:
@@ -14863,7 +14924,7 @@ class Widget:
             if getattr(self, 'lbl_gpu_top', None) is not None:
                 if getattr(self, '_glass', False):
                     self.lbl_gpu_top.config(
-                        text=(f'GPU {self._gpu_mem:.1f}G'
+                        text=(f'GPU · {self._gpu_mem:.1f} GB'
                               if self._gpu_mem is not None else 'GPU'))
                 else:
                     self.lbl_gpu_top.config(
@@ -14878,6 +14939,9 @@ class Widget:
                 if ic is not None:
                     self.lbl_wx_icon.config(image=ic)
                 self.lbl_wx.config(text=f"{w['temp']}{sym}")
+                if getattr(self, 'lbl_wx_city', None) is not None:
+                    self.lbl_wx_city.config(
+                        text=str(w.get('city') or '')[:16])
             else:
                 self.lbl_wx.config(text='—')
         # ── power label (CPU+GPU estimated watts) ──

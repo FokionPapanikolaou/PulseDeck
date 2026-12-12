@@ -43,12 +43,15 @@
 ## ✨ Features
 
 ### 🆕 What's new in 2.16
-- **Glass pill bar (new default look)** — the widget sits in a dark glass
-  pill with a small muted name, a coloured value and a **live mini graph**
-  for CPU, RAM, GPU and network (blue, green, purple, orange — red over
-  85%), with a hover highlight per metric. It still blends into light and
-  dark taskbars. Prefer the old look? Settings → Appearance → Bar style →
-  *Classic*.
+- **Glass bar (new default look)** — compact and taskbar-height, with a
+  small muted label (*CPU · 4.5 GHz*), a big coloured value and a **live
+  mini graph** for CPU, RAM, GPU and network (blue, green, purple,
+  orange — red over 85%), hover highlight per metric and the weather
+  city under the temperature. The background is **fully transparent** by
+  default — the cells float on the taskbar with hairline separators, no
+  dark box, colours adapted to light taskbars; turn transparency off
+  for a dark glass pill. Prefer the old look? Settings → Appearance →
+  Bar style → *Classic*.
 - **Tools tab, reorganised** — **61 tools** with search-as-you-type
   (accent-insensitive), category chips, **★ favorites** pinned to the top,
   a description under every tool, and an orange *confirmation* badge on the
@@ -123,7 +126,7 @@ Point at any metric for a popup panel:
   chips and ★ favorites in Settings → Tools.
 
 ### Layout
-- **Glass pill** (default) or **Classic** bar style — switch in
+- **Glass** (default, transparent background) or **Classic** bar style — switch in
   Settings → Appearance
 - **Horizontal** (on the taskbar) or **Vertical** (stacked panel above the taskbar)
 - **Two-row mode** — each metric shows its detail on top (e.g. `3.3 GHz`) and % below
@@ -132,7 +135,7 @@ Point at any metric for a popup panel:
 ### Smart display
 - **Color warnings** — values turn red as load climbs over 85%
 - **Mini graphs (sparklines)** — live history line per metric in the glass
-  pill; optional CPU & RAM graphs in the classic style
+  bar; optional CPU & RAM graphs in the classic style
 - **10 color themes** including **gaming** styles:
   - Classic: Default · Ocean · Matrix · Amber · Mono
   - 🎮 Gaming: **Neon** · **Cyber** · **Inferno** · **Plasma** · **RGB** (animated rainbow wave!)
@@ -180,9 +183,10 @@ you may need to expand the hidden-icons ▲ arrow):
 | **Right-click the tray icon** | Open the full settings menu |
 | Left-click + drag the widget | Move it (when not in transparent mode) |
 
-By default the widget sits in a **glass pill** on the taskbar; switch to the
-**Classic** style in Settings → Appearance for the clean, fully transparent
-overlay (only icons and numbers, no background box). On first launch a banner
+By default the widget uses the **glass** style on a fully transparent
+background — compact metric cells floating on the taskbar, no background
+box (turn transparency off for a dark glass pill). Switch to **Classic**
+in Settings → Appearance for the original icon-and-numbers overlay. On first launch a banner
 points you to the tray icon, and a one-time card explains the connection
 (ping) monitor.
 
@@ -198,7 +202,7 @@ points you to the tray icon, and a one-time card explains the connection
 - **Network unit** — MB/s (bytes) or Mbps (bits)
 - **Theme** — 10 color schemes (incl. gaming + RGB)
 - **Language** — 8 languages
-- **Bar style** — Glass pill / Classic
+- **Bar style** — Glass / Classic
 - **Mini graphs** — toggle sparklines (classic style)
 - **Tools** — 61 tools with search, categories and ★ favorites
 - **Hide in fullscreen** — taskbar-like behavior
