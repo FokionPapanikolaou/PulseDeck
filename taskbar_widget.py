@@ -1122,6 +1122,276 @@ TOOL_DESC = {
 }
 for _lng, _d in TOOL_DESC.items():
     CUST_LABELS.setdefault(_lng, {}).update({'desc__' + k: v for k, v in _d.items()})
+
+# ── New tools batch (port checker, DNS apply, SHA-256, QR, password) ────
+for _lng, _d in {
+ 'en': {'t_port':'Port checker','desc__t_port':'Which app is using a port',
+        't_dnsapply':'Apply DNS','desc__t_dnsapply':'Set the fastest DNS with one click',
+        't_hash':'SHA-256 file check','desc__t_hash':'Verify a download is genuine',
+        't_qr':'QR generator','desc__t_qr':'Link or text to a QR code',
+        't_password':'Password generator','desc__t_password':'Strong passwords, made locally',
+        'port_sub':'For when a port is "taken" and you don\'t know by what.',
+        'port_check':'Check','port_free':'Port {p} is free — nothing is using it.',
+        'port_invalid':'Enter a port number between 1 and 65535.',
+        'port_kill':'Close app','port_protected':'Protected system process',
+        'port_confirm_title':'Close {name}?',
+        'port_confirm':'{name} (PID {pid}) will be closed. Unsaved work in it may be lost.',
+        'port_killed':'{name} closed — port {p} is free.',
+        'port_kill_fail':'Could not close {name}. It may need admin rights.',
+        'dns_apply':'Apply','dns_revert':'Back to automatic (router)',
+        'dns_applied':'DNS set to {ip}.','dns_reverted':'DNS is automatic again (from the router).',
+        'dns_apply_fail':'DNS was not changed (admin approval declined or it failed).',
+        'dns_confirm_title':'Set DNS to {ip}?',
+        'dns_confirm':'Windows will ask for admin approval. You can switch back to automatic any time.',
+        'dns_revert_title':'Back to automatic DNS?',
+        'dns_revert_body':'Windows will ask for admin approval and use the router\'s DNS again.',
+        'dns_msix':'Applying DNS is not available in the Microsoft Store version — use the network settings below.',
+        'hash_sub':'Pick a file: its SHA-256 is calculated locally and compared with the expected one.',
+        'hash_choose':'Choose file…','hash_compare':'Compare','hash_computing':'Calculating…',
+        'hash_match':'✓ Match — the file is genuine and intact.',
+        'hash_mismatch':'✗ No match — do not trust this file.',
+        'hash_expected':'Paste the expected hash','hash_copy':'Copy hash','hash_copied':'Hash copied',
+        'qr_sub':'Link or text → QR code to copy or save as PNG. Made locally.',
+        'qr_create':'Create','qr_copy':'Copy image','qr_save':'Save PNG','qr_saved':'QR saved',
+        'qr_copied':'QR image copied','qr_placeholder':'https://example.com or any text',
+        'pw_sub':'A strong password, made locally — it never leaves this PC.',
+        'pw_new':'New password','pw_copy':'Copy','pw_copied':'Copied — clipboard clears in 30 s',
+        'pw_length':'Length','pw_symbols':'Symbols (!@#$…)',
+        'pw_medium':'Fair — use 16+ characters','pw_strong':'Strong','pw_very':'Very strong'},
+ 'el': {'t_port':'Έλεγχος port','desc__t_port':'Ποια εφαρμογή χρησιμοποιεί ένα port',
+        't_dnsapply':'Εφαρμογή DNS','desc__t_dnsapply':'Ο γρηγορότερος DNS με ένα κλικ',
+        't_hash':'Έλεγχος αρχείου SHA-256','desc__t_hash':'Έλεγξε ότι ένα download είναι αυθεντικό',
+        't_qr':'QR generator','desc__t_qr':'Link ή κείμενο σε QR code',
+        't_password':'Password generator','desc__t_password':'Ισχυροί κωδικοί, τοπικά',
+        'port_sub':'Για όταν ένα port είναι «πιασμένο» και δεν ξέρεις από τι.',
+        'port_check':'Έλεγχος','port_free':'Το port {p} είναι ελεύθερο — δεν το χρησιμοποιεί τίποτα.',
+        'port_invalid':'Βάλε αριθμό port από 1 έως 65535.',
+        'port_kill':'Κλείσιμο','port_protected':'Προστατευμένη διεργασία συστήματος',
+        'port_confirm_title':'Κλείσιμο του {name};',
+        'port_confirm':'Το {name} (PID {pid}) θα κλείσει. Τυχόν μη αποθηκευμένη δουλειά μπορεί να χαθεί.',
+        'port_killed':'Το {name} έκλεισε — το port {p} είναι ελεύθερο.',
+        'port_kill_fail':'Δεν έκλεισε το {name}. Ίσως χρειάζεται δικαιώματα διαχειριστή.',
+        'dns_apply':'Εφαρμογή','dns_revert':'Επαναφορά σε αυτόματο (router)',
+        'dns_applied':'Ο DNS άλλαξε σε {ip}.','dns_reverted':'Ο DNS είναι ξανά αυτόματος (από το router).',
+        'dns_apply_fail':'Ο DNS δεν άλλαξε (απορρίφθηκε η έγκριση διαχειριστή ή απέτυχε).',
+        'dns_confirm_title':'Αλλαγή DNS σε {ip};',
+        'dns_confirm':'Τα Windows θα ζητήσουν έγκριση διαχειριστή. Μπορείς να γυρίσεις σε αυτόματο όποτε θες.',
+        'dns_revert_title':'Επαναφορά σε αυτόματο DNS;',
+        'dns_revert_body':'Τα Windows θα ζητήσουν έγκριση διαχειριστή και θα χρησιμοποιούν ξανά τον DNS του router.',
+        'dns_msix':'Η εφαρμογή DNS δεν είναι διαθέσιμη στην έκδοση Microsoft Store — χρησιμοποίησε τις ρυθμίσεις δικτύου παρακάτω.',
+        'hash_sub':'Διάλεξε αρχείο: το SHA-256 υπολογίζεται τοπικά και συγκρίνεται με το αναμενόμενο.',
+        'hash_choose':'Επιλογή αρχείου…','hash_compare':'Σύγκριση','hash_computing':'Υπολογισμός…',
+        'hash_match':'✓ Ταιριάζει — το αρχείο είναι αυθεντικό και ακέραιο.',
+        'hash_mismatch':'✗ Δεν ταιριάζει — μην εμπιστευτείς αυτό το αρχείο.',
+        'hash_expected':'Επικόλλησε το αναμενόμενο hash','hash_copy':'Αντιγραφή hash','hash_copied':'Το hash αντιγράφηκε',
+        'qr_sub':'Link ή κείμενο → QR για αντιγραφή ή αποθήκευση PNG. Τοπικά.',
+        'qr_create':'Δημιουργία','qr_copy':'Αντιγραφή εικόνας','qr_save':'Αποθήκευση PNG','qr_saved':'Το QR αποθηκεύτηκε',
+        'qr_copied':'Η εικόνα QR αντιγράφηκε','qr_placeholder':'https://example.com ή οποιοδήποτε κείμενο',
+        'pw_sub':'Ισχυρός κωδικός, τοπικά — δεν φεύγει από αυτό το PC.',
+        'pw_new':'Νέος κωδικός','pw_copy':'Αντιγραφή','pw_copied':'Αντιγράφηκε — το πρόχειρο καθαρίζει σε 30 δευτ.',
+        'pw_length':'Μήκος','pw_symbols':'Σύμβολα (!@#$…)',
+        'pw_medium':'Μέτριος — βάλε 16+ χαρακτήρες','pw_strong':'Ισχυρός','pw_very':'Πολύ ισχυρός'},
+ 'es': {'t_port':'Comprobar puerto','desc__t_port':'Qué app usa un puerto',
+        't_dnsapply':'Aplicar DNS','desc__t_dnsapply':'El DNS más rápido con un clic',
+        't_hash':'Comprobar SHA-256','desc__t_hash':'Verifica que una descarga es genuina',
+        't_qr':'Generador QR','desc__t_qr':'Enlace o texto a código QR',
+        't_password':'Generador de contraseñas','desc__t_password':'Contraseñas fuertes, locales',
+        'port_sub':'Para cuando un puerto está «ocupado» y no sabes por qué.',
+        'port_check':'Comprobar','port_free':'El puerto {p} está libre.',
+        'port_invalid':'Introduce un puerto entre 1 y 65535.',
+        'port_kill':'Cerrar app','port_protected':'Proceso protegido del sistema',
+        'port_confirm_title':'¿Cerrar {name}?',
+        'port_confirm':'{name} (PID {pid}) se cerrará. El trabajo sin guardar puede perderse.',
+        'port_killed':'{name} cerrado — puerto {p} libre.',
+        'port_kill_fail':'No se pudo cerrar {name}. Puede necesitar admin.',
+        'dns_apply':'Aplicar','dns_revert':'Volver a automático (router)',
+        'dns_applied':'DNS cambiado a {ip}.','dns_reverted':'DNS automático de nuevo (router).',
+        'dns_apply_fail':'El DNS no cambió (aprobación rechazada o falló).',
+        'dns_confirm_title':'¿Cambiar DNS a {ip}?',
+        'dns_confirm':'Windows pedirá aprobación de administrador. Puedes volver a automático cuando quieras.',
+        'dns_revert_title':'¿Volver a DNS automático?',
+        'dns_revert_body':'Windows pedirá aprobación y usará el DNS del router.',
+        'dns_msix':'Aplicar DNS no está disponible en la versión de Microsoft Store.',
+        'hash_sub':'Elige un archivo: su SHA-256 se calcula localmente y se compara.',
+        'hash_choose':'Elegir archivo…','hash_compare':'Comparar','hash_computing':'Calculando…',
+        'hash_match':'✓ Coincide — el archivo es genuino.',
+        'hash_mismatch':'✗ No coincide — no confíes en este archivo.',
+        'hash_expected':'Pega el hash esperado','hash_copy':'Copiar hash','hash_copied':'Hash copiado',
+        'qr_sub':'Enlace o texto → QR para copiar o guardar PNG. Local.',
+        'qr_create':'Crear','qr_copy':'Copiar imagen','qr_save':'Guardar PNG','qr_saved':'QR guardado',
+        'qr_copied':'Imagen QR copiada','qr_placeholder':'https://ejemplo.com o cualquier texto',
+        'pw_sub':'Contraseña fuerte, local — nunca sale de este PC.',
+        'pw_new':'Nueva contraseña','pw_copy':'Copiar','pw_copied':'Copiada — el portapapeles se limpia en 30 s',
+        'pw_length':'Longitud','pw_symbols':'Símbolos (!@#$…)',
+        'pw_medium':'Regular — usa 16+ caracteres','pw_strong':'Fuerte','pw_very':'Muy fuerte'},
+ 'de': {'t_port':'Port prüfen','desc__t_port':'Welche App einen Port nutzt',
+        't_dnsapply':'DNS anwenden','desc__t_dnsapply':'Schnellster DNS mit einem Klick',
+        't_hash':'SHA-256-Dateiprüfung','desc__t_hash':'Prüfen, ob ein Download echt ist',
+        't_qr':'QR-Generator','desc__t_qr':'Link oder Text als QR-Code',
+        't_password':'Passwort-Generator','desc__t_password':'Starke Passwörter, lokal',
+        'port_sub':'Wenn ein Port „belegt“ ist und du nicht weißt, wovon.',
+        'port_check':'Prüfen','port_free':'Port {p} ist frei.',
+        'port_invalid':'Portnummer zwischen 1 und 65535 eingeben.',
+        'port_kill':'App schließen','port_protected':'Geschützter Systemprozess',
+        'port_confirm_title':'{name} schließen?',
+        'port_confirm':'{name} (PID {pid}) wird geschlossen. Ungespeicherte Arbeit kann verloren gehen.',
+        'port_killed':'{name} geschlossen — Port {p} ist frei.',
+        'port_kill_fail':'{name} konnte nicht geschlossen werden. Evtl. Admin nötig.',
+        'dns_apply':'Anwenden','dns_revert':'Zurück zu automatisch (Router)',
+        'dns_applied':'DNS auf {ip} gesetzt.','dns_reverted':'DNS wieder automatisch (Router).',
+        'dns_apply_fail':'DNS nicht geändert (Admin abgelehnt oder fehlgeschlagen).',
+        'dns_confirm_title':'DNS auf {ip} setzen?',
+        'dns_confirm':'Windows fragt nach Admin-Freigabe. Automatisch geht jederzeit wieder.',
+        'dns_revert_title':'Zurück zu automatischem DNS?',
+        'dns_revert_body':'Windows fragt nach Admin-Freigabe und nutzt wieder den Router-DNS.',
+        'dns_msix':'DNS anwenden ist in der Microsoft-Store-Version nicht verfügbar.',
+        'hash_sub':'Datei wählen: SHA-256 wird lokal berechnet und verglichen.',
+        'hash_choose':'Datei wählen…','hash_compare':'Vergleichen','hash_computing':'Berechne…',
+        'hash_match':'✓ Stimmt überein — die Datei ist echt.',
+        'hash_mismatch':'✗ Keine Übereinstimmung — dieser Datei nicht trauen.',
+        'hash_expected':'Erwarteten Hash einfügen','hash_copy':'Hash kopieren','hash_copied':'Hash kopiert',
+        'qr_sub':'Link oder Text → QR zum Kopieren oder als PNG. Lokal.',
+        'qr_create':'Erstellen','qr_copy':'Bild kopieren','qr_save':'PNG speichern','qr_saved':'QR gespeichert',
+        'qr_copied':'QR-Bild kopiert','qr_placeholder':'https://example.com oder beliebiger Text',
+        'pw_sub':'Starkes Passwort, lokal — verlässt diesen PC nie.',
+        'pw_new':'Neues Passwort','pw_copy':'Kopieren','pw_copied':'Kopiert — Zwischenablage wird in 30 s geleert',
+        'pw_length':'Länge','pw_symbols':'Symbole (!@#$…)',
+        'pw_medium':'Mittel — 16+ Zeichen nutzen','pw_strong':'Stark','pw_very':'Sehr stark'},
+ 'fr': {'t_port':'Vérifier un port','desc__t_port':'Quelle appli utilise un port',
+        't_dnsapply':'Appliquer le DNS','desc__t_dnsapply':'Le DNS le plus rapide en un clic',
+        't_hash':'Vérification SHA-256','desc__t_hash':'Vérifier qu’un téléchargement est authentique',
+        't_qr':'Générateur QR','desc__t_qr':'Lien ou texte en code QR',
+        't_password':'Générateur de mot de passe','desc__t_password':'Mots de passe forts, en local',
+        'port_sub':'Quand un port est « pris » sans savoir par quoi.',
+        'port_check':'Vérifier','port_free':'Le port {p} est libre.',
+        'port_invalid':'Entrez un port entre 1 et 65535.',
+        'port_kill':'Fermer l’appli','port_protected':'Processus système protégé',
+        'port_confirm_title':'Fermer {name} ?',
+        'port_confirm':'{name} (PID {pid}) va se fermer. Le travail non enregistré peut être perdu.',
+        'port_killed':'{name} fermé — port {p} libre.',
+        'port_kill_fail':'Impossible de fermer {name}. Admin peut-être requis.',
+        'dns_apply':'Appliquer','dns_revert':'Retour à automatique (box)',
+        'dns_applied':'DNS défini sur {ip}.','dns_reverted':'DNS automatique à nouveau (box).',
+        'dns_apply_fail':'DNS inchangé (approbation refusée ou échec).',
+        'dns_confirm_title':'Définir le DNS sur {ip} ?',
+        'dns_confirm':'Windows demandera une approbation admin. Retour à automatique à tout moment.',
+        'dns_revert_title':'Retour au DNS automatique ?',
+        'dns_revert_body':'Windows demandera une approbation et réutilisera le DNS de la box.',
+        'dns_msix':'L’application du DNS n’est pas disponible dans la version Microsoft Store.',
+        'hash_sub':'Choisissez un fichier : son SHA-256 est calculé localement et comparé.',
+        'hash_choose':'Choisir un fichier…','hash_compare':'Comparer','hash_computing':'Calcul…',
+        'hash_match':'✓ Correspond — le fichier est authentique.',
+        'hash_mismatch':'✗ Ne correspond pas — ne faites pas confiance à ce fichier.',
+        'hash_expected':'Collez le hash attendu','hash_copy':'Copier le hash','hash_copied':'Hash copié',
+        'qr_sub':'Lien ou texte → QR à copier ou enregistrer en PNG. Local.',
+        'qr_create':'Créer','qr_copy':'Copier l’image','qr_save':'Enregistrer PNG','qr_saved':'QR enregistré',
+        'qr_copied':'Image QR copiée','qr_placeholder':'https://example.com ou tout texte',
+        'pw_sub':'Mot de passe fort, en local — il ne quitte jamais ce PC.',
+        'pw_new':'Nouveau mot de passe','pw_copy':'Copier','pw_copied':'Copié — presse-papiers effacé dans 30 s',
+        'pw_length':'Longueur','pw_symbols':'Symboles (!@#$…)',
+        'pw_medium':'Moyen — utilisez 16+ caractères','pw_strong':'Fort','pw_very':'Très fort'},
+ 'it': {'t_port':'Controlla porta','desc__t_port':'Quale app usa una porta',
+        't_dnsapply':'Applica DNS','desc__t_dnsapply':'Il DNS più veloce con un clic',
+        't_hash':'Verifica SHA-256','desc__t_hash':'Verifica che un download sia genuino',
+        't_qr':'Generatore QR','desc__t_qr':'Link o testo in codice QR',
+        't_password':'Generatore password','desc__t_password':'Password forti, in locale',
+        'port_sub':'Quando una porta è «occupata» e non sai da cosa.',
+        'port_check':'Controlla','port_free':'La porta {p} è libera.',
+        'port_invalid':'Inserisci una porta tra 1 e 65535.',
+        'port_kill':'Chiudi app','port_protected':'Processo di sistema protetto',
+        'port_confirm_title':'Chiudere {name}?',
+        'port_confirm':'{name} (PID {pid}) verrà chiuso. Il lavoro non salvato può andare perso.',
+        'port_killed':'{name} chiuso — porta {p} libera.',
+        'port_kill_fail':'Impossibile chiudere {name}. Potrebbe servire admin.',
+        'dns_apply':'Applica','dns_revert':'Torna ad automatico (router)',
+        'dns_applied':'DNS impostato su {ip}.','dns_reverted':'DNS di nuovo automatico (router).',
+        'dns_apply_fail':'DNS non cambiato (approvazione rifiutata o errore).',
+        'dns_confirm_title':'Impostare DNS su {ip}?',
+        'dns_confirm':'Windows chiederà l’approvazione admin. Puoi tornare ad automatico quando vuoi.',
+        'dns_revert_title':'Tornare a DNS automatico?',
+        'dns_revert_body':'Windows chiederà l’approvazione e userà il DNS del router.',
+        'dns_msix':'Applicare il DNS non è disponibile nella versione Microsoft Store.',
+        'hash_sub':'Scegli un file: lo SHA-256 è calcolato in locale e confrontato.',
+        'hash_choose':'Scegli file…','hash_compare':'Confronta','hash_computing':'Calcolo…',
+        'hash_match':'✓ Corrisponde — il file è genuino.',
+        'hash_mismatch':'✗ Non corrisponde — non fidarti di questo file.',
+        'hash_expected':'Incolla l’hash atteso','hash_copy':'Copia hash','hash_copied':'Hash copiato',
+        'qr_sub':'Link o testo → QR da copiare o salvare PNG. Locale.',
+        'qr_create':'Crea','qr_copy':'Copia immagine','qr_save':'Salva PNG','qr_saved':'QR salvato',
+        'qr_copied':'Immagine QR copiata','qr_placeholder':'https://example.com o qualsiasi testo',
+        'pw_sub':'Password forte, in locale — non lascia mai questo PC.',
+        'pw_new':'Nuova password','pw_copy':'Copia','pw_copied':'Copiata — appunti puliti tra 30 s',
+        'pw_length':'Lunghezza','pw_symbols':'Simboli (!@#$…)',
+        'pw_medium':'Media — usa 16+ caratteri','pw_strong':'Forte','pw_very':'Molto forte'},
+ 'pt': {'t_port':'Verificar porta','desc__t_port':'Que app usa uma porta',
+        't_dnsapply':'Aplicar DNS','desc__t_dnsapply':'O DNS mais rápido com um clique',
+        't_hash':'Verificação SHA-256','desc__t_hash':'Verifica se um download é genuíno',
+        't_qr':'Gerador QR','desc__t_qr':'Link ou texto em código QR',
+        't_password':'Gerador de passwords','desc__t_password':'Passwords fortes, localmente',
+        'port_sub':'Quando uma porta está «ocupada» e não sabes porquê.',
+        'port_check':'Verificar','port_free':'A porta {p} está livre.',
+        'port_invalid':'Introduz uma porta entre 1 e 65535.',
+        'port_kill':'Fechar app','port_protected':'Processo de sistema protegido',
+        'port_confirm_title':'Fechar {name}?',
+        'port_confirm':'{name} (PID {pid}) será fechado. Trabalho não guardado pode perder-se.',
+        'port_killed':'{name} fechado — porta {p} livre.',
+        'port_kill_fail':'Não foi possível fechar {name}. Pode precisar de admin.',
+        'dns_apply':'Aplicar','dns_revert':'Voltar a automático (router)',
+        'dns_applied':'DNS definido para {ip}.','dns_reverted':'DNS automático outra vez (router).',
+        'dns_apply_fail':'DNS não alterado (aprovação recusada ou falhou).',
+        'dns_confirm_title':'Definir DNS para {ip}?',
+        'dns_confirm':'O Windows pedirá aprovação de administrador. Podes voltar a automático quando quiseres.',
+        'dns_revert_title':'Voltar a DNS automático?',
+        'dns_revert_body':'O Windows pedirá aprovação e usará o DNS do router.',
+        'dns_msix':'Aplicar DNS não está disponível na versão Microsoft Store.',
+        'hash_sub':'Escolhe um ficheiro: o SHA-256 é calculado localmente e comparado.',
+        'hash_choose':'Escolher ficheiro…','hash_compare':'Comparar','hash_computing':'A calcular…',
+        'hash_match':'✓ Corresponde — o ficheiro é genuíno.',
+        'hash_mismatch':'✗ Não corresponde — não confies neste ficheiro.',
+        'hash_expected':'Cola o hash esperado','hash_copy':'Copiar hash','hash_copied':'Hash copiado',
+        'qr_sub':'Link ou texto → QR para copiar ou guardar PNG. Local.',
+        'qr_create':'Criar','qr_copy':'Copiar imagem','qr_save':'Guardar PNG','qr_saved':'QR guardado',
+        'qr_copied':'Imagem QR copiada','qr_placeholder':'https://example.com ou qualquer texto',
+        'pw_sub':'Password forte, localmente — nunca sai deste PC.',
+        'pw_new':'Nova password','pw_copy':'Copiar','pw_copied':'Copiada — área de transferência limpa em 30 s',
+        'pw_length':'Comprimento','pw_symbols':'Símbolos (!@#$…)',
+        'pw_medium':'Média — usa 16+ caracteres','pw_strong':'Forte','pw_very':'Muito forte'},
+ 'ru': {'t_port':'Проверка порта','desc__t_port':'Какое приложение использует порт',
+        't_dnsapply':'Применить DNS','desc__t_dnsapply':'Самый быстрый DNS в один клик',
+        't_hash':'Проверка SHA-256','desc__t_hash':'Проверить подлинность загрузки',
+        't_qr':'Генератор QR','desc__t_qr':'Ссылка или текст в QR-код',
+        't_password':'Генератор паролей','desc__t_password':'Надёжные пароли, локально',
+        'port_sub':'Когда порт «занят» и непонятно чем.',
+        'port_check':'Проверить','port_free':'Порт {p} свободен.',
+        'port_invalid':'Введите порт от 1 до 65535.',
+        'port_kill':'Закрыть приложение','port_protected':'Защищённый системный процесс',
+        'port_confirm_title':'Закрыть {name}?',
+        'port_confirm':'{name} (PID {pid}) будет закрыто. Несохранённая работа может пропасть.',
+        'port_killed':'{name} закрыто — порт {p} свободен.',
+        'port_kill_fail':'Не удалось закрыть {name}. Возможно, нужен админ.',
+        'dns_apply':'Применить','dns_revert':'Назад к автоматическому (роутер)',
+        'dns_applied':'DNS изменён на {ip}.','dns_reverted':'DNS снова автоматический (роутер).',
+        'dns_apply_fail':'DNS не изменён (отклонено или ошибка).',
+        'dns_confirm_title':'Изменить DNS на {ip}?',
+        'dns_confirm':'Windows запросит подтверждение администратора. Вернуться к автоматическому можно в любой момент.',
+        'dns_revert_title':'Вернуться к автоматическому DNS?',
+        'dns_revert_body':'Windows запросит подтверждение и снова будет использовать DNS роутера.',
+        'dns_msix':'Применение DNS недоступно в версии из Microsoft Store.',
+        'hash_sub':'Выберите файл: SHA-256 считается локально и сравнивается.',
+        'hash_choose':'Выбрать файл…','hash_compare':'Сравнить','hash_computing':'Вычисление…',
+        'hash_match':'✓ Совпадает — файл подлинный.',
+        'hash_mismatch':'✗ Не совпадает — не доверяйте этому файлу.',
+        'hash_expected':'Вставьте ожидаемый хэш','hash_copy':'Копировать хэш','hash_copied':'Хэш скопирован',
+        'qr_sub':'Ссылка или текст → QR для копирования или PNG. Локально.',
+        'qr_create':'Создать','qr_copy':'Копировать картинку','qr_save':'Сохранить PNG','qr_saved':'QR сохранён',
+        'qr_copied':'Картинка QR скопирована','qr_placeholder':'https://example.com или любой текст',
+        'pw_sub':'Надёжный пароль, локально — не покидает этот ПК.',
+        'pw_new':'Новый пароль','pw_copy':'Копировать','pw_copied':'Скопировано — буфер очистится через 30 с',
+        'pw_length':'Длина','pw_symbols':'Символы (!@#$…)',
+        'pw_medium':'Средний — используйте 16+ символов','pw_strong':'Надёжный','pw_very':'Очень надёжный'},
+}.items():
+    CUST_LABELS.setdefault(_lng, {}).update(_d)
+
 # "Startup manager" hover hint — one consolidated list (Run keys + Startup
 # folders) with orphan detection, vs. the OS's own startupapps page
 _STARTUPLIST_DESC = {
@@ -4264,9 +4534,14 @@ TOOLS_CATALOG = [
         ('t_colorpicker', '🎨', ('action', 'color_picker')),
         ('t_alwaysontop', '📌', ('action', 'always_on_top')),
         ('t_rename',      '✏', ('action', 'bulk_rename')),
+        ('t_hash',        '🔐', ('action', 'hash_check')),
+        ('t_qr',          '▦', ('action', 'qr_gen')),
+        ('t_password',    '🔑', ('action', 'password_gen')),
     ]),
     ('cat_net', '🌐', [
         ('t_dnsboost',    '🚀', ('action', 'dns_boost')),
+        ('t_dnsapply',    '🌐', ('action', 'dns_apply')),
+        ('t_port',        '🔌', ('action', 'port_check')),
         ('t_speedtest',   '⏱', ('action', 'speed_test')),
         ('t_netstatus',   '📶', ('settings', 'ms-settings:network-status')),
         ('t_adapters',    '🔌', ('applet', 'ncpa.cpl')),
@@ -4310,7 +4585,7 @@ try:
     if sys.getwindowsversion().build < 22000:
         _hidden.add('t_classicmenu')
     if _is_msix():
-        _hidden.update(('t_classicmenu', 't_lightswitch'))
+        _hidden.update(('t_classicmenu', 't_lightswitch', 't_dnsapply'))
     try:
         if psutil.sensors_battery() is None:
             _hidden.add('t_batthealth')     # desktops: nothing to report on
@@ -4324,10 +4599,11 @@ except Exception as _swallowed:
     _note('<module>', _swallowed)
 
 # ── DNS Boost: benchmark popular resolvers, IPv4 + IPv6 (v2.8) ──────────
-# Pure measurement — sends real DNS queries over UDP/53 and times the reply,
-# like DNS Benchmark. PulseDeck never changes the system DNS itself (that
-# needs admin and is blocked in the MSIX sandbox); it shows the fastest and
-# lets the user switch via Windows' own network settings.
+# Measurement sends real DNS queries over UDP/53 and times the reply,
+# like DNS Benchmark. Applying a resolver is a separate, confirmed step:
+# an elevated PowerShell (UAC) sets it on the active adapters, with a
+# one-click revert to automatic. Blocked in the MSIX sandbox, where the
+# Apply buttons are hidden and the catalog entry is removed.
 import struct as _struct
 
 DNS_PROVIDERS = [
@@ -4433,6 +4709,184 @@ def get_current_dns():
     except Exception as _swallowed:
         _note('get_current_dns', _swallowed)
         return []
+
+
+# ── New tools backend: port checker, DNS apply, SHA-256, QR, password ──
+_PROTECTED_PIDS = {0, 4}
+_PROTECTED_NAMES = {'system', 'registry', 'smss.exe', 'csrss.exe',
+                    'wininit.exe', 'winlogon.exe', 'services.exe',
+                    'lsass.exe', 'svchost.exe', 'dwm.exe', 'fontdrvhost.exe'}
+
+def scan_port(port):
+    """Who is using `port`? [{pid, name, exe, proto, addr, status}].
+    Best-effort: other users' processes may hide their name without admin."""
+    out, seen = [], set()
+    try:
+        conns = psutil.net_connections(kind='inet')
+    except Exception as _swallowed:
+        _note('scan_port', _swallowed)
+        return out
+    for c in conns:
+        try:
+            if not c.laddr or c.laddr.port != port:
+                continue
+            proto = 'TCP' if c.type == socket.SOCK_STREAM else 'UDP'
+            key = (c.pid, proto, c.laddr.ip)
+            if key in seen:
+                continue
+            seen.add(key)
+            name, exe = '', ''
+            if c.pid:
+                try:
+                    pr = psutil.Process(c.pid)
+                    name = pr.name() or ''
+                    try:
+                        exe = pr.exe() or ''
+                    except Exception:
+                        exe = ''
+                except Exception:
+                    name = ''
+            out.append({'pid': c.pid or 0, 'name': name or '?', 'exe': exe,
+                        'proto': proto, 'addr': c.laddr.ip,
+                        'status': c.status or ''})
+        except Exception as _swallowed:
+            _note('scan_port', _swallowed)
+    out.sort(key=lambda r: (r['proto'] != 'TCP', r['pid']))
+    return out
+
+def port_protected(pid, name):
+    return (pid in _PROTECTED_PIDS or pid == os.getpid()
+            or (name or '').lower() in _PROTECTED_NAMES)
+
+def kill_pid(pid):
+    """Terminate, then kill after a grace period. True if it is gone."""
+    try:
+        pr = psutil.Process(pid)
+        pr.terminate()
+        try:
+            pr.wait(timeout=3)
+        except psutil.TimeoutExpired:
+            pr.kill()
+            pr.wait(timeout=3)
+        return True
+    except psutil.NoSuchProcess:
+        return True
+    except Exception as _swallowed:
+        _note('kill_pid', _swallowed)
+        return False
+
+def _dns_apply_elevated(servers):
+    """Set (servers=[v4, v6]) or reset (servers=None) DNS on the adapters
+    that carry a default gateway, via one elevated PowerShell (UAC prompt).
+    Only fixed resolver IPs from DNS_PROVIDERS ever reach this — never user
+    input — and they are re-validated here before touching the command."""
+    if servers is not None:
+        import ipaddress
+        for ip in servers:
+            ipaddress.ip_address(ip)   # raises on anything that is not an IP
+    idx = ('(Get-NetIPConfiguration | Where-Object {$_.IPv4DefaultGateway} '
+           '| Select-Object -ExpandProperty InterfaceIndex)')
+    if servers:
+        inner = (f"Set-DnsClientServerAddress -InterfaceIndex {idx} "
+                 f"-ServerAddresses ('{servers[0]}','{servers[1]}')")
+    else:
+        inner = f"Set-DnsClientServerAddress -InterfaceIndex {idx} -ResetServerAddresses"
+    # outer (unelevated) PowerShell launches the inner one with -Verb RunAs
+    # and reports its exit code; declining UAC throws -> non-zero.
+    outer = ("try { $p = Start-Process powershell -Verb RunAs -Wait -PassThru "
+             "-WindowStyle Hidden -ArgumentList '-NoProfile','-NonInteractive',"
+             f"'-Command','{inner}'; exit $p.ExitCode }} catch {{ exit 1 }}")
+    try:
+        r = subprocess.run(
+            [_sys32(r'WindowsPowerShell\v1.0\powershell.exe'),
+             '-NoProfile', '-NonInteractive', '-Command', outer],
+            capture_output=True, text=True, timeout=120,
+            startupinfo=_silent_startupinfo())
+        return r.returncode == 0
+    except Exception as _swallowed:
+        _note('_dns_apply_elevated', _swallowed)
+        return False
+
+def file_sha256(path, progress=None):
+    """SHA-256 hex digest, read in chunks; progress(done, total) optional."""
+    import hashlib
+    h = hashlib.sha256()
+    total = os.path.getsize(path)
+    done = 0
+    with open(path, 'rb') as fh:
+        while True:
+            chunk = fh.read(1024 * 1024)
+            if not chunk:
+                break
+            h.update(chunk)
+            done += len(chunk)
+            if progress:
+                progress(done, total)
+    return h.hexdigest()
+
+def make_password(length=16, symbols=True):
+    import secrets as _secrets
+    import string as _string
+    pools = [_string.ascii_uppercase, _string.ascii_lowercase, _string.digits]
+    if symbols:
+        pools.append('!@#$%&*?')
+    # one of each class first, then fill — shuffled with a CSPRNG
+    chars = [_secrets.choice(p) for p in pools]
+    alphabet = ''.join(pools)
+    chars += [_secrets.choice(alphabet) for _ in range(max(0, length - len(chars)))]
+    _secrets.SystemRandom().shuffle(chars)
+    return ''.join(chars[:length])
+
+def qr_image(text, scale=12, border=4):
+    """QR code as a PIL Image (segno, pure Python). None on failure."""
+    try:
+        import segno
+        from PIL import Image
+        qr = segno.make(text, error='m')
+        matrix = [list(row) for row in qr.matrix]
+        n = len(matrix)
+        size = (n + border * 2) * scale
+        img = Image.new('RGB', (size, size), 'white')
+        px = img.load()
+        for y, row in enumerate(matrix):
+            for x, dark in enumerate(row):
+                if dark:
+                    for dy in range(scale):
+                        for dx in range(scale):
+                            px[(x + border) * scale + dx,
+                               (y + border) * scale + dy] = (17, 17, 17)
+        return img
+    except Exception as _swallowed:
+        _note('qr_image', _swallowed)
+        return None
+
+def copy_image_to_clipboard(img):
+    """Put a PIL Image on the Windows clipboard as CF_DIB. True on success."""
+    try:
+        import io
+        buf = io.BytesIO()
+        img.convert('RGB').save(buf, 'BMP')
+        dib = buf.getvalue()[14:]          # strip BMP file header -> DIB
+        user32 = ctypes.windll.user32
+        kernel32 = ctypes.windll.kernel32
+        if not user32.OpenClipboard(None):
+            return False
+        try:
+            user32.EmptyClipboard()
+            GMEM_MOVEABLE = 0x0002
+            hmem = kernel32.GlobalAlloc(GMEM_MOVEABLE, len(dib))
+            if not hmem:
+                return False
+            ptr = kernel32.GlobalLock(hmem)
+            ctypes.memmove(ptr, dib, len(dib))
+            kernel32.GlobalUnlock(hmem)
+            CF_DIB = 8
+            return bool(user32.SetClipboardData(CF_DIB, hmem))
+        finally:
+            user32.CloseClipboard()
+    except Exception as _swallowed:
+        _note('copy_image_to_clipboard', _swallowed)
+        return False
 
 def _active_net_kind():
     """'wifi' | 'eth' | None — what carries the default route right now.
@@ -7260,7 +7714,8 @@ class CustomizeWindow:
         except Exception:
             self._show_tab_now(tid)
 
-    _TOOL_PANELS = ('dns', 'speedtest', 'rename', 'startup', 'diskusage', 'battery')
+    _TOOL_PANELS = ('dns', 'speedtest', 'rename', 'startup', 'diskusage',
+                    'battery', 'port', 'hash', 'qr', 'password')
 
     def _paint_tab(self, c, state=None):
         """Draw one sidebar entry: 'active' = cyan pill, 'hover' = soft pill."""
@@ -10224,8 +10679,20 @@ class CustomizeWindow:
         if kind != 'action':
             launch_tool(action)
             return
-        if target == 'dns_boost':
+        if target in ('dns_boost', 'dns_apply'):
             self.show_tab('dns')          # full DNS Boost panel, returns via its Back link
+            return
+        if target == 'port_check':
+            self.show_tab('port')
+            return
+        if target == 'hash_check':
+            self.show_tab('hash')
+            return
+        if target == 'qr_gen':
+            self.show_tab('qr')
+            return
+        if target == 'password_gen':
+            self.show_tab('password')
             return
         if target == 'speed_test':
             self.show_tab('speedtest')
@@ -10494,6 +10961,359 @@ class CustomizeWindow:
             _ui_pump(dlg, inbox, t.is_alive)
 
     # ── DNS Boost tab (v2.8): benchmark resolvers, no system changes ──
+
+    # ── New tool panels: port checker, SHA-256, QR, password ────────────
+    def _panel_head(self, icon, title, sub):
+        T = self.T; L = self.L
+        f = tk.Frame(self._content, bg=T['bg'])
+        f.pack(side='top', fill='x', padx=24, pady=(14, 2))
+        tk.Label(f, text=icon + '  ' + title, fg=T['text'], bg=T['bg'],
+                 font=('Segoe UI', 12, 'bold')).pack(side='left')
+        back = tk.Label(f, text='←  ' + L.get('tools', 'Tools'), fg=T['cyan'],
+                        bg=T['bg'], font=('Segoe UI', 9), cursor='hand2')
+        back.pack(side='right')
+        back.bind('<Button-1>', lambda e: self.show_tab('tools'))
+        if sub:
+            tk.Label(self._content, text='   ' + sub, fg=T['muted'], bg=T['bg'],
+                     font=('Segoe UI', 9), wraplength=520,
+                     justify='left').pack(side='top', anchor='w', padx=24)
+        tk.Frame(self._content, bg=T['line'], height=1).pack(
+            side='top', fill='x', padx=24, pady=(6, 0))
+
+    def _tool_btn(self, parent, text, command, kind='primary'):
+        T = self.T
+        colors = {'primary': ('white', '#1f6feb'), 'danger': ('white', '#da3633'),
+                  'ghost': (T['text'], T['bg2'])}
+        fg, bg = colors.get(kind, colors['primary'])
+        b = tk.Label(parent, text=text, fg=fg, bg=bg,
+                     font=('Segoe UI', 9, 'bold'), padx=16, pady=6,
+                     cursor='hand2')
+        b.bind('<Button-1>', lambda e: command())
+        return b
+
+    def _tool_entry(self, parent, width=None):
+        T = self.T
+        var = tk.StringVar()
+        e = tk.Entry(parent, textvariable=var, bg=T['bg2'], fg=T['text'],
+                     insertbackground=T['text'], relief='flat',
+                     font=('Consolas', 11), width=width or 0)
+        return var, e
+
+    def _tab_port(self):
+        T = self.T; L = self.L
+        self._panel_head('🔌', L.get('t_port', 'Port checker'),
+                         L.get('port_sub', ''))
+        row = tk.Frame(self._content, bg=T['bg'])
+        row.pack(side='top', fill='x', padx=24, pady=(12, 4))
+        var, entry = self._tool_entry(row, width=14)
+        var.set('3000')
+        entry.pack(side='left', ipady=5, padx=(0, 8))
+        status = tk.Label(self._content, text='', fg=T['muted'], bg=T['bg'],
+                          font=('Segoe UI', 9), wraplength=520, justify='left')
+        status.pack(side='top', anchor='w', padx=24)
+        canvas, body = self._scroll_area()
+
+        def _check(_e=None):
+            for ch in body.winfo_children():
+                ch.destroy()
+            try:
+                port = int(var.get().strip())
+                if not 1 <= port <= 65535:
+                    raise ValueError
+            except ValueError:
+                status.config(text=L.get('port_invalid', ''), fg=T['orange'])
+                return
+            status.config(text='', fg=T['muted'])
+            hits = scan_port(port)
+            if not hits:
+                tk.Label(body, text='✓  ' + L.get('port_free', '').format(p=port),
+                         fg=T['green'], bg=T['bg'],
+                         font=('Segoe UI', 10)).pack(anchor='w', padx=6, pady=8)
+                return
+            for hit in hits:
+                card = tk.Frame(body, bg=T['panel'])
+                card.pack(fill='x', padx=6, pady=3)
+                inner = tk.Frame(card, bg=T['panel'])
+                inner.pack(fill='x', padx=12, pady=9)
+                texts = tk.Frame(inner, bg=T['panel'])
+                texts.pack(side='left', fill='x', expand=True)
+                tk.Label(texts, text=hit['name'], fg=T['text'], bg=T['panel'],
+                         font=('Segoe UI', 11, 'bold'), anchor='w').pack(anchor='w')
+                detail = (f"PID {hit['pid']} · {hit['proto']} "
+                          f"{hit['addr']}:{port} {hit['status']}")
+                tk.Label(texts, text=detail, fg=T['muted'], bg=T['panel'],
+                         font=('Segoe UI', 9), anchor='w').pack(anchor='w')
+                if hit['exe']:
+                    tk.Label(texts, text=hit['exe'], fg=T['muted'],
+                             bg=T['panel'], font=('Consolas', 8),
+                             anchor='w').pack(anchor='w')
+                if port_protected(hit['pid'], hit['name']):
+                    tk.Label(inner, text=L.get('port_protected', ''),
+                             fg=T['orange'], bg=T['panel'],
+                             font=('Segoe UI', 8)).pack(side='right')
+                else:
+                    def _kill(hit=hit, port=port):
+                        def _go():
+                            if kill_pid(hit['pid']):
+                                self._tool_toast(L.get('port_killed', '')
+                                                 .format(name=hit['name'], p=port))
+                            else:
+                                self._tool_toast(L.get('port_kill_fail', '')
+                                                 .format(name=hit['name']))
+                            _check()
+                        self._confirm(
+                            L.get('port_confirm', '').format(
+                                name=hit['name'], pid=hit['pid']),
+                            _go,
+                            title=L.get('port_confirm_title', '').format(
+                                name=hit['name']),
+                            yes_label=L.get('port_kill', 'Close app'),
+                            danger=True)
+                    self._tool_btn(inner, L.get('port_kill', 'Close app'),
+                                   _kill, 'danger').pack(side='right')
+        self._tool_btn(row, L.get('port_check', 'Check'), _check).pack(side='left')
+        entry.bind('<Return>', _check)
+        entry.focus_set()
+        entry.select_range(0, 'end')
+
+    def _tab_hash(self):
+        T = self.T; L = self.L
+        self._panel_head('🔐', L.get('t_hash', 'SHA-256 file check'),
+                         L.get('hash_sub', ''))
+        state = {'path': '', 'digest': ''}
+        row = tk.Frame(self._content, bg=T['bg'])
+        row.pack(side='top', fill='x', padx=24, pady=(12, 4))
+        name_lbl = tk.Label(row, text='—', fg=T['text'], bg=T['bg'],
+                            font=('Segoe UI', 10), anchor='w')
+        name_lbl.pack(side='left', fill='x', expand=True)
+        digest_lbl = tk.Label(self._content, text='', fg=T['cyan'], bg=T['bg'],
+                              font=('Consolas', 9), wraplength=520,
+                              justify='left')
+        digest_lbl.pack(side='top', anchor='w', padx=24)
+        erow = tk.Frame(self._content, bg=T['bg'])
+        erow.pack(side='top', fill='x', padx=24, pady=(10, 4))
+        evar, entry = self._tool_entry(erow)
+        entry.pack(side='left', fill='x', expand=True, ipady=5, padx=(0, 8))
+        result = tk.Label(self._content, text='', fg=T['muted'], bg=T['bg'],
+                          font=('Segoe UI', 10, 'bold'), wraplength=520,
+                          justify='left')
+        result.pack(side='top', anchor='w', padx=24, pady=(6, 0))
+        tk.Label(self._content, text='   ' + L.get('hash_expected', ''),
+                 fg=T['muted'], bg=T['bg'],
+                 font=('Segoe UI', 8)).pack(side='top', anchor='w', padx=24)
+
+        def _compare(_e=None):
+            expected = ''.join(evar.get().split()).lower()
+            if not state['digest'] or not expected:
+                result.config(text='', fg=T['muted'])
+                return
+            ok = expected == state['digest'].lower()
+            result.config(text=L.get('hash_match' if ok else 'hash_mismatch', ''),
+                          fg=T['green'] if ok else T['red'])
+        def _choose():
+            try:
+                from tkinter import filedialog
+                path = filedialog.askopenfilename(parent=self._win)
+            except Exception:
+                path = None
+            if not path:
+                return
+            state['path'] = path; state['digest'] = ''
+            name_lbl.config(
+                text=f"{os.path.basename(path)} · {_human_bytes(os.path.getsize(path))}")
+            digest_lbl.config(text=L.get('hash_computing', 'Calculating…'))
+            result.config(text='')
+            inbox = queue.SimpleQueue()
+            def _bg():
+                try:
+                    digest = file_sha256(path)
+                except Exception as _swallowed:
+                    _note('CustomizeWindow._tab_hash', _swallowed)
+                    digest = ''
+                inbox.put(lambda: _done(digest))
+            def _done(digest):
+                if not digest_lbl.winfo_exists():
+                    return
+                state['digest'] = digest
+                digest_lbl.config(text=digest or '—')
+                _compare()
+            t = threading.Thread(target=_bg, daemon=True, name='HashFile')
+            t.start()
+            _ui_pump(self._win, inbox, t.is_alive)
+        def _copy():
+            if state['digest']:
+                try:
+                    self._win.clipboard_clear()
+                    self._win.clipboard_append(state['digest'])
+                    self._tool_toast(L.get('hash_copied', 'Hash copied'))
+                except Exception as _swallowed:
+                    _note('CustomizeWindow._tab_hash._copy', _swallowed)
+        self._tool_btn(row, '📂  ' + L.get('hash_choose', 'Choose file…'),
+                       _choose, 'ghost').pack(side='right')
+        self._tool_btn(erow, L.get('hash_compare', 'Compare'),
+                       _compare).pack(side='right')
+        crow = tk.Frame(self._content, bg=T['bg'])
+        crow.pack(side='top', fill='x', padx=24, pady=(10, 0))
+        self._tool_btn(crow, '📋  ' + L.get('hash_copy', 'Copy hash'),
+                       _copy, 'ghost').pack(side='left')
+        entry.bind('<Return>', _compare)
+        evar.trace_add('write', lambda *_a: _compare())
+
+    def _tab_qr(self):
+        T = self.T; L = self.L
+        self._panel_head('▦', L.get('t_qr', 'QR generator'),
+                         L.get('qr_sub', ''))
+        state = {'img': None}
+        row = tk.Frame(self._content, bg=T['bg'])
+        row.pack(side='top', fill='x', padx=24, pady=(12, 4))
+        var, entry = self._tool_entry(row)
+        entry.pack(side='left', fill='x', expand=True, ipady=5, padx=(0, 8))
+        card = tk.Frame(self._content, bg=T['panel'])
+        card.pack(side='top', fill='x', padx=24, pady=(10, 0))
+        inner = tk.Frame(card, bg=T['panel'])
+        inner.pack(fill='x', padx=14, pady=12)
+        canvas = tk.Canvas(inner, width=168, height=168, bg='white',
+                           highlightthickness=0)
+        canvas.pack(side='left')
+        side = tk.Frame(inner, bg=T['panel'])
+        side.pack(side='left', fill='x', expand=True, padx=(14, 0))
+        shown = tk.Label(side, text='', fg=T['text'], bg=T['panel'],
+                         font=('Segoe UI', 10, 'bold'), wraplength=280,
+                         justify='left', anchor='w')
+        shown.pack(anchor='w')
+        btns = tk.Frame(side, bg=T['panel'])
+        btns.pack(anchor='w', pady=(12, 0))
+
+        def _create(_e=None):
+            text = var.get().strip()
+            if not text:
+                return
+            img = qr_image(text)
+            state['img'] = img
+            shown.config(text=text)
+            canvas.delete('all')
+            if img is None:
+                canvas.create_text(84, 84, text='—', fill='#888888')
+                return
+            # draw the module grid scaled to the canvas
+            small = img.resize((168, 168))
+            try:
+                from PIL import ImageTk
+                photo = ImageTk.PhotoImage(small)
+                canvas._photo = photo
+                canvas.create_image(0, 0, image=photo, anchor='nw')
+            except Exception as _swallowed:
+                _note('CustomizeWindow._tab_qr', _swallowed)
+        def _copy():
+            if state['img'] is not None and copy_image_to_clipboard(state['img']):
+                self._tool_toast(L.get('qr_copied', 'QR image copied'))
+        def _save():
+            if state['img'] is None:
+                return
+            try:
+                from tkinter import filedialog
+                path = filedialog.asksaveasfilename(
+                    parent=self._win, defaultextension='.png',
+                    filetypes=[('PNG', '*.png')], initialfile='qrcode.png')
+            except Exception:
+                path = None
+            if path:
+                try:
+                    state['img'].save(path, 'PNG')
+                    self._tool_toast(L.get('qr_saved', 'QR saved'))
+                except Exception as _swallowed:
+                    _note('CustomizeWindow._tab_qr._save', _swallowed)
+        self._tool_btn(row, L.get('qr_create', 'Create'), _create).pack(side='right')
+        self._tool_btn(btns, '📋  ' + L.get('qr_copy', 'Copy image'),
+                       _copy, 'ghost').pack(side='left', padx=(0, 8))
+        self._tool_btn(btns, '💾  ' + L.get('qr_save', 'Save PNG'),
+                       _save, 'ghost').pack(side='left')
+        entry.bind('<Return>', _create)
+        var.set('https://specialdays.gr')
+        _create()
+        entry.focus_set()
+        entry.select_range(0, 'end')
+
+    def _tab_password(self):
+        T = self.T; L = self.L
+        self._panel_head('🔑', L.get('t_password', 'Password generator'),
+                         L.get('pw_sub', ''))
+        state = {'pw': ''}
+        card = tk.Frame(self._content, bg=T['panel'])
+        card.pack(side='top', fill='x', padx=24, pady=(12, 0))
+        inner = tk.Frame(card, bg=T['panel'])
+        inner.pack(fill='x', padx=14, pady=12)
+        pw_lbl = tk.Label(inner, text='', fg=T['text'], bg=T['panel'],
+                          font=('Consolas', 13, 'bold'), anchor='w')
+        pw_lbl.pack(side='left', fill='x', expand=True)
+        bar_bg = tk.Frame(self._content, bg=T['bg2'], height=7)
+        bar_bg.pack(side='top', fill='x', padx=24, pady=(12, 2))
+        bar = tk.Frame(bar_bg, bg=T['green'], height=7)
+        bar.place(x=0, y=0, relwidth=0.6)
+        strength = tk.Label(self._content, text='', fg=T['muted'], bg=T['bg'],
+                            font=('Segoe UI', 9))
+        strength.pack(side='top', anchor='w', padx=24)
+        srow = tk.Frame(self._content, bg=T['bg'])
+        srow.pack(side='top', fill='x', padx=24, pady=(12, 0))
+        tk.Label(srow, text=L.get('pw_length', 'Length'), fg=T['muted'],
+                 bg=T['bg'], font=('Segoe UI', 9)).pack(side='left')
+        len_var = tk.IntVar(value=16)
+        len_lbl = tk.Label(srow, text='16', fg=T['text'], bg=T['bg'],
+                           font=('Segoe UI', 10, 'bold'), width=3)
+        len_lbl.pack(side='right')
+        scale = tk.Scale(srow, from_=8, to=32, orient='horizontal',
+                         variable=len_var, bg=T['bg'], fg=T['text'],
+                         troughcolor=T['bg2'], highlightthickness=0,
+                         showvalue=False, bd=0)
+        scale.pack(side='left', fill='x', expand=True, padx=10)
+        sym_var = tk.BooleanVar(value=True)
+        tk.Checkbutton(self._content,
+                       text=' ' + L.get('pw_symbols', 'Symbols'),
+                       variable=sym_var, fg=T['text'], bg=T['bg'],
+                       selectcolor=T['bg2'], activebackground=T['bg'],
+                       activeforeground=T['text'], font=('Segoe UI', 9),
+                       bd=0, highlightthickness=0,
+                       command=lambda: _gen()).pack(
+                           side='top', anchor='w', padx=24, pady=(6, 0))
+
+        def _gen(_e=None):
+            n = int(len_var.get())
+            len_lbl.config(text=str(n))
+            state['pw'] = make_password(n, sym_var.get())
+            pw_lbl.config(text=state['pw'])
+            frac = min(1.0, n / 24.0)
+            bar.place_configure(relwidth=frac)
+            bar.config(bg=T['green'] if n >= 16 else
+                       (T['orange'] if n >= 12 else T['red']))
+            strength.config(text=L.get(
+                'pw_very' if n >= 20 else ('pw_strong' if n >= 16
+                                           else 'pw_medium'), ''))
+        def _copy():
+            if not state['pw']:
+                return
+            try:
+                self._win.clipboard_clear()
+                self._win.clipboard_append(state['pw'])
+                self._tool_toast(L.get('pw_copied', 'Copied'))
+                pw = state['pw']
+                def _clear():
+                    try:
+                        if self._win.clipboard_get() == pw:
+                            self._win.clipboard_clear()
+                    except Exception:
+                        pass
+                self._win.after(30000, _clear)
+            except Exception as _swallowed:
+                _note('CustomizeWindow._tab_password._copy', _swallowed)
+        self._tool_btn(inner, '📋  ' + L.get('pw_copy', 'Copy'),
+                       _copy, 'ghost').pack(side='right')
+        brow = tk.Frame(self._content, bg=T['bg'])
+        brow.pack(side='top', fill='x', padx=24, pady=(14, 0))
+        self._tool_btn(brow, '🔄  ' + L.get('pw_new', 'New password'),
+                       _gen).pack(side='left')
+        scale.config(command=lambda _v: _gen())
+        _gen()
+
     def _tab_dns(self):
         T = self.T; L = self.L
         f = tk.Frame(self._content, bg=T['bg'])
@@ -10533,6 +11353,19 @@ class CustomizeWindow:
                            padx=12, pady=6, cursor='hand2')
         opennet.pack(side='top', anchor='w')
         opennet.bind('<Button-1>', lambda e: launch_tool(('applet', 'ncpa.cpl')))
+        if _is_msix():
+            tk.Label(bottom, text='ℹ ' + L.get('dns_msix', ''),
+                     fg=T['muted'], bg=T['bg'], font=('Segoe UI', 8),
+                     wraplength=420, justify='left').pack(
+                         side='top', anchor='w', pady=(6, 0))
+        else:
+            revert = tk.Label(bottom,
+                              text='↩  ' + L.get('dns_revert', 'Back to automatic'),
+                              fg=T['cyan'], bg=T['panel'],
+                              font=('Segoe UI', 9), padx=12, pady=6,
+                              cursor='hand2')
+            revert.pack(side='top', anchor='w', pady=(6, 0))
+            revert.bind('<Button-1>', lambda e: _apply_dns(None, ''))
         # results area (scrollable)
         canvas, body = self._scroll_area()
 
@@ -10559,6 +11392,36 @@ class CustomizeWindow:
             tk.Label(ln, text=_ms(ms), fg=val_color, bg=bg, font=('Segoe UI', 9),
                      width=8, anchor='e').pack(side='right', padx=6)
 
+        def _apply_dns(servers, label):
+            # servers=None -> back to automatic (router DHCP)
+            if servers:
+                title = L.get('dns_confirm_title', '').format(ip=servers[0])
+                body = L.get('dns_confirm', '')
+            else:
+                title = L.get('dns_revert_title', '')
+                body = L.get('dns_revert_body', '')
+            def _go():
+                status.config(text='⏳')
+                inbox2 = queue.SimpleQueue()
+                def _bg():
+                    ok = _dns_apply_elevated(servers)
+                    inbox2.put(lambda: _done(ok))
+                def _done(ok):
+                    if not status.winfo_exists():
+                        return
+                    status.config(text='')
+                    if ok:
+                        self._tool_toast(
+                            L.get('dns_applied', '').format(ip=servers[0])
+                            if servers else L.get('dns_reverted', ''))
+                        _start()      # re-benchmark with the new resolver
+                    else:
+                        self._tool_toast(L.get('dns_apply_fail', ''))
+                t = threading.Thread(target=_bg, daemon=True, name='DnsApply')
+                t.start()
+                _ui_pump(self._win, inbox2, t.is_alive)
+            self._confirm(body, _go, title=title,
+                          yes_label=L.get('dns_apply', 'Apply'))
         def _render(results, ipv6_ok):
             for c in body.winfo_children():
                 c.destroy()
@@ -10582,6 +11445,18 @@ class CustomizeWindow:
                 elif best:
                     tk.Label(hd, text='⚡ ' + L.get('dns_best', 'Fastest'), fg=T['green'],
                              bg=rowbg, font=('Segoe UI', 8, 'bold')).pack(side='left', padx=10)
+                if not is_cur and not _is_msix():
+                    _prov = next((pr for pr in DNS_PROVIDERS
+                                  if pr[0] == name), None)
+                    if _prov:
+                        ab = tk.Label(hd, text=L.get('dns_apply', 'Apply'),
+                                      fg='white', bg='#1f6feb',
+                                      font=('Segoe UI', 8, 'bold'),
+                                      padx=12, pady=3, cursor='hand2')
+                        ab.pack(side='right')
+                        ab.bind('<Button-1>',
+                                lambda e, pr=_prov: _apply_dns(
+                                    [pr[1][0], pr[2][0]], pr[0]))
                 bf = tk.Frame(row, bg=rowbg); bf.pack(fill='x', padx=12, pady=(0, 7))
                 _addr_line(bf, rowbg, 'IPv4', v4, v4ms, hicol)
                 if v6:

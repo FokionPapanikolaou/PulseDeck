@@ -42,6 +42,28 @@
 
 ## ✨ Features
 
+### 🆕 Coming in the next release (already merged, not yet released)
+- **Glass pill bar (new default look)** — the widget sits in a dark glass
+  pill with a small muted name, a coloured value and a **live mini graph**
+  for CPU, RAM, GPU and network (blue, green, purple, orange — red over
+  85%), with a hover highlight per metric. It still blends into light and
+  dark taskbars. Prefer the old look? Settings → Appearance → Bar style →
+  *Classic*.
+- **Tools tab, reorganised** — **58 tools** with search-as-you-type
+  (accent-insensitive), category chips, **★ favorites** pinned to the top,
+  a description under every tool, and an orange *confirmation* badge on the
+  tools that ask first.
+- **Five new tools** — **Port checker** (which app is using a port, close it
+  after confirmation), **Apply DNS** (the fastest resolver from DNS Boost,
+  applied with one click and one-click revert — not in the Store version),
+  **SHA-256 file check**, **QR generator** and **password generator** —
+  all local, nothing leaves your PC.
+- **Safer confirmations** — Clear Temp and Empty Recycle Bin first show how
+  much will be freed (size + file count, counted live); every confirmation
+  gets a specific button, **Esc = cancel**, and Enter never confirms.
+- **Connection monitor, explained once** — a one-time card explains the
+  ping monitor with *Keep it on / Turn it off*.
+
 ### Live metrics
 - **CPU** — usage % (+ clock speed in GHz)
 - **RAM** — usage % and **used / total GB**
@@ -91,15 +113,21 @@ Point at any metric for a popup panel:
 - **Always on top** (`Win+Ctrl+T`) — pin the window you're using above the rest.
 - **Bulk rename** — find & replace or regex across many files, with a full
   preview and collision checks before anything is renamed.
+- **58 built-in tools** in seven categories (cleanup, diagnostics,
+  performance, utilities, network, system, superuser) — search, category
+  chips and ★ favorites in Settings → Tools.
 
 ### Layout
+- **Glass pill** (default) or **Classic** bar style — switch in
+  Settings → Appearance
 - **Horizontal** (on the taskbar) or **Vertical** (stacked panel above the taskbar)
 - **Two-row mode** — each metric shows its detail on top (e.g. `3.3 GHz`) and % below
 - **Drag anywhere** (free positioning, lockable), adjustable **size**, **transparency**, **refresh rate**
 
 ### Smart display
-- **Color warnings** — values go white → orange → red as load climbs
-- **Mini graphs (sparklines)** — optional history line for CPU & RAM
+- **Color warnings** — values turn red as load climbs over 85%
+- **Mini graphs (sparklines)** — live history line per metric in the glass
+  pill; optional CPU & RAM graphs in the classic style
 - **10 color themes** including **gaming** styles:
   - Classic: Default · Ocean · Matrix · Amber · Mono
   - 🎮 Gaming: **Neon** · **Cyber** · **Inferno** · **Plasma** · **RGB** (animated rainbow wave!)
@@ -147,9 +175,11 @@ you may need to expand the hidden-icons ▲ arrow):
 | **Right-click the tray icon** | Open the full settings menu |
 | Left-click + drag the widget | Move it (when not in transparent mode) |
 
-The widget itself is a clean, **fully transparent** overlay by default — only the
-icons and numbers show, with no background box. On first launch a banner points you
-to the tray icon.
+By default the widget sits in a **glass pill** on the taskbar; switch to the
+**Classic** style in Settings → Appearance for the clean, fully transparent
+overlay (only icons and numbers, no background box). On first launch a banner
+points you to the tray icon, and a one-time card explains the connection
+(ping) monitor.
 
 ### Settings menu
 - **Metrics** — show/hide CPU, RAM, GPU, Network, Disk, Battery
@@ -163,7 +193,9 @@ to the tray icon.
 - **Network unit** — MB/s (bytes) or Mbps (bits)
 - **Theme** — 10 color schemes (incl. gaming + RGB)
 - **Language** — 8 languages
-- **Mini graphs** — toggle sparklines
+- **Bar style** — Glass pill / Classic
+- **Mini graphs** — toggle sparklines (classic style)
+- **Tools** — 58 tools with search, categories and ★ favorites
 - **Hide in fullscreen** — taskbar-like behavior
 - **Start with Windows** — auto-start toggle
 - **💜 Donate** — support development

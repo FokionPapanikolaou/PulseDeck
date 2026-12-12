@@ -7,6 +7,19 @@ All notable changes to **PulseDeck** are documented here.
 ## [Unreleased]
 
 ### Added
+- **Five new tools (58 total).** *Port checker* — type a port, see which
+  app is using it (name, PID, path, protocol) and close it after a
+  confirmation; system processes and PulseDeck itself are protected.
+  *Apply DNS* — DNS Boost can now apply the fastest resolver with one
+  click (one UAC prompt, active adapters only) and revert to automatic
+  just as easily; hidden in the Microsoft Store version, where the
+  sandbox blocks it. *SHA-256 file check* — pick a file, its hash is
+  calculated locally and compared with the expected one. *QR generator* —
+  link or text to a QR code, copy the image or save PNG (new pure-Python
+  `segno` dependency). *Password generator* — length slider, symbols
+  toggle, strength meter, copy with the clipboard auto-clearing after
+  30 seconds. All five join the Tools tab with search, favorites,
+  descriptions and all 8 languages; everything runs locally.
 - **Glass pill bar style (new default).** The taskbar widget now sits in a
   dark glass pill with a small muted metric name, a coloured value and a
   live mini graph (sparkline) for CPU, RAM, GPU and network throughput —

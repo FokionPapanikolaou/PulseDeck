@@ -87,7 +87,10 @@ Deleting the folder, or uninstalling the app, removes all of it.
 - **DNS Boost (Tools → Network, only when you run it).** Measures how fast 15
   well-known public DNS resolvers (Cloudflare, Google, Quad9, OpenDNS, AdGuard
   and others) answer, by sending each of them ordinary DNS lookups. Only the
-  lookups themselves are sent.
+  lookups themselves are sent. If you then press *Apply* (not available in
+  the Microsoft Store version), PulseDeck asks for admin approval and sets
+  that resolver on your active network adapters; *Back to automatic*
+  restores the router's DNS. Nothing is changed without that confirmation.
 
 - **Speed test (Tools → Network, only when you press Start).** Downloads and
   uploads test data to and from **speed.cloudflare.com** to measure your
@@ -102,7 +105,11 @@ band, link speed and — only if you allow location access for desktop apps —
 the network name); *What's filling the disk?* lists folder and file names and
 sizes on the drive or folder you pick, only while you use it, and keeps
 nothing; *Battery health* reads Windows' own battery report, and *Save the
-full report* writes that report to your Downloads folder.
+full report* writes that report to your Downloads folder. The *Port
+checker*, *SHA-256 file check*, *QR generator* and *password generator*
+tools also work entirely on your PC: file contents, QR text and generated
+passwords are never sent anywhere (a copied password is cleared from the
+clipboard after 30 seconds).
 
 No other feature makes network requests, apart from the update check below.
 (The earthquake alerts that existed in older versions were removed in 2.8.5.)
