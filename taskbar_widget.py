@@ -7911,7 +7911,7 @@ def _big_icon(parent, icon, bg, size=20):
     if icon == 'GPU_CARD':
         img = _gpu_card_photo(parent)
         if img is not None:
-            lbl = tk.Label(parent, image=img, bg=bg, bd=0,
+            lbl = tk.Label(parent, image=img, bg=bg, bd=0, anchor='center',
                            width=44, height=34)
             lbl.image = img
             return lbl
@@ -7919,7 +7919,7 @@ def _big_icon(parent, icon, bg, size=20):
     px = max(24, round(size * 1.45))
     img = _emoji_photo(parent, icon, px)
     if img is not None:
-        lbl = tk.Label(parent, image=img, bg=bg, bd=0,
+        lbl = tk.Label(parent, image=img, bg=bg, bd=0, anchor='center',
                        width=max(px, 34) if size >= 18 else px,
                        height=px)
         lbl.image = img
