@@ -13,13 +13,13 @@ Copy-paste assets for getting PulseDeck listed on software directories and
 
 - **One-liner (≤60):** Live CPU/GPU/RAM monitor on your Windows taskbar — free.
 - **Short (≤100):** A tiny taskbar system monitor with a Windows tools drawer and a built-in DNS speed test. Free.
-- **Medium (≤250):** PulseDeck shows live CPU, GPU, RAM, network and weather on your Windows taskbar, plus a live bottleneck check, 24 one-tap Windows tools, and a DNS Boost speed test that finds your fastest resolver. Free, no ads, no tracking.
+- **Medium (≤250):** PulseDeck shows live CPU, GPU, RAM, network and weather on your Windows taskbar, plus a live bottleneck check, 61 one-tap Windows tools, and a DNS Boost speed test that finds your fastest resolver. Free, no ads, no tracking.
 
 ## 50-word blurb (for Softpedia / MajorGeeks / Snapfiles)
 
 PulseDeck turns your Windows 11 taskbar into a live dashboard: CPU, GPU, RAM,
 network and weather at a glance. Open the menu for a full system report, a
-real-time bottleneck check, 24 one-tap Windows tools, and DNS Boost — a built-in
+real-time bottleneck check, 61 one-tap Windows tools, and DNS Boost — a built-in
 DNS speed test. Tiny, transparent, free, no ads.
 
 ## Tags / keywords
@@ -79,7 +79,7 @@ winget install PulseDeck
 **Title:** I made a free taskbar system monitor with a Windows tools drawer and a DNS speed test — PulseDeck
 
 > I wanted CPU/GPU/RAM on my taskbar without opening Task Manager, so I built
-> PulseDeck. It also grew a "Tools" tab (24 one-tap Windows utilities), a live
+> PulseDeck. It also grew a "Tools" tab (61 one-tap Windows utilities), a live
 > bottleneck check, and a DNS Boost speed test that finds your fastest resolver
 > and compares it to your current one. It's free, no ads, no tracking — on the
 > Microsoft Store and GitHub. Feedback welcome!

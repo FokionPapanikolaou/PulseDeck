@@ -21,7 +21,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows">
-  <img src="https://img.shields.io/badge/version-2.15.0-3fb950" alt="v2.15.0">
+  <img src="https://img.shields.io/badge/version-2.16.0-3fb950" alt="v2.16.0">
   <img src="https://img.shields.io/badge/price-Free-brightgreen" alt="Free">
   <img src="https://img.shields.io/badge/languages-8-blueviolet" alt="8 languages">
   <img src="https://img.shields.io/badge/themes-10-orange" alt="10 themes">
@@ -42,7 +42,7 @@
 
 ## ✨ Features
 
-### 🆕 Coming in the next release (already merged, not yet released)
+### 🆕 What's new in 2.16
 - **Glass pill bar (new default look)** — the widget sits in a dark glass
   pill with a small muted name, a coloured value and a **live mini graph**
   for CPU, RAM, GPU and network (blue, green, purple, orange — red over

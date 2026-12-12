@@ -4,7 +4,7 @@
 PulseDeck — System Monitor & PC Tools
 
 ## Subtitle / Short description (max 200 chars)
-Live CPU, GPU, RAM, network & weather on your taskbar — plus 24 Windows tools, a DNS speed test and a live bottleneck check. Free, no ads.
+Live CPU, GPU, RAM, network & weather on your taskbar — plus 61 Windows tools, a DNS speed test and a live bottleneck check. Free, no ads.
 
 ## Description (max 10,000 chars)
 **PulseDeck** turns your Windows taskbar into a live system dashboard — and a handy toolbox. Tiny, transparent, always visible, never in the way.
@@ -20,18 +20,19 @@ See your **CPU, GPU, RAM, Network** speed and even the **weather** at a glance, 
 • **Battery** — % with charging indicator (laptops)
 • **Weather** — temperature with a 3-day forecast on hover
 • Show **icons or text** (CPU/GPU/RAM…) — your choice
+• **Glass pill bar** (new in 2.16) — coloured values with live mini graphs for CPU, RAM, GPU and network; the classic icon bar is one setting away
 
 ### 🩺 Live bottleneck analysis  *(new)*
 See at a glance which component is holding your PC back — **CPU, GPU, RAM, VRAM or Disk** — with a colour-coded "limiting factor" that updates in real time. A per-core check even catches single-thread loads that hide behind a low average.
 
-### 🧰 Tools — 50 shortcuts and utilities in one place
+### 🧰 Tools — 61 shortcuts and utilities in one place
 One tap to Disk Cleanup, Memory check, Task Manager, Resource Monitor, Power options, Startup apps, Windows Update, Device Manager and more — organised in categories, with search and a list-or-tiles view. Plus safe one-click actions: clear Temp, empty Recycle Bin, flush DNS, and a **Startup Manager** that lists everything launching at boot and flags entries whose target no longer exists.
 
 ### 🎨 Handy tools  *(new)*
 A **colour picker** (Win+Shift+C) that magnifies any pixel and copies its colour as HEX, **Always on top** (Win+Ctrl+T) to pin the window you're using above the rest, and a **bulk rename** with find & replace or regex — showing a full preview, with collision checks, before anything is renamed.
 
 ### 🚀 DNS Boost — find your fastest DNS  *(new)*
-Benchmarks 15 popular resolvers (Cloudflare, Google, Quad9, OpenDNS, AdGuard, Mullvad…) over **IPv4 and IPv6**, ranks them by latency, and shows **your current DNS** for comparison. Copy the winner and apply it in Windows' own network settings.
+Benchmarks 15 popular resolvers (Cloudflare, Google, Quad9, OpenDNS, AdGuard, Mullvad…) over **IPv4 and IPv6**, ranks them by latency, and shows **your current DNS** for comparison. In this Store version you copy the winner and apply it in Windows' own network settings (one-click apply is in the direct-download version — the Store sandbox blocks it).
 
 ### 🖥️ Full System report
 Detailed read-only snapshot of your machine: CPU, RAM (per-module speed/vendor), GPU, **motherboard + BIOS**, monitors, audio, storage and network — each with a brand logo. One-tap "Copy all" for support tickets.
@@ -67,6 +68,14 @@ PulseDeck is **free**. If it earns a spot on your taskbar, a Donate link in the 
 Made by Fokion Papanikolaou.
 
 ## What's new (release notes)
+**v2.16.0 — a new look and eight new tools**
+• **Glass pill bar** — the widget now sits in a dark glass pill with a coloured value and a live mini graph for CPU, RAM, GPU and network (red over 85%); prefer the old look? Settings → Appearance → *Classic*
+• **61 tools, reorganised** — search as you type (accents optional), category chips, ★ favorites pinned to the top, a description under every tool
+• **New tools** — port checker (which app is using a port?), SHA-256 file check, QR generator, password generator, batch image converter (WebP/JPG/PNG, originals untouched) and a Pomodoro timer with the countdown on the bar itself — all local, nothing leaves your PC
+• **Safer confirmations** — Clear Temp and Empty Recycle Bin first show how much will be freed (size + file count); Esc cancels, Enter never confirms
+• **Connection monitor, explained once** — a one-time card explains the ping monitor, with *Keep it on / Turn it off*
+• Note: *Apply DNS* and *Restore & system check* are not in this Store version — the sandbox blocks admin tools; they are in the direct-download version
+
 **v2.15.0 — is it the internet, or is it me?**
 • **Packet loss & outages** — a tiny ping every 3 seconds measures packet loss and jitter; the History tab charts every outage with its time and length, and tells "Internet down" apart from "Network disconnected". Can be switched off
 • **Wi-Fi on the bar** — signal strength; hover for network, band (2.4/5/6 GHz), channel, Wi-Fi generation and link speed
@@ -95,7 +104,7 @@ system monitor · cpu gpu ram monitor · taskbar widget · dns benchmark · pc t
 ## Features (short bullets, up to 20)
 • Live CPU, GPU, RAM, Network & Weather on the taskbar
 • Live bottleneck check — CPU/GPU/RAM/VRAM/Disk limiting factor
-• Tools: 50 one-tap shortcuts and utilities in one drawer
+• Tools: 61 one-tap shortcuts and utilities in one drawer
 • DNS Boost: benchmark 15 resolvers (IPv4 + IPv6) vs your current DNS
 • Full System report with brand logos and Copy-all
 • Show icons or text labels on the bar

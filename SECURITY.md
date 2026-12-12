@@ -1,7 +1,7 @@
 # Security Policy
 
 ## Supported versions
-Only the latest release of PulseDeck (currently the **2.15.x** series) receives security
+Only the latest release of PulseDeck (currently the **2.16.x** series) receives security
 fixes. If you're on an older version, please update first via the
 [Microsoft Store](https://apps.microsoft.com/detail/9P128R4SVXLC) or the
 latest [GitHub release](https://github.com/FokionPapanikolaou/PulseDeck/releases/latest).
@@ -43,6 +43,12 @@ PulseDeck is a small desktop utility — the realistic attack surface is:
   managing startup entries, Explorer context-menu registry entries and
   bulk file renaming — a bug here could delete or rename the wrong files,
   so reports about these are especially welcome
+- The admin tools you start yourself (direct-download version only, hidden
+  in the Microsoft Store build): applying a DNS resolver, creating a
+  restore point and running an SFC + DISM scan — each asks for confirmation
+  first, then one UAC prompt, and runs a fixed command with no user input;
+  plus the port checker, which can close the app using a port after a
+  confirmation (system processes and PulseDeck itself are protected)
 - The settings file (`config.json`) and the other local data files
   (`history.csv`, `netusage.json`, `netquality.csv`, `outages.json`,
   `culprits.json`, `pulsedeck.log`)
