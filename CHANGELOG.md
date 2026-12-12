@@ -37,6 +37,11 @@ will be freed before you agree.
   fan and gold PCIe contacts) — rendered as colour images from the
   Windows colour-emoji font, since Tk text glyphs come out monochrome,
   so nothing washes out against the dark background.
+  Rows are compact — no tall gaps around icons. Brand badges in the
+  System tab are now clean drawn logos (MSI red italic, AMD arrow,
+  AOC red pill, NVIDIA eye, Intel, ASUS, Samsung, LG, Dell, HP,
+  Lenovo, Kingston, WD, Realtek, Microsoft and more, with a neutral
+  pill for unknown brands) instead of crude black/red text boxes.
   Prefer the old look? Settings → Appearance → Bar style → *Classic*
   brings back the icon-and-numbers bar exactly as before, including the
   opt-in mini graphs setting.

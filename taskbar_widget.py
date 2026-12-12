@@ -7810,7 +7810,7 @@ def _emoji_photo(master, icon, px):
         font_path = _os.path.join(windir, 'Fonts', 'seguiemj.ttf')
         s = 3                                   # supersample factor
         font = ImageFont.truetype(font_path, px * s)
-        pad = 4 * s
+        pad = 16 * s  # generous canvas: wide/ZWJ glyphs must not clip
         canvas = Image.new('RGBA', (px * s + 2 * pad, px * s + 2 * pad),
                            (0, 0, 0, 0))
         d = ImageDraw.Draw(canvas)
@@ -7824,7 +7824,21 @@ def _emoji_photo(master, icon, px):
         shadow.paste((0, 0, 0), (0, 2 * s), alpha)
         shadow = shadow.filter(ImageFilter.GaussianBlur(2 * s))
         out = Image.alpha_composite(shadow, canvas)
-        out = out.resize((px + 8, px + 8), Image.LANCZOS)
+        # crop to the glyph's real bbox so no wide transparent canvas
+        # pushes the label away, then fit centred into an exact px box
+        bbox = out.getchannel('A').getbbox()
+        if bbox:
+            m = 3 * s  # safety margin so edges/shadow never clip
+            bbox = (max(0, bbox[0] - m), max(0, bbox[1] - m),
+                    min(out.width, bbox[2] + m),
+                    min(out.height, bbox[3] + m))
+            out = out.crop(bbox)
+        # fit with a 2px inner margin inside the final box
+        out.thumbnail(((px - 4) * s, (px - 4) * s), Image.LANCZOS)
+        boxed = Image.new('RGBA', (px * s, px * s), (0, 0, 0, 0))
+        boxed.alpha_composite(out, ((px * s - out.width) // 2,
+                                    (px * s - out.height) // 2))
+        out = boxed.resize((px, px), Image.LANCZOS)
         img = ImageTk.PhotoImage(out, master=top)
     except Exception as _swallowed:
         _note('_emoji_photo', _swallowed)
@@ -7897,16 +7911,17 @@ def _big_icon(parent, icon, bg, size=20):
     if icon == 'GPU_CARD':
         img = _gpu_card_photo(parent)
         if img is not None:
-            lbl = tk.Label(parent, image=img, bg=bg, bd=0,
-                           width=44, height=36)
+            lbl = tk.Label(parent, image=img, bg=bg, bd=0, anchor='center',
+                           width=44, height=34)
             lbl.image = img
             return lbl
         icon = '🎮'
-    px = max(24, round(size * 1.7))
+    px = max(24, round(size * 1.45))
     img = _emoji_photo(parent, icon, px)
     if img is not None:
-        lbl = tk.Label(parent, image=img, bg=bg, bd=0,
-                       width=px + 10, height=px + 8)
+        lbl = tk.Label(parent, image=img, bg=bg, bd=0, anchor='center',
+                       width=max(px, 34) if size >= 18 else px,
+                       height=px)
         lbl.image = img
         return lbl
     return tk.Label(parent, text=icon, bg=bg, fg='#ffffff',
@@ -8069,9 +8084,9 @@ class CustomizeWindow:
         ):
             # each entry is a pill drawn on a canvas: filled cyan when open,
             # a soft pill on hover (text stays left-aligned, unlike a Label pill)
-            c = tk.Canvas(tabs, height=44, bg=T['bg2'], highlightthickness=0, bd=0,
+            c = tk.Canvas(tabs, height=38, bg=T['bg2'], highlightthickness=0, bd=0,
                           cursor='hand2')
-            c.pack(fill='x', padx=10, pady=(2 if tid != 'general' else 12, 2))
+            c.pack(fill='x', padx=10, pady=(1 if tid != 'general' else 8, 1))
             c._label = self.L[key]
             c._tid = tid
             c._state = 'idle'
@@ -8249,7 +8264,7 @@ class CustomizeWindow:
             'weather': '⛅', 'history': '🕰️', 'system': '🏠',
             'tools': '🧰', 'about': '💡',
         }
-        img = _emoji_photo(c, icons.get(tid, '•'), 34)
+        img = _emoji_photo(c, icons.get(tid, '•'), 30)
         if img is not None:
             c._nav_img = img
             c.create_image(cx, cy, image=img)
@@ -8276,8 +8291,8 @@ class CustomizeWindow:
                 c._img = img
                 c.create_image(0, 0, image=img, anchor='nw')
             fg = '#0b0f18' if st == 'active' else (T['text'] if st == 'hover' else T['muted'])
-            self._draw_nav_icon(c, getattr(c, '_tid', ''), 24, h // 2, fg)
-            c.create_text(52, h // 2, text=c._label, anchor='w', fill=fg,
+            self._draw_nav_icon(c, getattr(c, '_tid', ''), 23, h // 2, fg)
+            c.create_text(50, h // 2, text=c._label, anchor='w', fill=fg,
                           font=('Segoe UI', 10, 'bold' if st == 'active' else 'normal'))
         except Exception as _swallowed:
             _note('CustomizeWindow._paint_tab', _swallowed)
@@ -8621,8 +8636,8 @@ class CustomizeWindow:
         _, name, icon, cfg_key = meta
         # NO highlightthickness — the 1-px dark "border" the user reported
         # was Tk's default highlight rectangle around each row frame
-        row = tk.Frame(parent, bg=T['panel'], height=52, bd=0, highlightthickness=0)
-        row.pack(fill='x', pady=3); row.pack_propagate(False)
+        row = tk.Frame(parent, bg=T['panel'], height=40, bd=0, highlightthickness=0)
+        row.pack(fill='x', pady=1); row.pack_propagate(False)
         # ☰ drag handle — drag the row up/down to reorder.
         # (The old freeze was never the drag itself: the bar's _bind_events
         #  was hijacking clicks inside this window. That's fixed, so the
@@ -10189,6 +10204,151 @@ class CustomizeWindow:
         t.start()
         _ui_pump(self._win, inbox, t.is_alive)
 
+    def _draw_brand_badge(self, label, pill, fg, style):
+        """Draw one clean brand badge as a PhotoImage (height 30px).
+
+        Supersampled 3x with Pillow; transparent background unless the
+        brand style is a pill. No external logo files."""
+        from PIL import Image, ImageDraw, ImageFont, ImageTk
+        SS = 3
+        H = 30 * SS
+
+        def _font(size, italic=False, black=False):
+            names = (('ariblk.ttf', 'arialbd.ttf') if black else
+                     ('segoeuii.ttf', 'ariali.ttf') if italic else
+                     ('segoeuib.ttf', 'arialbd.ttf'))
+            for fn in names:
+                p = os.path.join(r'C:\Windows\Fonts', fn)
+                if os.path.exists(p):
+                    try:
+                        return ImageFont.truetype(p, size)
+                    except Exception:
+                        pass
+            return ImageFont.load_default()
+
+        def _hex(c):
+            c = c.lstrip('#')
+            return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+
+        italic = style in ('italic',)
+        fsize = 17 * SS
+        font = _font(fsize, italic=italic,
+                     black=style in ('amd', 'aoc', 'msi', 'asus'))
+        probe = ImageDraw.Draw(Image.new('RGBA', (4, 4)))
+        bb = probe.textbbox((0, 0), label, font=font)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        # extra room for brand marks drawn beside the wordmark
+        mark_w = {'amd': 34, 'nvidia': 34, 'lg': 34, 'dell': 0,
+                  'hp': 0, 'microsoft': 34, 'windows': 34,
+                  'corsair': 26, 'viewsonic': 26}.get(style, 0) * SS
+        pad = 12 * SS if pill else 4 * SS
+        W = int(tw + mark_w + pad * 2)
+        W = max(W, 44 * SS)
+        img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        if pill:
+            d.rounded_rectangle((1 * SS, 3 * SS, W - 1 * SS, H - 3 * SS),
+                                radius=8 * SS, fill=_hex(pill))
+        x = pad
+        cy = H // 2
+        if style == 'microsoft':
+            cols = ['#f25022', '#7fba00', '#00a4ef', '#ffb900']
+            q = 9 * SS
+            for i, c in enumerate(cols):
+                qx = x + (i % 2) * (q + 2 * SS)
+                qy = cy - q - 1 * SS + (i // 2) * (q + 2 * SS)
+                d.rectangle((qx, qy, qx + q, qy + q), fill=_hex(c))
+            x += mark_w
+        elif style == 'windows':
+            for i in range(4):
+                qx = x + (i % 2) * 11 * SS
+                qy = cy - 10 * SS + (i // 2) * 11 * SS
+                d.polygon([(qx, qy + 2 * SS), (qx + 9 * SS, qy),
+                           (qx + 9 * SS, qy + 9 * SS),
+                           (qx, qy + 9 * SS)], fill=_hex('#00adef'))
+            x += mark_w
+        elif style == 'nvidia':
+            # simplified eye/spiral in NVIDIA green
+            r = 12 * SS
+            d.ellipse((x, cy - r, x + 2 * r, cy + r),
+                      outline=_hex('#76b900'), width=3 * SS)
+            d.arc((x + 4 * SS, cy - 8 * SS, x + 20 * SS, cy + 8 * SS),
+                  start=300, end=140, fill=_hex('#76b900'), width=3 * SS)
+            d.ellipse((x + 9 * SS, cy - 3 * SS, x + 15 * SS, cy + 3 * SS),
+                      fill=_hex('#76b900'))
+            x += mark_w
+        elif style == 'lg':
+            r = 13 * SS
+            d.ellipse((x, cy - r, x + 2 * r, cy + r), fill=_hex('#a50034'))
+            d.ellipse((x + 7 * SS, cy - 6 * SS, x + 11 * SS, cy - 2 * SS),
+                      fill=(255, 255, 255, 255))
+            d.arc((x + 5 * SS, cy - 8 * SS, x + 21 * SS, cy + 8 * SS),
+                  start=40, end=320, fill=(255, 255, 255, 255),
+                  width=2 * SS)
+            x += mark_w
+        elif style == 'corsair':
+            d.polygon([(x + 2 * SS, cy + 11 * SS), (x + 12 * SS, cy - 12 * SS),
+                       (x + 12 * SS, cy + 11 * SS)], fill=_hex('#ffd23f'))
+            d.polygon([(x + 14 * SS, cy + 11 * SS),
+                       (x + 14 * SS, cy - 6 * SS),
+                       (x + 22 * SS, cy + 11 * SS)], fill=_hex('#ffd23f'))
+            x += mark_w
+        elif style == 'viewsonic':
+            for i, c in enumerate(('#e30613', '#f39200', '#009640')):
+                bx = x + i * 7 * SS
+                d.polygon([(bx, cy + 8 * SS), (bx + 5 * SS, cy - 9 * SS),
+                           (bx + 10 * SS, cy + 8 * SS)], fill=_hex(c))
+            x += mark_w
+        # wordmark (skewed for italic styles like MSI/ASUS)
+        tx = x - bb[0]
+        ty = cy - th // 2 - bb[1]
+        if italic:
+            layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(layer).text((tx, ty), label, font=font,
+                                       fill=_hex(fg))
+            layer = layer.transform(
+                (W, H), Image.AFFINE, (1, -0.22, 0.22 * cy, 0, 1, 0),
+                resample=Image.BICUBIC)
+            img.alpha_composite(layer)
+            d = ImageDraw.Draw(img)
+        else:
+            d.text((tx, ty), label, font=font, fill=_hex(fg))
+        if style == 'amd':
+            # characteristic square arrow after the wordmark
+            ax = x + tw + 8 * SS
+            ay = cy - 11 * SS
+            d.rectangle((ax, ay, ax + 22 * SS, ay + 22 * SS),
+                        outline=(255, 255, 255, 255), width=3 * SS)
+            d.polygon([(ax + 5 * SS, ay + 17 * SS),
+                       (ax + 17 * SS, ay + 5 * SS),
+                       (ax + 17 * SS, ay + 17 * SS)],
+                      fill=(255, 255, 255, 255))
+        elif style == 'intel':
+            d.arc((x - 2 * SS, cy - 15 * SS, x + tw + 4 * SS,
+                   cy + 15 * SS), start=200, end=340,
+                  fill=_hex('#00a3e0'), width=3 * SS)
+            d.ellipse((x + tw - 2 * SS, cy - 16 * SS, x + tw + 3 * SS,
+                       cy - 11 * SS), fill=_hex('#00a3e0'))
+        elif style == 'dell':
+            r = 14 * SS
+            cx = W // 2
+            d.ellipse((cx - r - 16 * SS, cy - r, cx + r + 16 * SS, cy + r),
+                      outline=_hex('#38bdf8'), width=3 * SS)
+        elif style == 'hp':
+            r = 14 * SS
+            cx = W // 2
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=_hex('#0096d6'))
+            d.text((cx - tw // 2 - bb[0], ty), label, font=font,
+                   fill=(255, 255, 255, 255))
+        elif style == 'asrock':
+            d.rectangle((x, cy + 12 * SS, x + tw, cy + 15 * SS),
+                        fill=_hex('#00a3e0'))
+        elif style == 'kioxia':
+            d.rectangle((x, cy + 12 * SS, x + tw, cy + 15 * SS),
+                        fill=_hex('#e60012'))
+        img = img.resize((max(1, W // SS), 30), Image.LANCZOS)
+        return ImageTk.PhotoImage(img, master=self._win)
+
     def _render_system(self, info, loading_lbl):
         # The hardware scan runs in a background thread; by the time it calls
         # back the user may have switched tabs. If System is no longer the
@@ -10212,9 +10372,14 @@ class CustomizeWindow:
         canvas, body = self._scroll_area(on_resize=_rewrap)
 
         def _brand_logo(parent, name, bg_color):
-            """Brand logo image. Returns a Label with a PNG, or None."""
+            """Clean drawn brand badge (Pillow, supersampled, cached).
+
+            No external logo files: each badge is drawn in the brand's
+            colours/style (MSI red italic, AMD arrow, AOC red pill,
+            NVIDIA eye, Intel blue, Dell/HP/LG circles, Microsoft
+            squares...). Unknown brands get a neutral pill with the
+            name. Returns a Label, or None on failure."""
             n = (name or '').lower()
-            # Keyword → logo file key (in icons/brands/<key>.png)
             BRANDS = (
                 (('nvidia', 'geforce', 'rtx', 'gtx', 'quadro'),   'nvidia'),
                 (('radeon', 'ryzen', 'amd', 'authenticamd',
@@ -10225,6 +10390,13 @@ class CustomizeWindow:
                 (('micro-star', 'msi'),                            'msi'),
                 (('gigabyte', 'aorus'),                            'gigabyte'),
                 (('asrock',),                                      'asrock'),
+                (('biostar',),                                     'biostar'),
+                (('supermicro',),                                  'supermicro'),
+                (('evga',),                                        'evga'),
+                (('zotac',),                                       'zotac'),
+                (('sapphire',),                                    'sapphire'),
+                (('powercolor',),                                  'powercolor'),
+                (('xfx',),                                         'xfx'),
                 (('samsung',),                                     'samsung'),
                 (('lg ', 'lg electronics', 'lg display', 'goldstar'),'lg'),
                 (('dell',),                                        'dell'),
@@ -10236,44 +10408,105 @@ class CustomizeWindow:
                 (('philips',),                                     'philips'),
                 (('viewsonic',),                                   'viewsonic'),
                 (('iiyama',),                                      'iiyama'),
+                (('xiaomi', 'xmi'),                                'xiaomi'),
+                (('razer',),                                       'razer'),
                 (('corsair',),                                     'corsair'),
                 (('kingston', 'hyperx', 'fury'),                   'kingston'),
                 (('g.skill', 'gskill', 'g skill'),                 'gskill'),
                 (('crucial', 'micron'),                            'crucial'),
+                (('teamgroup', 'team group'),                      'teamgroup'),
+                (('adata', 'xpg'),                                 'adata'),
                 (('western digital', 'wdc', ' wd '),               'wd'),
                 (('seagate',),                                     'seagate'),
                 (('sandisk',),                                     'sandisk'),
                 (('toshiba', 'kioxia'),                            'kioxia'),
+                (('lexar',),                                       'lexar'),
                 (('realtek',),                                     'realtek'),
                 (('creative',),                                    'creative'),
                 (('logitech',),                                    'logitech'),
+                (('microsoft',),                                   'microsoft'),
+                (('windows',),                                     'windows'),
             )
             key = None
             for keys, k in BRANDS:
                 if any(kw in n for kw in keys):
                     key = k; break
-            if not key: return None
-            # cache PhotoImage on the CustomizeWindow so refs live as long as
-            # the Toplevel master used to create them.
+            # label, pill bg (None = transparent), text colour, style
+            SPEC = {
+                'msi': ('msi', None, '#ff1e2d', 'italic'),
+                'amd': ('AMD', None, '#ffffff', 'amd'),
+                'aoc': ('AOC', '#e60012', '#ffffff', 'pill'),
+                'nvidia': ('NVIDIA', None, '#ffffff', 'nvidia'),
+                'intel': ('intel', None, '#00a3e0', 'intel'),
+                'asus': ('ASUS', None, '#ffffff', 'italic'),
+                'gigabyte': ('GIGABYTE', None, '#ff7a1a', 'plain'),
+                'asrock': ('ASRock', None, '#ffffff', 'asrock'),
+                'biostar': ('BIOSTAR', None, '#7ac74f', 'plain'),
+                'supermicro': ('Supermicro', '#003da5', '#ffffff', 'pill'),
+                'evga': ('EVGA', None, '#ffffff', 'plain'),
+                'zotac': ('ZOTAC', None, '#ffd200', 'plain'),
+                'sapphire': ('SAPPHIRE', None, '#7dd3fc', 'plain'),
+                'powercolor': ('PowerColor', None, '#ff4d4d', 'plain'),
+                'xfx': ('XFX', None, '#ffffff', 'italic'),
+                'samsung': ('SAMSUNG', '#1428a0', '#ffffff', 'pill'),
+                'lg': ('LG', None, '#ffffff', 'lg'),
+                'dell': ('DELL', None, '#38bdf8', 'dell'),
+                'hp': ('hp', None, '#ffffff', 'hp'),
+                'lenovo': ('Lenovo', '#e2231a', '#ffffff', 'pill'),
+                'acer': ('acer', None, '#83b81a', 'plain'),
+                'benq': ('BenQ', '#80278d', '#ffffff', 'pill'),
+                'philips': ('PHILIPS', None, '#4da3ff', 'plain'),
+                'viewsonic': ('ViewSonic', None, '#ffffff', 'viewsonic'),
+                'iiyama': ('iiyama', '#003366', '#ffffff', 'pill'),
+                'xiaomi': ('MI', '#ff6700', '#ffffff', 'pill'),
+                'razer': ('RAZER', None, '#44d62c', 'plain'),
+                'corsair': ('CORSAIR', None, '#ffd23f', 'corsair'),
+                'kingston': ('Kingston', '#c8102e', '#ffffff', 'pill'),
+                'gskill': ('G.SKILL', None, '#ff2e3e', 'italic'),
+                'crucial': ('Crucial', '#005baa', '#ffffff', 'pill'),
+                'teamgroup': ('TEAMGROUP', None, '#ffffff', 'plain'),
+                'adata': ('ADATA', None, '#ff2e3e', 'italic'),
+                'wd': ('WD', '#0057b8', '#ffffff', 'pill'),
+                'seagate': ('SEAGATE', None, '#7fb800', 'plain'),
+                'sandisk': ('SanDisk', None, '#ff2e3e', 'plain'),
+                'kioxia': ('KIOXIA', None, '#ffffff', 'kioxia'),
+                'lexar': ('Lexar', None, '#ffffff', 'plain'),
+                'realtek': ('Realtek', None, '#7dd3fc', 'plain'),
+                'creative': ('Creative', '#e2231a', '#ffffff', 'pill'),
+                'logitech': ('logitech', None, '#00e6c3', 'plain'),
+                'microsoft': ('Microsoft', None, '#ffffff', 'microsoft'),
+                'windows': ('Windows', None, '#38bdf8', 'windows'),
+            }
+            if key in SPEC:
+                label, pill, fg, style = SPEC[key]
+                cache_key = key
+            else:
+                # unknown brand: neutral pill with the first clean word
+                word = ''
+                for tok in re.split(r'[^A-Za-z]+', name or ''):
+                    if len(tok) >= 3 and tok.lower() not in (
+                            'unknown', 'standard', 'generic', 'the',
+                            'to', 'be', 'filled', 'oem'):
+                        word = tok; break
+                if not word:
+                    return None
+                label, pill, fg, style = word[:14], '#2b3d5c', '#ffffff', 'pill'
+                cache_key = 'unknown:' + label.lower()
             cache = getattr(self, '_brand_logo_cache', None)
             if cache is None:
                 cache = {}
                 self._brand_logo_cache = cache
-            if key not in cache:
-                path = os.path.join(_base_dir(), 'icons', 'brands', key + '.png')
-                if not os.path.exists(path): return None
+            if cache_key not in cache:
                 try:
-                    from PIL import Image, ImageTk
-                    im = Image.open(path).convert('RGBA')
-                    target_h = 32
-                    w0, h0 = im.size
-                    new_w = max(1, int(w0 * target_h / h0))
-                    im = im.resize((new_w, target_h), Image.LANCZOS)
-                    cache[key] = ImageTk.PhotoImage(im, master=self._win)
+                    cache[cache_key] = self._draw_brand_badge(
+                        label, pill, fg, style)
                 except Exception as _swallowed:
-                    _note('CustomizeWindow._render_system._brand_logo', _swallowed)
+                    _note('CustomizeWindow._render_system._brand_logo',
+                          _swallowed)
                     return None
-            img = cache[key]
+            img = cache[cache_key]
+            if img is None:
+                return None
             lbl = tk.Label(parent, image=img, bg=bg_color, bd=0,
                            width=img.width(), height=img.height())
             lbl.image = img
@@ -10281,8 +10514,8 @@ class CustomizeWindow:
 
         def section(title, icon, color, badge_src=None):
             sf = tk.Frame(body, bg=T['panel'], bd=0, highlightthickness=0)
-            sf.pack(fill='x', pady=(6, 4))
-            hdr = tk.Frame(sf, bg=T['panel']); hdr.pack(fill='x', padx=12, pady=(8, 4))
+            sf.pack(fill='x', pady=(4, 2))
+            hdr = tk.Frame(sf, bg=T['panel']); hdr.pack(fill='x', padx=12, pady=(4, 2))
             _big_icon(hdr, icon, T['panel'], size=18).pack(side='left', padx=(0, 4))
             tk.Label(hdr, text=title, fg=color, bg=T['panel'],
                      font=('Segoe UI', 12, 'bold')).pack(side='left')
@@ -11106,12 +11339,12 @@ class CustomizeWindow:
         def _tool_row(parent, tkey, ticon, label, action):
             confirm = _needs_confirm(action)
             row = tk.Frame(parent, bg=T['panel'], cursor='hand2')
-            row.pack(fill='x', padx=10, pady=2)
-            inner = tk.Frame(row, bg=T['panel']); inner.pack(fill='x', padx=8, pady=6)
+            row.pack(fill='x', padx=10, pady=1)
+            inner = tk.Frame(row, bg=T['panel']); inner.pack(fill='x', padx=8, pady=3)
             _ic = _big_icon(inner, ticon, T['panel'], size=20)
             _ic.pack(side='left', padx=(0, 4))
             texts = tk.Frame(inner, bg=T['panel'])
-            texts.pack(side='left', fill='x', expand=True, padx=(4, 6))
+            texts.pack(side='left', fill='x', expand=True, padx=(2, 6))
             tk.Label(texts, text=label, bg=T['panel'],
                      fg=(T['orange'] if confirm else T['text']),
                      font=('Segoe UI', 10), anchor='w').pack(anchor='w')
