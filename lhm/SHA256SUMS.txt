@@ -1,0 +1,11 @@
+# SHA256 hashes of the third-party DLLs bundled in lhm/
+# (LibreHardwareMonitorLib + dependencies, used unmodified — see THIRD_PARTY.txt).
+# Verify with:  sha256sum -c SHA256SUMS.txt   (from inside lhm/)
+# Recorded 2026-12-12 against the DLLs shipped with PulseDeck 2.15.0.
+d86690efde30ea9179f669320f39148853793b743a98b531afeaf30598e22f54  HidSharp.dll
+6ebc194316536ba61af5be24508ad9fcbb2ecc685e716c12e787c79530f66bf0  LibreHardwareMonitorLib.dll
+2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3  System.Buffers.dll
+d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d  System.Memory.dll
+20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9  System.Numerics.Vectors.dll
+08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf  System.Runtime.CompilerServices.Unsafe.dll
+af4e13ef418fd89b432de20cd1dfb7fa10a7179c8dd049c9856316e50c5949ca  System.Threading.Tasks.Extensions.dll

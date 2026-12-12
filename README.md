@@ -228,8 +228,8 @@ portable .exe and its `config.json`.
 Requires **Python 3.11+** on **Windows**.
 
 ```powershell
-# 1) dependencies
-pip install psutil Pillow pystray pyinstaller pythonnet
+# 1) dependencies (pinned versions in requirements.txt)
+pip install -r requirements.txt
 
 # 2) (optional) regenerate icons & banner
 python make_icons.py
