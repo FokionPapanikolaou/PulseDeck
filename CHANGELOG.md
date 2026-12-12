@@ -10,21 +10,25 @@ All notable changes to **PulseDeck** are documented here.
 
 ## [2.16.0] — 2026-12-12 — *A new look, eight new tools*
 
-PulseDeck gets a new face — a glass pill bar with live mini graphs — and
+PulseDeck gets a new face — a compact glass bar with live mini graphs
+on a transparent background — and
 a much bigger toolbox: eight new tools (61 total), a Tools tab with
 search and favorites, and delete confirmations that show exactly what
 will be freed before you agree.
 
 ### Added
-- **Glass pill bar style (new default).** The taskbar widget now sits in a
-  dark glass pill with a small muted metric name, a coloured value and a
-  live mini graph (sparkline) for CPU, RAM, GPU and network throughput —
+- **Glass bar style (new default).** A compact, taskbar-height bar: each
+  metric shows a small muted label (e.g. *CPU · 4.5 GHz*), a big coloured
+  value and a live mini graph (sparkline) for CPU, RAM, GPU and network —
   blue, green, purple and orange, turning red over 85% load, with a hover
-  highlight per metric. The pill keeps the adaptive chroma-key
-  transparency around its rounded corners, so it still blends into light
-  and dark taskbars. Prefer the old look? Settings → Appearance → Bar
-  style → *Classic* brings back the icon-and-numbers bar exactly as
-  before, including the opt-in mini graphs setting.
+  highlight per metric, arrows-only network rates and the weather city
+  under the temperature. By default the background is fully transparent:
+  the cells float directly on the taskbar (adaptive chroma key, colours
+  adjusted for light taskbars) with hairline separators and no dark box;
+  turn transparency off for a dark glass pill with opacity instead.
+  Prefer the old look? Settings → Appearance → Bar style → *Classic*
+  brings back the icon-and-numbers bar exactly as before, including the
+  opt-in mini graphs setting.
 - **Five new tools (58 total).** *Port checker* — type a port, see which
   app is using it (name, PID, path, protocol) and close it after a
   confirmation; system processes and PulseDeck itself are protected.
