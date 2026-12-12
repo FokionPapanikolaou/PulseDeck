@@ -7803,6 +7803,15 @@ _ICON_ALIASES = {
     '⏱️': '⏰', '⏱': '⏰', '⏮️': '⏪',
     '🖱️': 'MOUSE_CARD', '🖱': 'MOUSE_CARD',
     '🛎️': '🔔', '⚠': '⚠️', '★': '⭐',
+    # small/unclear/colourless glyphs flagged in the final icon pass:
+    # storage box, chequered flag, recycle symbol, crayon, pencil and
+    # the grey satellite become drawn colourful icons (rename -> tag)
+    '🗃️': 'STORAGE_CARD', '🗃': 'STORAGE_CARD',
+    '🏁': 'SPEED_CARD',
+    '♻️': 'TRASH_CARD', '♻': 'TRASH_CARD',
+    '🖍️': 'DROPPER_CARD', '🖍': 'DROPPER_CARD',
+    '✏️': '🏷️', '✏': '🏷️',
+    '🛰️': 'DNS_CARD', '🛰': 'DNS_CARD',
 }
 _DRAWN_CACHE = {}
 
@@ -7929,6 +7938,118 @@ def _drawn_icon_photo(master, kind, px):
                    fill=(221, 214, 254, 255), width=max(1, int(1.2 * u)))
             d.rounded_rectangle((18.2 * u, 8 * u, 21.8 * u, 15 * u),
                                 radius=1.8 * u, fill=(250, 204, 21, 255))
+        elif kind == 'STORAGE_CARD':
+            # stacked database cylinders, blue -> teal -> purple
+            for top, col, lite in ((26, (124, 58, 237), (196, 181, 253)),
+                                   (17, (13, 148, 136), (94, 234, 212)),
+                                   (8, (37, 99, 235), (147, 197, 253))):
+                d.rectangle((7 * u, (top + 4) * u, 33 * u, (top + 9) * u),
+                            fill=col + (255,))
+                d.ellipse((7 * u, top * u, 33 * u, (top + 8) * u),
+                          fill=lite + (255,),
+                          outline=(255, 255, 255, 220),
+                          width=max(1, int(0.8 * u)))
+                d.ellipse((7 * u, (top + 5) * u, 33 * u, (top + 13) * u),
+                          fill=col + (255,))
+                d.arc((7 * u, (top + 5) * u, 33 * u, (top + 13) * u),
+                      0, 180, fill=(255, 255, 255, 200),
+                      width=max(1, int(0.8 * u)))
+            d.ellipse((16.5 * u, 10.2 * u, 23.5 * u, 13.8 * u),
+                      fill=(255, 255, 255, 235))
+        elif kind == 'SPEED_CARD':
+            # speedometer: green/yellow/red arc, needle in the red
+            box = (4 * u, 6 * u, 36 * u, 38 * u)
+            for a0, a1, col in ((180, 240, (34, 197, 94)),
+                                (240, 300, (250, 204, 21)),
+                                (300, 360, (239, 68, 68))):
+                d.arc(box, a0, a1, fill=col + (255,),
+                      width=max(2, int(4.5 * u)))
+            for ang in (180, 225, 270, 315, 0):
+                r1, r2 = 11.5 * u, 13.5 * u
+                cx, cy = 20 * u, 22 * u
+                d.line([(cx + r1 * _m.cos(_m.radians(ang)),
+                         cy + r1 * _m.sin(_m.radians(ang))),
+                        (cx + r2 * _m.cos(_m.radians(ang)),
+                         cy + r2 * _m.sin(_m.radians(ang)))],
+                       fill=(226, 232, 240, 255),
+                       width=max(1, int(1.2 * u)))
+            na = _m.radians(-38)
+            d.line([(20 * u, 22 * u),
+                    (20 * u + 12.5 * u * _m.cos(na),
+                     22 * u + 12.5 * u * _m.sin(na))],
+                   fill=(248, 113, 113, 255), width=max(2, int(2.4 * u)))
+            d.ellipse((16.8 * u, 18.8 * u, 23.2 * u, 25.2 * u),
+                      fill=(250, 204, 21, 255),
+                      outline=(255, 255, 255, 255),
+                      width=max(1, int(0.9 * u)))
+            d.rounded_rectangle((11 * u, 31 * u, 29 * u, 36.5 * u),
+                                radius=2.5 * u, fill=(30, 41, 59, 255),
+                                outline=(125, 211, 252, 255),
+                                width=max(1, int(0.9 * u)))
+            for i, col in enumerate(((34, 197, 94), (250, 204, 21),
+                                     (239, 68, 68))):
+                x = (14.5 + i * 5.5) * u
+                d.ellipse((x - 1.7 * u, 32.1 * u, x + 1.7 * u, 35.4 * u),
+                          fill=col + (255,))
+        elif kind == 'DROPPER_CARD':
+            # colour picker: pipette with a magenta drop, rainbow dots
+            for (x, y), col in zip(((7, 31), (13, 35), (20, 36.5)),
+                                   ((239, 68, 68), (250, 204, 21),
+                                    (59, 130, 246))):
+                d.ellipse(((x - 2.6) * u, (y - 2.6) * u,
+                           (x + 2.6) * u, (y + 2.6) * u),
+                          fill=col + (255,),
+                          outline=(255, 255, 255, 200),
+                          width=max(1, int(0.7 * u)))
+            # glass tube, diagonal from bottom-left tip to top-right
+            d.polygon([(11 * u, 29 * u), (26 * u, 14 * u),
+                       (31 * u, 19 * u), (16 * u, 34 * u)],
+                      fill=(224, 242, 254, 255),
+                      outline=(125, 211, 252, 255))
+            d.polygon([(14.5 * u, 27.5 * u), (22 * u, 20 * u),
+                       (26 * u, 24 * u), (18.5 * u, 31.5 * u)],
+                      fill=(217, 70, 239, 255))
+            d.polygon([(9 * u, 31 * u), (12.5 * u, 27.5 * u),
+                       (16 * u, 31 * u), (12.5 * u, 34.5 * u)],
+                      fill=(100, 116, 139, 255))
+            # squeeze bulb
+            d.ellipse((25 * u, 3 * u, 38 * u, 16 * u),
+                      fill=(244, 114, 182, 255),
+                      outline=(253, 224, 71, 255),
+                      width=max(1, int(1.2 * u)))
+            d.ellipse((28 * u, 5.5 * u, 33 * u, 10.5 * u),
+                      fill=(253, 224, 71, 255))
+            # falling drop
+            d.polygon([(8 * u, 20 * u), (4.5 * u, 27 * u),
+                       (11.5 * u, 27 * u)], fill=(217, 70, 239, 255))
+            d.ellipse((4.5 * u, 24.5 * u, 11.5 * u, 31.5 * u),
+                      fill=(217, 70, 239, 255),
+                      outline=(255, 255, 255, 220),
+                      width=max(1, int(0.8 * u)))
+        elif kind == 'DNS_CARD':
+            # blue globe with a yellow lightning bolt (fast DNS)
+            mask = Image.new('L', (W, H), 0)
+            ImageDraw.Draw(mask).ellipse(
+                (3 * u, 3 * u, 33 * u, 33 * u), fill=255)
+            grad(mask, (56, 189, 248), (29, 78, 216))
+            d = ImageDraw.Draw(im)
+            d.ellipse((3 * u, 3 * u, 33 * u, 33 * u),
+                      outline=(186, 230, 253, 255),
+                      width=max(1, int(1.1 * u)))
+            d.ellipse((11 * u, 3 * u, 25 * u, 33 * u),
+                      outline=(186, 230, 253, 230),
+                      width=max(1, int(1.1 * u)))
+            d.line([(3.5 * u, 18 * u), (32.5 * u, 18 * u)],
+                   fill=(186, 230, 253, 230), width=max(1, int(1.1 * u)))
+            d.arc((3 * u, 8 * u, 33 * u, 24 * u), 15, 165,
+                  fill=(186, 230, 253, 200), width=max(1, int(u)))
+            d.arc((3 * u, 12 * u, 33 * u, 28 * u), 195, 345,
+                  fill=(186, 230, 253, 200), width=max(1, int(u)))
+            d.polygon([(27 * u, 18 * u), (20 * u, 30 * u),
+                       (25.5 * u, 30 * u), (21 * u, 39 * u),
+                       (33 * u, 26 * u), (27.5 * u, 26 * u)],
+                      fill=(250, 204, 21, 255),
+                      outline=(146, 64, 14, 255))
         else:
             raise ValueError(kind)
         img = ImageTk.PhotoImage(im.resize((px, px), Image.LANCZOS),
