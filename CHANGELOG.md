@@ -6,6 +6,16 @@ All notable changes to **PulseDeck** are documented here.
 
 ## [Unreleased]
 
+### Added
+- **Connection monitor, explained once.** The first launch after updating
+  shows a small card above the taskbar explaining the ping monitor (a tiny
+  ping to 1.1.1.1 every 3 seconds, about 2 MB a day, results stay on this
+  PC), with the live ping and packet loss, and *Keep it on* / *Turn it off*
+  buttons. It appears once — including for existing users, since the
+  monitor arrived switched on in 2.15 — and never again after a choice.
+  Anyone who already switched the monitor off in Settings won't see it.
+  The setting itself still lives in Settings → History → Connection.
+
 ---
 
 ## [2.15.0] — 2026-11-23 — *Is it the internet, or is it me?*

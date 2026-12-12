@@ -1757,6 +1757,14 @@ V215_I18N = {
   'cn_title': 'Connection',
   'cn_monitor': 'Monitor the connection (packet loss and outages)',
   'cn_hint': 'Sends a tiny ping to 1.1.1.1 every 3 seconds (8.8.8.8 if that one doesn\'t answer), about 2 MB a day. Results stay on this PC.',
+  'cn_notice_title': 'Connection monitoring',
+  'cn_notice_sub': 'PulseDeck · first launch',
+  'cn_notice_body': 'PulseDeck sends a tiny ping to 1.1.1.1 every 3 seconds to measure latency, packet loss and outages. About 2 MB a day — results stay only on this PC.',
+  'cn_notice_live': 'Live:',
+  'cn_notice_loss': 'loss {p}%',
+  'cn_notice_keep': 'Keep it on',
+  'cn_notice_off': 'Turn it off',
+  'cn_notice_note': 'Change anytime: Settings → History → Connection',
   'cn_collect': 'Collecting: the first minutes appear shortly.',
   'cn_ping_avg': 'avg ping',
   'cn_loss': 'packet loss',
@@ -1813,6 +1821,14 @@ V215_I18N = {
   'cn_title': 'Σύνδεση',
   'cn_monitor': 'Παρακολούθηση σύνδεσης (απώλεια πακέτων και διακοπές)',
   'cn_hint': 'Στέλνει ένα μικροσκοπικό ping στο 1.1.1.1 κάθε 3 δευτερόλεπτα (στο 8.8.8.8 αν εκείνο δεν απαντά), περίπου 2 MB τη μέρα. Τα αποτελέσματα μένουν σε αυτό το PC.',
+  'cn_notice_title': 'Παρακολούθηση σύνδεσης',
+  'cn_notice_sub': 'PulseDeck · πρώτη εκκίνηση',
+  'cn_notice_body': 'Το PulseDeck στέλνει ένα μικροσκοπικό ping στο 1.1.1.1 κάθε 3 δευτερόλεπτα για να μετράει καθυστέρηση, απώλεια πακέτων και διακοπές. Περίπου 2 MB τη μέρα — τα αποτελέσματα μένουν μόνο σε αυτό το PC.',
+  'cn_notice_live': 'Ζωντανά:',
+  'cn_notice_loss': 'απώλεια {p}%',
+  'cn_notice_keep': 'Κράτα το ανοιχτό',
+  'cn_notice_off': 'Κλείσ’ το',
+  'cn_notice_note': 'Αλλάζει όποτε θες: Ρυθμίσεις → Ιστορικό → Σύνδεση',
   'cn_collect': 'Συλλογή δεδομένων: τα πρώτα λεπτά εμφανίζονται σύντομα.',
   'cn_ping_avg': 'μέσο ping',
   'cn_loss': 'απώλεια πακέτων',
@@ -1869,6 +1885,14 @@ V215_I18N = {
   'cn_title': 'Conexión',
   'cn_monitor': 'Vigilar la conexión (pérdida de paquetes y cortes)',
   'cn_hint': 'Envía un ping diminuto a 1.1.1.1 cada 3 segundos (a 8.8.8.8 si ese no responde), unos 2 MB al día. Los resultados se quedan en este PC.',
+  'cn_notice_title': 'Supervisión de la conexión',
+  'cn_notice_sub': 'PulseDeck · primer inicio',
+  'cn_notice_body': 'PulseDeck envía un ping diminuto a 1.1.1.1 cada 3 segundos para medir la latencia, la pérdida de paquetes y los cortes. Unos 2 MB al día: los resultados se quedan solo en este PC.',
+  'cn_notice_live': 'En directo:',
+  'cn_notice_loss': 'pérdida {p}%',
+  'cn_notice_keep': 'Déjalo activado',
+  'cn_notice_off': 'Desactívalo',
+  'cn_notice_note': 'Cámbialo cuando quieras: Ajustes → Historial → Conexión',
   'cn_collect': 'Recopilando: los primeros minutos aparecerán en breve.',
   'cn_ping_avg': 'ping medio',
   'cn_loss': 'pérdida de paquetes',
@@ -1925,6 +1949,14 @@ V215_I18N = {
   'cn_title': 'Verbindung',
   'cn_monitor': 'Verbindung überwachen (Paketverlust und Ausfälle)',
   'cn_hint': 'Sendet alle 3 Sekunden einen winzigen Ping an 1.1.1.1 (an 8.8.8.8, falls dieser nicht antwortet), etwa 2 MB am Tag. Die Ergebnisse bleiben auf diesem PC.',
+  'cn_notice_title': 'Verbindungsüberwachung',
+  'cn_notice_sub': 'PulseDeck · erster Start',
+  'cn_notice_body': 'PulseDeck sendet alle 3 Sekunden einen winzigen Ping an 1.1.1.1, um Latenz, Paketverlust und Ausfälle zu messen. Etwa 2 MB am Tag — die Ergebnisse bleiben nur auf diesem PC.',
+  'cn_notice_live': 'Live:',
+  'cn_notice_loss': 'Verlust {p}%',
+  'cn_notice_keep': 'An lassen',
+  'cn_notice_off': 'Ausschalten',
+  'cn_notice_note': 'Jederzeit änderbar: Einstellungen → Verlauf → Verbindung',
   'cn_collect': 'Daten werden gesammelt: die ersten Minuten erscheinen gleich.',
   'cn_ping_avg': 'Ping Ø',
   'cn_loss': 'Paketverlust',
@@ -1981,6 +2013,14 @@ V215_I18N = {
   'cn_title': 'Connexion',
   'cn_monitor': 'Surveiller la connexion (perte de paquets et coupures)',
   'cn_hint': "Envoie un minuscule ping à 1.1.1.1 toutes les 3 secondes (à 8.8.8.8 s'il ne répond pas), environ 2 Mo par jour. Les résultats restent sur ce PC.",
+  'cn_notice_title': 'Surveillance de la connexion',
+  'cn_notice_sub': 'PulseDeck · premier lancement',
+  'cn_notice_body': "PulseDeck envoie un minuscule ping à 1.1.1.1 toutes les 3 secondes pour mesurer la latence, la perte de paquets et les coupures. Environ 2 Mo par jour — les résultats restent uniquement sur ce PC.",
+  'cn_notice_live': 'En direct :',
+  'cn_notice_loss': 'perte {p} %',
+  'cn_notice_keep': 'Le laisser activé',
+  'cn_notice_off': 'Le désactiver',
+  'cn_notice_note': 'Modifiable à tout moment : Réglages → Historique → Connexion',
   'cn_collect': 'Collecte en cours : les premières minutes arrivent bientôt.',
   'cn_ping_avg': 'ping moyen',
   'cn_loss': 'perte de paquets',
@@ -2037,6 +2077,14 @@ V215_I18N = {
   'cn_title': 'Connessione',
   'cn_monitor': 'Monitora la connessione (perdita di pacchetti e interruzioni)',
   'cn_hint': 'Invia un piccolissimo ping a 1.1.1.1 ogni 3 secondi (a 8.8.8.8 se quello non risponde), circa 2 MB al giorno. I risultati restano su questo PC.',
+  'cn_notice_title': 'Monitoraggio della connessione',
+  'cn_notice_sub': 'PulseDeck · primo avvio',
+  'cn_notice_body': 'PulseDeck invia un piccolissimo ping a 1.1.1.1 ogni 3 secondi per misurare latenza, perdita di pacchetti e interruzioni. Circa 2 MB al giorno: i risultati restano solo su questo PC.',
+  'cn_notice_live': 'Dal vivo:',
+  'cn_notice_loss': 'perdita {p}%',
+  'cn_notice_keep': 'Lascialo attivo',
+  'cn_notice_off': 'Disattivalo',
+  'cn_notice_note': 'Cambialo quando vuoi: Impostazioni → Cronologia → Connessione',
   'cn_collect': 'Raccolta dati: i primi minuti appariranno a breve.',
   'cn_ping_avg': 'ping medio',
   'cn_loss': 'perdita di pacchetti',
@@ -2093,6 +2141,14 @@ V215_I18N = {
   'cn_title': 'Ligação',
   'cn_monitor': 'Monitorizar a ligação (perda de pacotes e quebras)',
   'cn_hint': 'Envia um ping minúsculo para 1.1.1.1 a cada 3 segundos (para 8.8.8.8 se esse não responder), cerca de 2 MB por dia. Os resultados ficam neste PC.',
+  'cn_notice_title': 'Monitorização da ligação',
+  'cn_notice_sub': 'PulseDeck · primeiro arranque',
+  'cn_notice_body': 'O PulseDeck envia um ping minúsculo para 1.1.1.1 a cada 3 segundos para medir latência, perda de pacotes e quebras. Cerca de 2 MB por dia — os resultados ficam apenas neste PC.',
+  'cn_notice_live': 'Ao vivo:',
+  'cn_notice_loss': 'perda {p}%',
+  'cn_notice_keep': 'Manter ligado',
+  'cn_notice_off': 'Desligar',
+  'cn_notice_note': 'Altere quando quiser: Definições → Histórico → Ligação',
   'cn_collect': 'A recolher dados: os primeiros minutos aparecem em breve.',
   'cn_ping_avg': 'ping médio',
   'cn_loss': 'perda de pacotes',
@@ -2149,6 +2205,14 @@ V215_I18N = {
   'cn_title': 'Соединение',
   'cn_monitor': 'Следить за соединением (потери пакетов и обрывы)',
   'cn_hint': 'Каждые 3 секунды отправляет крошечный пинг на 1.1.1.1 (на 8.8.8.8, если тот не отвечает), около 2 МБ в день. Результаты остаются на этом ПК.',
+  'cn_notice_title': 'Мониторинг соединения',
+  'cn_notice_sub': 'PulseDeck · первый запуск',
+  'cn_notice_body': 'PulseDeck каждые 3 секунды отправляет крошечный пинг на 1.1.1.1, чтобы измерять задержку, потери пакетов и обрывы. Около 2 МБ в день — результаты остаются только на этом ПК.',
+  'cn_notice_live': 'Сейчас:',
+  'cn_notice_loss': 'потери {p}%',
+  'cn_notice_keep': 'Оставить включённым',
+  'cn_notice_off': 'Выключить',
+  'cn_notice_note': 'Изменить можно в любой момент: Настройки → История → Соединение',
   'cn_collect': 'Сбор данных: первые минуты скоро появятся.',
   'cn_ping_avg': 'средний пинг',
   'cn_loss': 'потери пакетов',
@@ -3313,6 +3377,7 @@ DEFAULTS = {
     'show_batt': False,   # battery % (laptops)
     'show_wifi': False,   # Wi-Fi signal % (v2.15)
     'conn_monitor': True, # ping 1.1.1.1 every 3 s for packet loss / outages (v2.15)
+    'conn_notice_seen': False, # one-time card explaining the ping monitor
     'cpu_freq':  False,   # (inline mode only) CPU clock speed next to CPU %
     'ram_gb':    False,   # (inline mode only) RAM used in GB next to RAM %
     'weather_unit': 'C',  # C | F | K
@@ -10465,6 +10530,19 @@ class Widget:
             save_config(self.cfg)          # mark as "seen" for next launches
             self.root.after(2500, self._first_run_notify)
 
+        # One-time card explaining the connection (ping) monitor. Existing
+        # users see it too — the monitor arrived default-on in v2.15 without
+        # an explanation. Someone who already switched it off in Settings
+        # has made their choice, so mark it seen silently instead.
+        self._conn_notice_win = None
+        if not self.cfg.get('conn_notice_seen'):
+            if not self.cfg.get('conn_monitor', True):
+                self._set('conn_notice_seen', True)
+            else:
+                # on first launch let the tray notification land first
+                self.root.after(6000 if self._first_run else 2500,
+                                self._show_conn_notice)
+
     def _first_run_notify(self):
         try:
             if getattr(self, '_tray', None):
@@ -10472,6 +10550,155 @@ class Widget:
                                   DISPLAY_NAME)
         except Exception as _swallowed:
             _note('Widget._first_run_notify', _swallowed)
+
+    def _show_conn_notice(self):
+        """One-time card above the taskbar explaining the ping monitor, with
+        Keep / Turn off. Shown once (conn_notice_seen), existing users
+        included; topmost but never steals focus, stays until they choose."""
+        try:
+            if self.cfg.get('conn_notice_seen'):
+                return
+            if not self.cfg.get('conn_monitor', True):
+                self._set('conn_notice_seen', True)   # opted out meanwhile
+                return
+            if self._conn_notice_win is not None:
+                return
+            T = CUST_THEME
+            L = CUST_LABELS.get(self.lang, CUST_LABELS['en'])
+
+            def g(key):
+                return L.get(key) or CUST_LABELS['en'].get(key, key)
+
+            win = tk.Toplevel(self.root)
+            self._conn_notice_win = win
+            win.withdraw()                 # placed + faded in below, no flash
+            win.overrideredirect(True)     # no taskbar/Alt-Tab entry, no focus steal
+            win.attributes('-topmost', True)
+            win.configure(bg=T['line'])
+            _pill_register(win)            # its buttons are drawn as pills
+            outer = tk.Frame(win, bg=T['line'])
+            outer.pack(fill='both', expand=True)
+            inner = tk.Frame(outer, bg=T['panel'])
+            inner.pack(fill='both', expand=True, padx=1, pady=1)
+            # header: icon + title/subtitle
+            head = tk.Frame(inner, bg=T['panel'])
+            head.pack(fill='x', padx=16, pady=(14, 6))
+            try:
+                img = tk.PhotoImage(file=os.path.join(ICON_DIR, 'net.png'))
+                win._icon_img = img        # keep a reference
+                tk.Label(head, image=img, bg=T['panel']).pack(side='left', padx=(0, 10))
+            except Exception as _swallowed:
+                _note('Widget._show_conn_notice.icon', _swallowed)
+            titles = tk.Frame(head, bg=T['panel']); titles.pack(side='left')
+            tk.Label(titles, text=g('cn_notice_title'), fg=T['text'], bg=T['panel'],
+                     font=('Segoe UI', 11, 'bold')).pack(anchor='w')
+            tk.Label(titles, text=g('cn_notice_sub'), fg=T['muted'], bg=T['panel'],
+                     font=('Segoe UI', 8)).pack(anchor='w')
+            tk.Label(inner, text=g('cn_notice_body'), fg='#c9d6e8', bg=T['panel'],
+                     font=('Segoe UI', 9), justify='left', wraplength=344).pack(
+                         anchor='w', padx=16, pady=(0, 10))
+            # live line: pulsing dot + current ping / loss from the monitor
+            live = tk.Frame(inner, bg=T['bg'])
+            live.pack(fill='x', padx=16, pady=(0, 12))
+            dot = tk.Label(live, text='●', fg=T['green'], bg=T['bg'],
+                           font=('Segoe UI', 9))
+            dot.pack(side='left', padx=(10, 6), pady=6)
+            live_lbl = tk.Label(live, text='', fg=T['muted'], bg=T['bg'],
+                                font=('Segoe UI', 9))
+            live_lbl.pack(side='left', pady=6)
+            # buttons: pill labels, like the settings window footer
+            btns = tk.Frame(inner, bg=T['panel'])
+            btns.pack(fill='x', padx=16, pady=(0, 6))
+            keep = tk.Label(btns, text=g('cn_notice_keep'), fg='white', bg='#1f6feb',
+                            font=('Segoe UI', 10, 'bold'), padx=18, pady=8,
+                            cursor='hand2')
+            off = tk.Label(btns, text=g('cn_notice_off'), fg=T['text'], bg='#1c2431',
+                           font=('Segoe UI', 10), padx=18, pady=8, cursor='hand2')
+            # equal pill widths: pad the narrower button up to the wider one
+            win.update_idletasks()
+            kw, ow = keep.winfo_reqwidth(), off.winfo_reqwidth()
+            if kw != ow:
+                narrow, diff = (keep, ow - kw) if kw < ow else (off, kw - ow)
+                narrow.configure(padx=18 + diff // 2)
+            keep.pack(side='left', expand=True)
+            off.pack(side='left', expand=True)
+            tk.Label(inner, text=g('cn_notice_note'), fg=T['muted'], bg=T['panel'],
+                     font=('Segoe UI', 8), justify='center', wraplength=344).pack(
+                         fill='x', padx=16, pady=(2, 12))
+
+            state = {'timer': None, 'tick': 0}
+
+            def refresh():
+                if not win.winfo_exists():
+                    return
+                state['tick'] += 1
+                dot.config(fg=T['green'] if state['tick'] % 2 else '#1d5c2e')
+                if state['tick'] % 2 == 1:      # data every ~1.5 s
+                    cm = getattr(self, '_conn', None)
+                    if cm is not None and cm.ping_ms is not None:
+                        txt = f"{g('cn_notice_live')} {cm.ping_ms:.0f} ms"
+                        if cm.loss_pct is not None:
+                            txt += ' · ' + g('cn_notice_loss').replace(
+                                '{p}', f'{cm.loss_pct:.0f}')
+                    else:
+                        txt = f"{g('cn_notice_live')} —"
+                    live_lbl.config(text=txt)
+                state['timer'] = win.after(750, refresh)
+
+            def choose(on):
+                try:
+                    self._set_conn_monitor(on)
+                    self._set('conn_notice_seen', True)
+                except Exception as _swallowed:
+                    _note('Widget._show_conn_notice.choose', _swallowed)
+                if state['timer'] is not None:
+                    try:
+                        win.after_cancel(state['timer'])
+                    except Exception:
+                        pass
+                self._conn_notice_win = None
+                win.destroy()
+
+            keep.bind('<Button-1>', lambda e: choose(True))
+            off.bind('<Button-1>', lambda e: choose(False))
+            keep.bind('<Enter>', lambda e: keep.config(bg='#2b7fff'))
+            keep.bind('<Leave>', lambda e: keep.config(bg='#1f6feb'))
+            off.bind('<Enter>', lambda e: off.config(bg='#232d3f'))
+            off.bind('<Leave>', lambda e: off.config(bg='#1c2431'))
+            refresh()
+
+            # position: above the taskbar, next to the widget, clamped on screen
+            win.update_idletasks()
+            w = max(380, win.winfo_reqwidth())
+            h = win.winfo_reqheight()
+            sw, sh = win.winfo_screenwidth(), win.winfo_screenheight()
+            x = min(max(8, self.root.winfo_x()), max(8, sw - w - 8))
+            y = self.root.winfo_y() - h - 12
+            if y < 8:      # taskbar at the top: card goes below the widget
+                y = self.root.winfo_y() + self.root.winfo_height() + 12
+            y = min(max(8, y), max(8, sh - h - 8))
+
+            # rise-in animation: slide up 24 px while fading in
+            steps = 12
+
+            def rise(i=0):
+                if not win.winfo_exists():
+                    return
+                t = i / steps
+                win.geometry(f'{w}x{h}+{x}+{y + int(24 * (1 - t) ** 2)}')
+                try:
+                    win.attributes('-alpha', 0.15 + 0.85 * t)
+                except Exception:
+                    pass
+                if i == 0:
+                    win.deiconify()
+                if i < steps:
+                    win.after(16, rise, i + 1)
+
+            rise()
+        except Exception as _swallowed:
+            _note('Widget._show_conn_notice', _swallowed)
+            self._conn_notice_win = None
 
     # ── adaptive chroma key ────────────────────────────────────────────
     def _adapt_key_color(self):
