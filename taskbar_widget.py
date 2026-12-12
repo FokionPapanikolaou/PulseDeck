@@ -2902,14 +2902,14 @@ for _lng, _d in POLISH_I18N.items():
 # Cell metadata for the Metrics tab (id -> friendly name, icon glyph, config key)
 CELL_META = (
     ('cpu',     'CPU',         '💻', 'show_cpu'),
-    ('ram',     'RAM',         '🧠', 'show_ram'),
-    ('gpu',     'GPU',         '🎮', 'show_gpu'),
-    ('net',     'Network',     '🌐', 'show_net'),
-    ('wifi',    'Wi-Fi',       '📶', 'show_wifi'),
-    ('disk',    'Disk I/O',    '💿', 'show_disk'),
+    ('ram',     'RAM',         '📏', 'show_ram'),
+    ('gpu',     'GPU',         'GPU_CARD', 'show_gpu'),
+    ('net',     'Network',     '📡', 'show_net'),
+    ('wifi',    'Wi-Fi',       '🛜', 'show_wifi'),
+    ('disk',    'Disk I/O',    '🗄️', 'show_disk'),
     ('batt',    'Battery',     '🔋', 'show_batt'),
-    ('power',   'Power',       '⚡', 'show_power'),
-    ('weather', 'Weather',     '☁',  'show_weather'),
+    ('power',   'Power',       '🔌', 'show_power'),
+    ('weather', 'Weather',     '⛅', 'show_weather'),
 )
 DEFAULT_CELL_ORDER = [c[0] for c in CELL_META]
 # Customize Window theme (matches the future PulseDeck dashboard)
@@ -4748,79 +4748,79 @@ def action_hibernate():
 # catalog: (category_key, icon, [(tool_key, icon, (kind, target)), ...])
 TOOLS_CATALOG = [
     ('cat_cleanup', '🧹', [
-        ('t_diskusage',   '🗂', ('action', 'disk_usage')),
-        ('t_diskcleanup', '🧽', ('exe', ['cleanmgr.exe'])),
-        ('t_storage',     '💾', ('settings', 'ms-settings:storagesense')),
-        ('t_optimize',    '🧩', ('exe', ['dfrgui.exe'])),
-        ('t_apps',        '📦', ('settings', 'ms-settings:appsfeatures')),
-        ('t_tempfolder',  '📂', ('shell', '%TEMP%')),
-        ('t_cleartemp',   '✨', ('action', 'clear_temp')),
-        ('t_recyclebin',  '🗑', ('action', 'empty_recyclebin')),
+        ('t_diskusage', '🔍', ('action', 'disk_usage')),
+        ('t_diskcleanup', '🫧', ('exe', ['cleanmgr.exe'])),
+        ('t_storage', '🛠️', ('settings', 'ms-settings:storagesense')),
+        ('t_optimize', '🏎️', ('exe', ['dfrgui.exe'])),
+        ('t_apps', '🗑️', ('settings', 'ms-settings:appsfeatures')),
+        ('t_tempfolder', '🗂️', ('shell', '%TEMP%')),
+        ('t_cleartemp', '🧽', ('action', 'clear_temp')),
+        ('t_recyclebin', '♻️', ('action', 'empty_recyclebin')),
     ]),
     ('cat_diag', '🩺', [
-        ('t_ramcheck',    '🧠', ('exe', ['mdsched.exe'])),
-        ('t_taskmgr',     '📋', ('exe', ['taskmgr.exe'])),
-        ('t_resmon',      '📈', ('exe', ['resmon.exe'])),
-        ('t_msinfo',      'ℹ', ('exe', ['msinfo32.exe'])),
+        ('t_ramcheck', '📏', ('exe', ['mdsched.exe'])),
+        ('t_taskmgr', '📋', ('exe', ['taskmgr.exe'])),
+        ('t_resmon', '📈', ('exe', ['resmon.exe'])),
+        ('t_msinfo', 'ℹ️', ('exe', ['msinfo32.exe'])),
         ('t_reliability', '📊', ('exe', ['perfmon.exe', '/rel'])),
-        ('t_dxdiag',      '🎮', ('exe', ['dxdiag.exe'])),
-        ('t_batthealth',  '🔋', ('action', 'battery_health')),
-        ('t_gpureset',    '⚡', ('action', 'reset_gpu')),
+        ('t_dxdiag', '🎮', ('exe', ['dxdiag.exe'])),
+        ('t_batthealth', '🔋', ('action', 'battery_health')),
+        ('t_gpureset', '🔄', ('action', 'reset_gpu')),
     ]),
-    ('cat_perf', '⚡', [
-        ('t_power',       '🔋', ('applet', 'powercfg.cpl')),
-        ('t_awake',       '☕', ('action', 'toggle_awake')),
-        ('t_startup',     '🚀', ('settings', 'ms-settings:startupapps')),
-        ('t_startuplist', '📋', ('action', 'startup_list')),
-        ('t_visualfx',    '🎚', ('exe', ['SystemPropertiesPerformance.exe'])),
-        ('t_graphics',    '🖥', ('settings', 'ms-settings:display-advancedgraphics')),
-        ('t_explorer',    '🔄', ('action', 'restart_explorer')),
-        ('t_hibernate',   '🛌', ('action', 'hibernate')),
+    ('cat_perf', '🚀', [
+        ('t_power', '🔌', ('applet', 'powercfg.cpl')),
+        ('t_awake', '☕', ('action', 'toggle_awake')),
+        ('t_startup', '🌅', ('settings', 'ms-settings:startupapps')),
+        ('t_startuplist', '🧾', ('action', 'startup_list')),
+        ('t_visualfx', '✨', ('exe', ['SystemPropertiesPerformance.exe'])),
+        ('t_graphics', '🖥️', ('settings', 'ms-settings:display-advancedgraphics')),
+        ('t_explorer', '🗂️', ('action', 'restart_explorer')),
+        ('t_hibernate', '🌙', ('action', 'hibernate')),
     ]),
-    ('cat_utils', '🧩', [
+    ('cat_utils', '🧰', [
         ('t_colorpicker', '🎨', ('action', 'color_picker')),
         ('t_alwaysontop', '📌', ('action', 'always_on_top')),
-        ('t_rename',      '✏', ('action', 'bulk_rename')),
-        ('t_hash',        '🔐', ('action', 'hash_check')),
-        ('t_qr',          '▦', ('action', 'qr_gen')),
-        ('t_password',    '🔑', ('action', 'password_gen')),
-        ('t_imgconv',     '🖼', ('action', 'image_convert')),
-        ('t_pomodoro',    '🍅', ('action', 'pomodoro')),
+        ('t_rename', '✏️', ('action', 'bulk_rename')),
+        ('t_hash', '🔐', ('action', 'hash_check')),
+        ('t_qr', '📱', ('action', 'qr_gen')),
+        ('t_password', '🔑', ('action', 'password_gen')),
+        ('t_imgconv', '🖼️', ('action', 'image_convert')),
+        ('t_pomodoro', '🍅', ('action', 'pomodoro')),
     ]),
-    ('cat_net', '🌐', [
-        ('t_dnsboost',    '🚀', ('action', 'dns_boost')),
-        ('t_dnsapply',    '🌐', ('action', 'dns_apply')),
-        ('t_port',        '🔌', ('action', 'port_check')),
-        ('t_speedtest',   '⏱', ('action', 'speed_test')),
-        ('t_netstatus',   '📶', ('settings', 'ms-settings:network-status')),
-        ('t_adapters',    '🔌', ('applet', 'ncpa.cpl')),
-        ('t_flushdns',    '♻', ('action', 'flush_dns')),
-        ('t_proxy',       '🔐', ('settings', 'ms-settings:network-proxy')),
-        ('t_vpn',         '🛡', ('settings', 'ms-settings:network-vpn')),
+    ('cat_net', '📡', [
+        ('t_dnsboost', '🚀', ('action', 'dns_boost')),
+        ('t_dnsapply', '🌐', ('action', 'dns_apply')),
+        ('t_port', '🔌', ('action', 'port_check')),
+        ('t_speedtest', '⏱️', ('action', 'speed_test')),
+        ('t_netstatus', '📶', ('settings', 'ms-settings:network-status')),
+        ('t_adapters', '🛜', ('applet', 'ncpa.cpl')),
+        ('t_flushdns', '🧹', ('action', 'flush_dns')),
+        ('t_proxy', '🕵️', ('settings', 'ms-settings:network-proxy')),
+        ('t_vpn', '🛡️', ('settings', 'ms-settings:network-vpn')),
     ]),
-    ('cat_sys', '🛡', [
-        ('t_update',      '⬇', ('settings', 'ms-settings:windowsupdate')),
-        ('t_security',    '🛡', ('settings', 'windowsdefender:')),
-        ('t_restore',     '⏮', ('exe', ['rstrui.exe'])),
-        ('t_syscheck',    '🛡', ('action', 'sys_check')),
-        ('t_devmgr',      '🧷', ('msc', 'devmgmt.msc')),
-        ('t_lock',        '🔒', ('action', 'lock_screen')),
+    ('cat_sys', '🏠', [
+        ('t_update', '⬇️', ('settings', 'ms-settings:windowsupdate')),
+        ('t_security', '🛡️', ('settings', 'windowsdefender:')),
+        ('t_restore', '⏮️', ('exe', ['rstrui.exe'])),
+        ('t_syscheck', '🩺', ('action', 'sys_check')),
+        ('t_devmgr', '🔧', ('msc', 'devmgmt.msc')),
+        ('t_lock', '🔒', ('action', 'lock_screen')),
         ('t_lightswitch', '🌓', ('action', 'toggle_theme')),
-        ('t_classicmenu', '🖱', ('action', 'classic_context')),
-        ('t_sound',       '🔊', ('exe', ['mmsys.cpl'])),
-        ('t_micpriv',     '🎤', ('settings', 'ms-settings:privacy-microphone')),
-        ('t_campriv',     '📷', ('settings', 'ms-settings:privacy-webcam')),
+        ('t_classicmenu', '🖱️', ('action', 'classic_context')),
+        ('t_sound', '🔊', ('exe', ['mmsys.cpl'])),
+        ('t_micpriv', '🎤', ('settings', 'ms-settings:privacy-microphone')),
+        ('t_campriv', '📷', ('settings', 'ms-settings:privacy-webcam')),
     ]),
-    ('superuser', '🛠', [
-        ('su_god',      '👑', ('shell', 'shell:::{ED7BA470-8E54-465E-825C-99712043E01C}')),
-        ('su_dev',      '🔧', ('settings', 'ms-settings:developers')),
-        ('su_msconfig', '🧾', ('exe', ['msconfig.exe'])),
-        ('su_regedit',  '📝', ('win', ['regedit.exe'])),
-        ('su_gpedit',   '🧩', ('msc', 'gpedit.msc')),
-        ('su_services', '🛎', ('msc', 'services.msc')),
-        ('su_envvars',  '🧬', ('exe', ['rundll32.exe', 'sysdm.cpl,EditEnvironmentVariables'])),
-        ('su_startup',  '🚀', ('shell', 'shell:startup')),
-        ('su_sys32',    '📁', ('shell', r'%WINDIR%\System32')),
+    ('superuser', '👑', [
+        ('su_god', '👑', ('shell', 'shell:::{ED7BA470-8E54-465E-825C-99712043E01C}')),
+        ('su_dev', '💻', ('settings', 'ms-settings:developers')),
+        ('su_msconfig', '⚙️', ('exe', ['msconfig.exe'])),
+        ('su_regedit', '📝', ('win', ['regedit.exe'])),
+        ('su_gpedit', '📜', ('msc', 'gpedit.msc')),
+        ('su_services', '🛎️', ('msc', 'services.msc')),
+        ('su_envvars', '🧬', ('exe', ['rundll32.exe', 'sysdm.cpl,EditEnvironmentVariables'])),
+        ('su_startup', '🌅', ('shell', 'shell:startup')),
+        ('su_sys32',    '🗂️', ('shell', r'%WINDIR%\System32')),
     ]),
 ]
 
@@ -7782,6 +7782,87 @@ def _pill_register(win):
         for cls in ('Label', 'Button'):
             win.bind_class(cls, '<Map>', _pill_on_map, add='+')
 
+
+# ── Big colourful icons (v2.16): large emoji, no tiles ─────────────────
+# Segoe UI Emoji at ~20pt renders ~28-32px colour glyphs on Windows;
+# plain Segoe UI falls back to small monochrome outlines, which is why
+# the old icons looked washed out. GPU gets a drawn graphics card.
+_EMOJI_FONT = 'Segoe UI Emoji'
+_GPU_CARD_CACHE = {}
+
+def _gpu_card_photo(master):
+    """Drawn graphics-card icon (purple-blue card, fan, gold PCIe
+    contacts), supersampled then shrunk. Cached per master window."""
+    key = str(master)
+    img = _GPU_CARD_CACHE.get(key)
+    if img is not None:
+        return img
+    try:
+        from PIL import Image, ImageDraw, ImageTk
+        s = 4
+        W, H = 42 * s, 34 * s
+        im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        # card body with vertical purple->blue gradient
+        body = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(body)
+        for y in range(4 * s, 26 * s):
+            t = (y - 4 * s) / (22 * s)
+            col = (round(168 + (37 - 168) * t), round(85 + (99 - 85) * t),
+                   round(247 + (235 - 247) * t), 255)
+            bd.line([(2 * s, y), (40 * s, y)], fill=col)
+        mask = Image.new('L', (W, H), 0)
+        ImageDraw.Draw(mask).rounded_rectangle(
+            (2 * s, 4 * s, 40 * s, 26 * s), radius=5 * s, fill=255)
+        im.paste(body, (0, 0), mask)
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((2 * s, 4 * s, 40 * s, 26 * s), radius=5 * s,
+                            outline=(233, 213, 255, 200), width=s)
+        # fan: dark hub + three pale blades
+        cx, cy, r = 15 * s, 15 * s, 8 * s
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(15, 23, 42, 255))
+        import math as _m
+        for i in range(3):
+            a = i * 2.094 - 1.57
+            ex, ey = cx + 5.2 * s * _m.cos(a), cy + 5.2 * s * _m.sin(a)
+            d.ellipse((ex - 2.6 * s, ey - 2.6 * s, ex + 2.6 * s, ey + 2.6 * s),
+                      fill=(233, 213, 255, 255))
+        d.ellipse((cx - 2 * s, cy - 2 * s, cx + 2 * s, cy + 2 * s),
+                  fill=(250, 204, 21, 255))
+        # accent stripes
+        for i, col in enumerate(((250, 204, 21), (125, 211, 252),
+                                 (244, 114, 182))):
+            y = (9 + i * 5) * s
+            d.rounded_rectangle((27 * s, y, 37 * s, y + 3 * s),
+                                radius=s, fill=col + (255,))
+        # gold PCIe contacts
+        d.rounded_rectangle((8 * s, 26 * s, 32 * s, 31 * s), radius=s,
+                            fill=(250, 204, 21, 255))
+        for x in range(11, 32, 4):
+            d.line([(x * s, 26 * s), (x * s, 31 * s)],
+                   fill=(146, 64, 14, 255), width=s)
+        img = ImageTk.PhotoImage(im.resize((42, 34), Image.LANCZOS),
+                                 master=master)
+        _GPU_CARD_CACHE[key] = img
+        return img
+    except Exception as _swallowed:
+        _note('_gpu_card_photo', _swallowed)
+        return None
+
+def _big_icon(parent, icon, bg, size=20):
+    """Large colourful icon label: emoji glyph, or the drawn GPU card
+    for the 'GPU_CARD' sentinel. No tile background."""
+    if icon == 'GPU_CARD':
+        img = _gpu_card_photo(parent)
+        if img is not None:
+            lbl = tk.Label(parent, image=img, bg=bg, bd=0,
+                           width=44, height=36)
+            lbl.image = img
+            return lbl
+        icon = '🎮'
+    return tk.Label(parent, text=icon, bg=bg, fg='#ffffff',
+                    font=(_EMOJI_FONT, size), width=2, bd=0)
+
 # ── Customize Window (v2.6) ────────────────────────────────────────────
 class CustomizeWindow:
     """Custom-chrome settings window with tabbed sections. Live preview."""
@@ -7928,18 +8009,18 @@ class CustomizeWindow:
         self._tab_buttons = {}
         self._tab_marks = {}
         for tid, key, icon in (
-            ('general',    'general',    '⚙'),
-            ('metrics',    'metrics',    '📊'),
-            ('appearance', 'appearance', '🎨'),
-            ('weather',    'weather_lbl','🌤'),
-            ('history',    'history',    '📈'),
-            ('system',     'system',     '💻'),
+            ('general',    'general',    '🎛️'),
+            ('metrics',    'metrics',    '📈'),
+            ('appearance', 'appearance', '🖌️'),
+            ('weather',    'weather_lbl','⛅'),
+            ('history',    'history',    '🕰️'),
+            ('system',     'system',     '🏠'),
             ('tools',      'tools',      '🧰'),
-            ('about',      'about',      'ℹ'),
+            ('about',      'about',      '💡'),
         ):
             # each entry is a pill drawn on a canvas: filled cyan when open,
             # a soft pill on hover (text stays left-aligned, unlike a Label pill)
-            c = tk.Canvas(tabs, height=38, bg=T['bg2'], highlightthickness=0, bd=0,
+            c = tk.Canvas(tabs, height=44, bg=T['bg2'], highlightthickness=0, bd=0,
                           cursor='hand2')
             c.pack(fill='x', padx=10, pady=(2 if tid != 'general' else 12, 2))
             c._label = self.L[key]
@@ -8113,102 +8194,16 @@ class CustomizeWindow:
                     'imgconv', 'pomodoro', 'syscheck')
 
     def _draw_nav_icon(self, c, tid, cx, cy, fg):
-        """Coloured rounded tile (~32px, saturated gradient) with a big
-        bold white symbol filling ~70% of the tile, dark shadow for
-        contrast. Drawn, so no new assets."""
-        import math
-        TILES = {
-            'general':    ('#6b7280', '#1f2937'),
-            'metrics':    ('#22c55e', '#14532d'),
-            'appearance': ('#ec4899', '#6d28d9'),
-            'weather':    ('#0ea5e9', '#1e3a8a'),
-            'history':    ('#f97316', '#7c2d12'),
-            'system':     ('#475569', '#0f172a'),
-            'tools':      ('#ef4444', '#7f1d1d'),
-            'about':      ('#14b8a6', '#134e4a'),
+        """Big colourful emoji, no tile (approved style)."""
+        icons = {
+            'general': '🎛️', 'metrics': '📈', 'appearance': '🖌️',
+            'weather': '⛅', 'history': '🕰️', 'system': '🏠',
+            'tools': '🧰', 'about': '💡',
         }
-        top, bot = TILES.get(tid, ('#475569', '#0f172a'))
-        def blend(c1, c2, t):
-            return '#' + ''.join(
-                f'{round(int(c1[i:i+2], 16) * (1 - t) + int(c2[i:i+2], 16) * t):02x}'
-                for i in (1, 3, 5))
-        # gradient tile: horizontal bands, corners inset by radius
-        R, half = 9, 16
-        for row in range(-half, half):
-            dy = abs(row)
-            inset = 0
-            if dy > half - R:
-                inset = R - math.sqrt(max(0, R * R - (dy - (half - R)) ** 2))
-            c.create_line(cx - half + inset, cy + row + 0.5,
-                          cx + half - inset, cy + row + 0.5,
-                          fill=blend(top, bot, (row + half) / (2 * half)),
-                          width=1)
-        # symbol, scaled to fill the tile, shadow then white
-        S = 1.35
-        def P(x, y, dx=0, dy=0):
-            return (cx + (x - cx) * S + dx, cy + (y - cy) * S + dy)
-        def draw(col, dx=0, dy=0):
-            wdt = 3.2
-            def line(*pts):
-                pp = []
-                for i in range(0, len(pts), 2):
-                    pp += P(pts[i], pts[i + 1], dx, dy)
-                c.create_line(*pp, fill=col, width=wdt, capstyle='round',
-                              joinstyle='round')
-            def oval(x0, y0, x1, y1, fill=''):
-                a = P(x0, y0, dx, dy); b = P(x1, y1, dx, dy)
-                c.create_oval(*a, *b, outline=col, fill=fill, width=wdt)
-            if tid == 'general':
-                oval(cx - 3.5, cy - 3.5, cx + 3.5, cy + 3.5)
-                for i in range(8):
-                    a = i * math.pi / 4
-                    line(cx + 5.5 * math.cos(a), cy + 5.5 * math.sin(a),
-                         cx + 8.5 * math.cos(a), cy + 8.5 * math.sin(a))
-            elif tid == 'metrics':
-                line(cx - 8, cy + 8, cx + 8, cy + 8)
-                for ddx, hh in ((-5, 6), (0, 11), (5, 8)):
-                    line(cx + ddx, cy + 8, cx + ddx, cy + 8 - hh)
-            elif tid == 'appearance':
-                for ddy, ddx in ((-6, 2), (0, -3), (6, 4)):
-                    line(cx - 8, cy + ddy, cx + 8, cy + ddy)
-                    oval(cx + ddx - 2.5, cy + ddy - 2.5,
-                         cx + ddx + 2.5, cy + ddy + 2.5, fill=col)
-            elif tid == 'weather':
-                pts = [cx - 7, cy + 6, cx - 8, cy + 1, cx - 4, cy - 3,
-                       cx - 1, cy - 7, cx + 4, cy - 6, cx + 7, cy - 2,
-                       cx + 8, cy + 3, cx + 6, cy + 6]
-                pp = []
-                for i in range(0, len(pts), 2):
-                    pp += P(pts[i], pts[i + 1], dx, dy)
-                c.create_polygon(*pp, smooth=True, outline=col, fill=col,
-                                 width=wdt)
-            elif tid == 'history':
-                a = P(cx - 8, cy - 8, dx, dy); b = P(cx + 8, cy + 8, dx, dy)
-                c.create_arc(*a, *b, start=40, extent=300, style='arc',
-                             outline=col, width=wdt)
-                line(cx + 8, cy - 5, cx + 5, cy - 8, cx + 8, cy - 8)
-                line(cx, cy, cx, cy - 5)
-                line(cx, cy, cx + 4, cy + 2)
-            elif tid == 'system':
-                a = P(cx - 8, cy - 7, dx, dy); b = P(cx + 8, cy + 4, dx, dy)
-                c.create_rectangle(*a, *b, outline=col, width=wdt)
-                line(cx, cy + 4, cx, cy + 8)
-                line(cx - 5, cy + 8, cx + 5, cy + 8)
-            elif tid == 'tools':
-                # big clear wrench: open jaw + thick handle
-                a = P(cx - 1, cy - 9, dx, dy); b = P(cx + 9, cy + 1, dx, dy)
-                c.create_arc(*a, *b, start=50, extent=270, style='arc',
-                             outline=col, width=4.2)
-                pp = []
-                for x, y in ((cx + 3, cy - 2), (cx - 6, cy + 7)):
-                    pp += P(x, y, dx, dy)
-                c.create_line(*pp, fill=col, width=4.6, capstyle='round')
-            elif tid == 'about':
-                oval(cx - 8, cy - 8, cx + 8, cy + 8)
-                oval(cx - 1.2, cy - 5.2, cx + 1.2, cy - 2.8, fill=col)
-                line(cx, cy - 1, cx, cy + 5)
-        draw('#000000', 1, 1)      # shadow / outline for contrast
-        draw('#ffffff')
+        c.create_text(cx + 2, cy + 1, text=icons.get(tid, '•'),
+                      fill='#000000', font=(_EMOJI_FONT, 20))
+        c.create_text(cx, cy, text=icons.get(tid, '•'),
+                      fill=fg, font=(_EMOJI_FONT, 20))
 
     def _paint_tab(self, c, state=None):
         """Draw one sidebar entry: 'active' = cyan pill, 'hover' = soft pill."""
@@ -8228,7 +8223,7 @@ class CustomizeWindow:
                 c.create_image(0, 0, image=img, anchor='nw')
             fg = '#0b0f18' if st == 'active' else (T['text'] if st == 'hover' else T['muted'])
             self._draw_nav_icon(c, getattr(c, '_tid', ''), 24, h // 2, fg)
-            c.create_text(48, h // 2, text=c._label, anchor='w', fill=fg,
+            c.create_text(52, h // 2, text=c._label, anchor='w', fill=fg,
                           font=('Segoe UI', 10, 'bold' if st == 'active' else 'normal'))
         except Exception as _swallowed:
             _note('CustomizeWindow._paint_tab', _swallowed)
@@ -8293,6 +8288,11 @@ class CustomizeWindow:
         T = self.T
         f = tk.Frame(self._content, bg=T['bg'])
         f.pack(side='top', fill='x', padx=padx, pady=(14, 6))
+        # 'emoji  Title' -> big colourful emoji + title text
+        icon, sep, rest = title.partition('  ')
+        if sep and rest and len(icon) <= 3:
+            _big_icon(f, icon, T['bg'], size=18).pack(side='left', padx=(0, 4))
+            title = rest
         tk.Label(f, text=title, fg=T['text'], bg=T['bg'],
                  font=('Segoe UI', 12, 'bold')).pack(side='left')
         tk.Frame(self._content, bg=T['line'], height=1).pack(side='top', fill='x', padx=padx)
@@ -8381,7 +8381,7 @@ class CustomizeWindow:
     # ── General tab ──
     def _tab_general(self):
         T = self.T; L = self.L
-        self._section('⚙  ' + L['general'])
+        self._section('🎛️  ' + L['general'])
         body = tk.Frame(self._content, bg=T['bg']); body.pack(fill='both', expand=True)
         self._radio_group(body, L['refresh_rate'], 'interval',
                           [(500, '0.5s'), (1000, '1s'), (2000, '2s'), (5000, '5s')],
@@ -8502,7 +8502,7 @@ class CustomizeWindow:
     # ── Metrics tab (with drag-reorder) ──
     def _tab_metrics(self):
         T = self.T; L = self.L
-        self._section('📊  ' + L['show_hide'])
+        self._section('📈  ' + L['show_hide'])
         # Scrollable: eight metric rows plus the per-drive picker overflow a
         # 600-px window. Drag-to-reorder still works inside the canvas because
         # _row_drag compares absolute screen coords (winfo_rooty vs e.y_root),
@@ -8567,7 +8567,7 @@ class CustomizeWindow:
         _, name, icon, cfg_key = meta
         # NO highlightthickness — the 1-px dark "border" the user reported
         # was Tk's default highlight rectangle around each row frame
-        row = tk.Frame(parent, bg=T['panel'], height=42, bd=0, highlightthickness=0)
+        row = tk.Frame(parent, bg=T['panel'], height=52, bd=0, highlightthickness=0)
         row.pack(fill='x', pady=3); row.pack_propagate(False)
         # ☰ drag handle — drag the row up/down to reorder.
         # (The old freeze was never the drag itself: the bar's _bind_events
@@ -8595,10 +8595,11 @@ class CustomizeWindow:
                        fg=T['green'] if new else T['muted'])
             self._on_check(k, new, None)
         chk.bind('<Button-1>', _toggle)
-        # icon + name
+        # big colourful icon + name
         name = self.L.get('cell_' + cid, name)
-        tk.Label(row, text=icon + '  ' + name, fg=T['text'], bg=T['panel'],
-                 font=('Segoe UI', 10)).pack(side='left', padx=4)
+        _big_icon(row, icon, T['panel'], size=20).pack(side='left', padx=(2, 4))
+        tk.Label(row, text=name, fg=T['text'], bg=T['panel'],
+                 font=('Segoe UI', 11)).pack(side='left', padx=4)
         row._cell_id = cid
         self._row_widgets.append(row)
 
@@ -8719,7 +8720,7 @@ class CustomizeWindow:
     # ── Appearance tab ──
     def _tab_appearance(self):
         T = self.T; L = self.L
-        self._section('🎨  ' + L['appearance'])
+        self._section('🖌️  ' + L['appearance'])
         body = tk.Frame(self._content, bg=T['bg']); body.pack(fill='both', expand=True)
         # theme dropdown
         tr = tk.Frame(body, bg=T['bg']); tr.pack(fill='x', padx=24, pady=8)
@@ -8852,7 +8853,7 @@ class CustomizeWindow:
         T = self.T; L = self.L
         f = tk.Frame(self._content, bg=T['bg'])
         f.pack(side='top', fill='x', padx=24, pady=(14, 2))
-        tk.Label(f, text='✏  ' + L.get('rn_title', 'Bulk rename'), fg=T['text'], bg=T['bg'],
+        tk.Label(f, text='✏️  ' + L.get('rn_title', 'Bulk rename'), fg=T['text'], bg=T['bg'],
                  font=('Segoe UI', 12, 'bold')).pack(side='left')
         back = tk.Label(f, text='←  ' + L.get('tools', 'Tools'), fg=T['cyan'], bg=T['bg'],
                         font=('Segoe UI', 9), cursor='hand2')
@@ -9035,7 +9036,7 @@ class CustomizeWindow:
         T = self.T; L = self.L
         f = tk.Frame(self._content, bg=T['bg'])
         f.pack(side='top', fill='x', padx=24, pady=(14, 2))
-        tk.Label(f, text='⏱  ' + L.get('t_speedtest', 'Speed test'), fg=T['text'], bg=T['bg'],
+        tk.Label(f, text='⏱️  ' + L.get('t_speedtest', 'Speed test'), fg=T['text'], bg=T['bg'],
                  font=('Segoe UI', 12, 'bold')).pack(side='left')
         back = tk.Label(f, text='←  ' + L.get('tools', 'Tools'), fg=T['cyan'], bg=T['bg'],
                         font=('Segoe UI', 9), cursor='hand2')
@@ -9192,7 +9193,8 @@ class CustomizeWindow:
         T = self.T; L = self.L
         f = tk.Frame(self._content, bg=T['bg'])
         f.pack(side='top', fill='x', padx=24, pady=(14, 2))
-        tk.Label(f, text=icon + '  ' + L.get(title_key, title_def), fg=T['text'], bg=T['bg'],
+        _big_icon(f, icon, T['bg'], size=18).pack(side='left', padx=(0, 4))
+        tk.Label(f, text=L.get(title_key, title_def), fg=T['text'], bg=T['bg'],
                  font=('Segoe UI', 12, 'bold')).pack(side='left')
         back = tk.Label(f, text='←  ' + L.get('tools', 'Tools'), fg=T['cyan'], bg=T['bg'],
                         font=('Segoe UI', 9), cursor='hand2')
@@ -9208,7 +9210,7 @@ class CustomizeWindow:
 
     def _tab_diskusage(self):
         T = self.T; L = self.L
-        self._tool_header('🗂', 't_diskusage', "What's filling the disk?", L.get('du_sub', ''))
+        self._tool_header('🔍', 't_diskusage', "What's filling the disk?", L.get('du_sub', ''))
 
         # ── what to scan ──
         pick = tk.Frame(self._content, bg=T['bg'])
@@ -9623,7 +9625,7 @@ class CustomizeWindow:
 
     def _tab_history(self):
         T = self.T; L = self.L
-        self._section('📈  ' + L.get('history', 'History'))
+        self._section('🕰️  ' + L.get('history', 'History'))
         hist = getattr(self.w, '_history', None)
         usage = getattr(self.w, '_usage', None)
 
@@ -10060,7 +10062,7 @@ class CustomizeWindow:
     # ── Weather tab ──
     def _tab_weather(self):
         T = self.T; L = self.L
-        self._section('🌤  ' + L.get('weather_lbl', 'Weather'))
+        self._section('⛅  ' + L.get('weather_lbl', 'Weather'))
         body = tk.Frame(self._content, bg=T['bg']); body.pack(fill='both', expand=True)
         self._check_row(body, L.get('weather_lbl', 'Weather'), 'show_weather',
                         on_toggle=lambda v: (self.w._rebuild(),
@@ -10084,7 +10086,7 @@ class CustomizeWindow:
         # Header + Summary/Advanced view toggle
         f = tk.Frame(self._content, bg=T['bg'])
         f.pack(side='top', fill='x', padx=24, pady=(14, 6))
-        tk.Label(f, text='💻  ' + L['system'], fg=T['text'], bg=T['bg'],
+        tk.Label(f, text='🏠  ' + L['system'], fg=T['text'], bg=T['bg'],
                  font=('Segoe UI', 12, 'bold')).pack(side='left')
         cur_view = self.w.cfg.get('sys_view', 'summary')
         vt = tk.Frame(f, bg=T['bg']); vt.pack(side='right')
@@ -10227,8 +10229,9 @@ class CustomizeWindow:
             sf = tk.Frame(body, bg=T['panel'], bd=0, highlightthickness=0)
             sf.pack(fill='x', pady=(6, 4))
             hdr = tk.Frame(sf, bg=T['panel']); hdr.pack(fill='x', padx=12, pady=(8, 4))
-            tk.Label(hdr, text=icon + '  ' + title, fg=color, bg=T['panel'],
-                     font=('Segoe UI', 11, 'bold')).pack(side='left')
+            _big_icon(hdr, icon, T['panel'], size=18).pack(side='left', padx=(0, 4))
+            tk.Label(hdr, text=title, fg=color, bg=T['panel'],
+                     font=('Segoe UI', 12, 'bold')).pack(side='left')
             # brand logo on the right
             logo = _brand_logo(hdr, badge_src, T['panel']) if badge_src else None
             if logo is not None:
@@ -10249,7 +10252,7 @@ class CustomizeWindow:
 
         # ── Performance / live bottleneck (v2.8) ──
         L = self.L
-        s = section(L.get('sys_perf', 'Performance (live)'), '⚡', T['cyan'])
+        s = section(L.get('sys_perf', 'Performance (live)'), '📈', T['cyan'])
         bn_row = tk.Frame(s, bg=T['panel']); bn_row.pack(fill='x', padx=18, pady=2)
         tk.Label(bn_row, text=L.get('bn_label', 'Limiting factor'),
                  fg=T['muted'], bg=T['panel'], font=('Segoe UI', 9),
@@ -10400,7 +10403,7 @@ class CustomizeWindow:
         if mach.get('model') or mach.get('manufacturer'):
             badge = (mach.get('manufacturer', '') + ' ' +
                      mach.get('model', '')).strip()
-            s = section(L.get('sys_machine', 'System'), '🖥️', T['blue'],
+            s = section(L.get('sys_machine', 'System'), '🏠', T['blue'],
                         badge_src=badge)
             if mach.get('manufacturer'): kv(s, 'Manufacturer', mach['manufacturer'])
             if mach.get('model'):        kv(s, 'Model', mach['model'])
@@ -10441,7 +10444,7 @@ class CustomizeWindow:
 
         # ── RAM ──
         ram = info.get('ram', {})
-        s = section('RAM', '🧠', T['green'])
+        s = section('RAM', '📏', T['green'])
         if ram.get('total'):
             kv(s, 'Total', _human_bytes(ram['total'])
                + (f"  ·  {ram['type']}" if ram.get('type') else ''))
@@ -10468,7 +10471,7 @@ class CustomizeWindow:
         # ── GPU ──
         gpus = info.get('gpu', [])
         if gpus:
-            s = section('GPU', '🎮', T['magenta'],
+            s = section('GPU', 'GPU_CARD', T['magenta'],
                         badge_src=gpus[0].get('name', ''))
             for g in gpus:
                 kv(s, 'Model', g.get('name', '?'))
@@ -10590,7 +10593,7 @@ class CustomizeWindow:
         # ── Physical drives (SSD/HDD hardware) ──
         drives = info.get('drives', [])
         if drives:
-            s = section(L.get('sys_drives', 'Drives'), '🖴', T['orange'],
+            s = section(L.get('sys_drives', 'Drives'), '🗄️', T['orange'],
                         badge_src=drives[0].get('model', ''))
             for d in drives:
                 bits = []
@@ -10621,7 +10624,7 @@ class CustomizeWindow:
         # ── Disks ──
         disks = info.get('disks', [])
         if disks:
-            s = section(self.L['sys_storage'], '💿', T['orange'])
+            s = section(self.L['sys_storage'], '🗄️', T['orange'])
             for d in disks:
                 kv(s, d['device'],
                    f"{_human_bytes(d['used'])} used of {_human_bytes(d['total'])}  "
@@ -10631,7 +10634,7 @@ class CustomizeWindow:
         # ── Network ──
         nets = info.get('net', [])
         if nets:
-            s = section(self.L['sys_network'], '🌐', T['cyan'])
+            s = section(self.L['sys_network'], '📡', T['cyan'])
             for n in nets:
                 bits = []
                 if n.get('ip'): bits.append(f"IP {n['ip']}")
@@ -10689,7 +10692,7 @@ class CustomizeWindow:
         ram = info.get('ram', {}); gpus = info.get('gpu', [])
         os_ = info.get('os', {}); sec = info.get('security', {})
         badge = (mach.get('manufacturer', '') + ' ' + mach.get('model', '')).strip()
-        s = section(L.get('sys_summary', 'Summary'), '⭐', T['cyan'], badge_src=badge)
+        s = section(L.get('sys_summary', 'Summary'), '🌟', T['cyan'], badge_src=badge)
         if mach.get('model'):
             mfr = (mach.get('manufacturer', '') + ' ') if mach.get('manufacturer') else ''
             kv(s, L.get('sys_machine', 'System'), mfr + mach['model'])
@@ -10832,7 +10835,8 @@ class CustomizeWindow:
         # header + subtitle
         f = tk.Frame(self._content, bg=T['bg'])
         f.pack(side='top', fill='x', padx=24, pady=(14, 2))
-        tk.Label(f, text='🧰  ' + L.get('tools', 'Tools'), fg=T['text'], bg=T['bg'],
+        _big_icon(f, '🧰', T['bg'], size=18).pack(side='left', padx=(0, 4))
+        tk.Label(f, text=L.get('tools', 'Tools'), fg=T['text'], bg=T['bg'],
                  font=('Segoe UI', 12, 'bold')).pack(side='left')
         # subtitle doubles as a hover hint: shows each tool's description on hover
         _default_sub = '   ' + L.get('tools_sub', '')
@@ -10903,7 +10907,7 @@ class CustomizeWindow:
                         highlightthickness=1)
         sbox.pack(side='left', fill='x', expand=True)
         tk.Label(sbox, text='🔎', bg=T['panel'], fg=T['muted'],
-                 font=('Segoe UI', 10)).pack(side='left', padx=(10, 2), pady=4)
+                 font=(_EMOJI_FONT, 12)).pack(side='left', padx=(10, 2), pady=4)
         svar = tk.StringVar()
         sentry = tk.Entry(sbox, textvariable=svar, bg=T['panel'],
                           fg=T['muted'], insertbackground=T['text'],
@@ -10967,7 +10971,7 @@ class CustomizeWindow:
             _style_chips(); _paint()
         _chip_defs = [('all', L.get('tools_all', 'All')),
                       ('favorites', '★ ' + L.get('tools_favorites', 'Favorites'))]
-        _chip_defs += [(ck, L.get(ck, ck).split('&')[0].strip())
+        _chip_defs += [(ck, _ci + ' ' + L.get(ck, ck).split('&')[0].strip())
                        for ck, _ci, _tools in TOOLS_CATALOG]
         _chip_rows = [tk.Frame(self._content, bg=T['bg']),
                       tk.Frame(self._content, bg=T['bg'])]
@@ -11024,13 +11028,11 @@ class CustomizeWindow:
         def _hover(row, kids, tkey, action, star):
             def _enter(_e):
                 for c in kids:
-                    if not getattr(c, '_icon_tile', False):
-                        c.config(bg=T['bg2'])
+                    c.config(bg=T['bg2'])
                 _hint(tkey)
             def _leave(_e):
                 for c in kids:
-                    if not getattr(c, '_icon_tile', False):
-                        c.config(bg=T['panel'])
+                    c.config(bg=T['panel'])
                 _hint_clear()
             def _click(_e): self._run_tool(action)
             for wgt in kids:
@@ -11043,11 +11045,8 @@ class CustomizeWindow:
             row = tk.Frame(parent, bg=T['panel'], cursor='hand2')
             row.pack(fill='x', padx=10, pady=2)
             inner = tk.Frame(row, bg=T['panel']); inner.pack(fill='x', padx=8, pady=6)
-            _ic = tk.Label(inner, text=ticon, bg='#2b3d5c', fg='#ffffff',
-                           font=('Segoe UI', 14, 'bold'), width=2,
-                           padx=3, pady=3)
-            _ic._icon_tile = True
-            _ic.pack(side='left')
+            _ic = _big_icon(inner, ticon, T['panel'], size=20)
+            _ic.pack(side='left', padx=(0, 4))
             texts = tk.Frame(inner, bg=T['panel'])
             texts.pack(side='left', fill='x', expand=True, padx=(4, 6))
             tk.Label(texts, text=label, bg=T['panel'],
@@ -11071,12 +11070,10 @@ class CustomizeWindow:
             confirm = _needs_confirm(action)
             tile = tk.Frame(parent, bg=T['panel'], cursor='hand2',
                             highlightbackground=T['line'], highlightthickness=1,
-                            width=TILE_W - 14, height=82)
+                            width=TILE_W - 14, height=96)
             tile.pack_propagate(False)
-            _ic = tk.Label(tile, text=ticon, bg='#2b3d5c', fg='#ffffff',
-                           font=('Segoe UI', 20, 'bold'), padx=8, pady=4)
-            _ic._icon_tile = True
-            _ic.pack(pady=(9, 1))
+            _ic = _big_icon(tile, ticon, T['panel'], size=24)
+            _ic.pack(pady=(8, 2))
             tk.Label(tile, text=label, bg=T['panel'],
                      fg=(T['orange'] if confirm else T['text']),
                      font=('Segoe UI', 8), wraplength=TILE_W - 24,
@@ -11146,8 +11143,13 @@ class CustomizeWindow:
             for header, matches in sections:
                 sf = tk.Frame(body, bg=T['panel']); sf.pack(fill='x', pady=(6, 4))
                 hdr = tk.Frame(sf, bg=T['panel']); hdr.pack(fill='x', padx=12, pady=(8, 4))
+                _hicon, _hsep, _htitle = header.partition('  ')
+                if _hsep and _htitle and len(_hicon) <= 3:
+                    _big_icon(hdr, _hicon, T['panel'], size=18).pack(
+                        side='left', padx=(0, 4))
+                    header = _htitle
                 tk.Label(hdr, text=header, fg=T['cyan'],
-                         bg=T['panel'], font=('Segoe UI', 11, 'bold')).pack(side='left')
+                         bg=T['panel'], font=('Segoe UI', 12, 'bold')).pack(side='left')
                 if mode == 'grid':
                     cont = tk.Frame(sf, bg=T['panel'])
                     cont.pack(fill='x', padx=10, pady=(0, 8))
@@ -11479,7 +11481,8 @@ class CustomizeWindow:
         T = self.T; L = self.L
         f = tk.Frame(self._content, bg=T['bg'])
         f.pack(side='top', fill='x', padx=24, pady=(14, 2))
-        tk.Label(f, text=icon + '  ' + title, fg=T['text'], bg=T['bg'],
+        _big_icon(f, icon, T['bg'], size=18).pack(side='left', padx=(0, 4))
+        tk.Label(f, text=title, fg=T['text'], bg=T['bg'],
                  font=('Segoe UI', 12, 'bold')).pack(side='left')
         back = tk.Label(f, text='←  ' + L.get('tools', 'Tools'), fg=T['cyan'],
                         bg=T['bg'], font=('Segoe UI', 9), cursor='hand2')
@@ -11673,7 +11676,7 @@ class CustomizeWindow:
 
     def _tab_qr(self):
         T = self.T; L = self.L
-        self._panel_head('▦', L.get('t_qr', 'QR generator'),
+        self._panel_head('📱', L.get('t_qr', 'QR generator'),
                          L.get('qr_sub', ''))
         state = {'img': None}
         row = tk.Frame(self._content, bg=T['bg'])
@@ -11828,7 +11831,7 @@ class CustomizeWindow:
 
     def _tab_imgconv(self):
         T = self.T; L = self.L
-        self._panel_head('🖼', L.get('t_imgconv', 'Image converter'),
+        self._panel_head('🖼️', L.get('t_imgconv', 'Image converter'),
                          L.get('img_sub', ''))
         state = {'paths': [], 'fmt': 'WEBP', 'busy': False}
         row = tk.Frame(self._content, bg=T['bg'])
@@ -12027,7 +12030,7 @@ class CustomizeWindow:
 
     def _tab_syscheck(self):
         T = self.T; L = self.L
-        self._panel_head('🛡', L.get('t_syscheck', 'Restore & system check'),
+        self._panel_head('🩺', L.get('t_syscheck', 'Restore & system check'),
                          L.get('sys_sub', ''))
         state = self.w._syscheck
         if _is_msix():

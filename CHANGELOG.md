@@ -30,10 +30,12 @@ will be freed before you agree.
   adjusted for light taskbars) with no separators and no dark box;
   turn transparency off for a dark glass pill instead (the opacity
   setting is that dark background's opacity, and transparency/opacity
-  changes in Settings now apply immediately). Settings sidebar entries
-  use colourful rounded icon tiles with big bold white symbols, and
-  Tools list icons sit on high-contrast tiles so they never wash out
-  against the dark background.
+  changes in Settings now apply immediately). Icons everywhere are now
+  big, clean, colourful emoji with no tiles — Settings sidebar, Metrics
+  rows, System section headers, category chips and all 61 tools in list
+  and tile view (RAM is a memory ruler, GPU a drawn graphics card with
+  fan and gold PCIe contacts) — so nothing washes out against the dark
+  background.
   Prefer the old look? Settings → Appearance → Bar style → *Classic*
   brings back the icon-and-numbers bar exactly as before, including the
   opt-in mini graphs setting.
