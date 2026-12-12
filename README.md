@@ -49,7 +49,7 @@
   85%), with a hover highlight per metric. It still blends into light and
   dark taskbars. Prefer the old look? Settings → Appearance → Bar style →
   *Classic*.
-- **Tools tab, reorganised** — **58 tools** with search-as-you-type
+- **Tools tab, reorganised** — **61 tools** with search-as-you-type
   (accent-insensitive), category chips, **★ favorites** pinned to the top,
   a description under every tool, and an orange *confirmation* badge on the
   tools that ask first.
@@ -58,6 +58,11 @@
   applied with one click and one-click revert — not in the Store version),
   **SHA-256 file check**, **QR generator** and **password generator** —
   all local, nothing leaves your PC.
+- **Three more tools** — **Image converter** (many images to WebP/JPG/PNG
+  with max width + quality, originals untouched), **Pomodoro** focus
+  timer with the countdown on the bar itself, and **Restore & system
+  check** (restore point + SFC/DISM repair scan, one UAC prompt each —
+  not in the Store version).
 - **Safer confirmations** — Clear Temp and Empty Recycle Bin first show how
   much will be freed (size + file count, counted live); every confirmation
   gets a specific button, **Esc = cancel**, and Enter never confirms.
@@ -113,7 +118,7 @@ Point at any metric for a popup panel:
 - **Always on top** (`Win+Ctrl+T`) — pin the window you're using above the rest.
 - **Bulk rename** — find & replace or regex across many files, with a full
   preview and collision checks before anything is renamed.
-- **58 built-in tools** in seven categories (cleanup, diagnostics,
+- **61 built-in tools** in seven categories (cleanup, diagnostics,
   performance, utilities, network, system, superuser) — search, category
   chips and ★ favorites in Settings → Tools.
 
@@ -195,7 +200,7 @@ points you to the tray icon, and a one-time card explains the connection
 - **Language** — 8 languages
 - **Bar style** — Glass pill / Classic
 - **Mini graphs** — toggle sparklines (classic style)
-- **Tools** — 58 tools with search, categories and ★ favorites
+- **Tools** — 61 tools with search, categories and ★ favorites
 - **Hide in fullscreen** — taskbar-like behavior
 - **Start with Windows** — auto-start toggle
 - **💜 Donate** — support development
