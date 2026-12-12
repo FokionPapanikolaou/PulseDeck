@@ -2904,11 +2904,11 @@ CELL_META = (
     ('cpu',     'CPU',         '💻', 'show_cpu'),
     ('ram',     'RAM',         '📏', 'show_ram'),
     ('gpu',     'GPU',         'GPU_CARD', 'show_gpu'),
-    ('net',     'Network',     '📡', 'show_net'),
+    ('net',     'Network',     '🌐', 'show_net'),
     ('wifi',    'Wi-Fi',       '🛜', 'show_wifi'),
-    ('disk',    'Disk I/O',    '🗄️', 'show_disk'),
+    ('disk',    'Disk I/O',    '💾', 'show_disk'),
     ('batt',    'Battery',     '🔋', 'show_batt'),
-    ('power',   'Power',       '🔌', 'show_power'),
+    ('power',   'Power',       '⚡', 'show_power'),
     ('weather', 'Weather',     '⛅', 'show_weather'),
 )
 DEFAULT_CELL_ORDER = [c[0] for c in CELL_META]
@@ -4768,7 +4768,7 @@ TOOLS_CATALOG = [
         ('t_gpureset', '🔄', ('action', 'reset_gpu')),
     ]),
     ('cat_perf', '🚀', [
-        ('t_power', '🔌', ('applet', 'powercfg.cpl')),
+        ('t_power', '⚡', ('applet', 'powercfg.cpl')),
         ('t_awake', '☕', ('action', 'toggle_awake')),
         ('t_startup', '🌅', ('settings', 'ms-settings:startupapps')),
         ('t_startuplist', '🧾', ('action', 'startup_list')),
@@ -4787,7 +4787,7 @@ TOOLS_CATALOG = [
         ('t_imgconv', '🖼️', ('action', 'image_convert')),
         ('t_pomodoro', '🍅', ('action', 'pomodoro')),
     ]),
-    ('cat_net', '📡', [
+    ('cat_net', '🌐', [
         ('t_dnsboost', '🚀', ('action', 'dns_boost')),
         ('t_dnsapply', '🌐', ('action', 'dns_apply')),
         ('t_port', '🔌', ('action', 'port_check')),
@@ -7809,12 +7809,16 @@ def _emoji_photo(master, icon, px):
         windir = _os.environ.get('WINDIR', r'C:\Windows')
         font_path = _os.path.join(windir, 'Fonts', 'seguiemj.ttf')
         s = 3                                   # supersample factor
-        font = ImageFont.truetype(font_path, px * s)
-        pad = 16 * s  # generous canvas: wide/ZWJ glyphs must not clip
-        canvas = Image.new('RGBA', (px * s + 2 * pad, px * s + 2 * pad),
+        # render at a large base size: some glyphs occupy only a small
+        # part of their em box, so we normalize the cropped content to
+        # fill the target box below instead of trusting the font size
+        base = max(px, 72)
+        font = ImageFont.truetype(font_path, base * s)
+        pad = 24 * s  # generous canvas: wide/ZWJ glyphs must not clip
+        canvas = Image.new('RGBA', (base * s + 2 * pad, base * s + 2 * pad),
                            (0, 0, 0, 0))
         d = ImageDraw.Draw(canvas)
-        d.text((pad + px * s // 2, pad + px * s // 2), icon, font=font,
+        d.text((pad + base * s // 2, pad + base * s // 2), icon, font=font,
                embedded_color=True, anchor='mm')
         if canvas.getchannel('A').getextrema()[1] == 0:
             raise ValueError('empty glyph')
@@ -7833,8 +7837,13 @@ def _emoji_photo(master, icon, px):
                     min(out.width, bbox[2] + m),
                     min(out.height, bbox[3] + m))
             out = out.crop(bbox)
-        # fit with a 2px inner margin inside the final box
-        out.thumbnail(((px - 4) * s, (px - 4) * s), Image.LANCZOS)
+        # normalize: scale the real content (up OR down) so its larger
+        # side fills the box minus a 2px safety margin — every icon ends
+        # up the same optical size, none tiny inside its em box
+        target = (px - 4) * s
+        scale = target / float(max(out.width, out.height))
+        out = out.resize((max(1, round(out.width * scale)),
+                          max(1, round(out.height * scale))), Image.LANCZOS)
         boxed = Image.new('RGBA', (px * s, px * s), (0, 0, 0, 0))
         boxed.alpha_composite(out, ((px * s - out.width) // 2,
                                     (px * s - out.height) // 2))
@@ -7912,15 +7921,16 @@ def _big_icon(parent, icon, bg, size=20):
         img = _gpu_card_photo(parent)
         if img is not None:
             lbl = tk.Label(parent, image=img, bg=bg, bd=0, anchor='center',
-                           width=44, height=34)
+                           width=44, height=38)
             lbl.image = img
             return lbl
         icon = '🎮'
-    px = max(24, round(size * 1.45))
+    px = 42 if size >= 24 else 38 if size >= 20 else 36 if size >= 18 \
+        else 24 if size >= 12 else 20
     img = _emoji_photo(parent, icon, px)
     if img is not None:
         lbl = tk.Label(parent, image=img, bg=bg, bd=0, anchor='center',
-                       width=max(px, 34) if size >= 18 else px,
+                       width=42 if size >= 18 else px,
                        height=px)
         lbl.image = img
         return lbl
@@ -8073,18 +8083,18 @@ class CustomizeWindow:
         self._tab_buttons = {}
         self._tab_marks = {}
         for tid, key, icon in (
-            ('general',    'general',    '🎛️'),
+            ('general',    'general',    '⚙️'),
             ('metrics',    'metrics',    '📈'),
-            ('appearance', 'appearance', '🖌️'),
+            ('appearance', 'appearance', '🎨'),
             ('weather',    'weather_lbl','⛅'),
-            ('history',    'history',    '🕰️'),
+            ('history',    'history',    '🕘'),
             ('system',     'system',     '🏠'),
             ('tools',      'tools',      '🧰'),
             ('about',      'about',      '💡'),
         ):
             # each entry is a pill drawn on a canvas: filled cyan when open,
             # a soft pill on hover (text stays left-aligned, unlike a Label pill)
-            c = tk.Canvas(tabs, height=38, bg=T['bg2'], highlightthickness=0, bd=0,
+            c = tk.Canvas(tabs, height=44, bg=T['bg2'], highlightthickness=0, bd=0,
                           cursor='hand2')
             c.pack(fill='x', padx=10, pady=(1 if tid != 'general' else 8, 1))
             c._label = self.L[key]
@@ -8260,11 +8270,11 @@ class CustomizeWindow:
     def _draw_nav_icon(self, c, tid, cx, cy, fg):
         """Big colourful emoji, no tile (approved style)."""
         icons = {
-            'general': '🎛️', 'metrics': '📈', 'appearance': '🖌️',
-            'weather': '⛅', 'history': '🕰️', 'system': '🏠',
+            'general': '⚙️', 'metrics': '📈', 'appearance': '🎨',
+            'weather': '⛅', 'history': '🕘', 'system': '🏠',
             'tools': '🧰', 'about': '💡',
         }
-        img = _emoji_photo(c, icons.get(tid, '•'), 30)
+        img = _emoji_photo(c, icons.get(tid, '•'), 36)
         if img is not None:
             c._nav_img = img
             c.create_image(cx, cy, image=img)
@@ -8291,8 +8301,8 @@ class CustomizeWindow:
                 c._img = img
                 c.create_image(0, 0, image=img, anchor='nw')
             fg = '#0b0f18' if st == 'active' else (T['text'] if st == 'hover' else T['muted'])
-            self._draw_nav_icon(c, getattr(c, '_tid', ''), 23, h // 2, fg)
-            c.create_text(50, h // 2, text=c._label, anchor='w', fill=fg,
+            self._draw_nav_icon(c, getattr(c, '_tid', ''), 25, h // 2, fg)
+            c.create_text(54, h // 2, text=c._label, anchor='w', fill=fg,
                           font=('Segoe UI', 10, 'bold' if st == 'active' else 'normal'))
         except Exception as _swallowed:
             _note('CustomizeWindow._paint_tab', _swallowed)
@@ -8450,7 +8460,7 @@ class CustomizeWindow:
     # ── General tab ──
     def _tab_general(self):
         T = self.T; L = self.L
-        self._section('🎛️  ' + L['general'])
+        self._section('⚙️  ' + L['general'])
         body = tk.Frame(self._content, bg=T['bg']); body.pack(fill='both', expand=True)
         self._radio_group(body, L['refresh_rate'], 'interval',
                           [(500, '0.5s'), (1000, '1s'), (2000, '2s'), (5000, '5s')],
@@ -8636,7 +8646,7 @@ class CustomizeWindow:
         _, name, icon, cfg_key = meta
         # NO highlightthickness — the 1-px dark "border" the user reported
         # was Tk's default highlight rectangle around each row frame
-        row = tk.Frame(parent, bg=T['panel'], height=40, bd=0, highlightthickness=0)
+        row = tk.Frame(parent, bg=T['panel'], height=44, bd=0, highlightthickness=0)
         row.pack(fill='x', pady=1); row.pack_propagate(False)
         # ☰ drag handle — drag the row up/down to reorder.
         # (The old freeze was never the drag itself: the bar's _bind_events
@@ -8789,7 +8799,7 @@ class CustomizeWindow:
     # ── Appearance tab ──
     def _tab_appearance(self):
         T = self.T; L = self.L
-        self._section('🖌️  ' + L['appearance'])
+        self._section('🎨  ' + L['appearance'])
         body = tk.Frame(self._content, bg=T['bg']); body.pack(fill='both', expand=True)
         # theme dropdown
         tr = tk.Frame(body, bg=T['bg']); tr.pack(fill='x', padx=24, pady=8)
@@ -9694,7 +9704,7 @@ class CustomizeWindow:
 
     def _tab_history(self):
         T = self.T; L = self.L
-        self._section('🕰️  ' + L.get('history', 'History'))
+        self._section('🕘  ' + L.get('history', 'History'))
         hist = getattr(self.w, '_history', None)
         usage = getattr(self.w, '_usage', None)
 
@@ -10803,7 +10813,7 @@ class CustomizeWindow:
         mb = info.get('mobo', {})
         if mb.get('product') or mb.get('manufacturer'):
             badge = mb.get('manufacturer','') + ' ' + mb.get('product','')
-            s = section(self.L['sys_mobo'], '🔌', T['orange'], badge_src=badge)
+            s = section(self.L['sys_mobo'], '🖥️', T['orange'], badge_src=badge)
             if mb.get('manufacturer'): kv(s, 'Vendor', mb['manufacturer'])
             if mb.get('product'):      kv(s, 'Model',  mb['product'])
             if mb.get('version'):      kv(s, 'Version', mb['version'])
@@ -10880,7 +10890,7 @@ class CustomizeWindow:
         # ── Physical drives (SSD/HDD hardware) ──
         drives = info.get('drives', [])
         if drives:
-            s = section(L.get('sys_drives', 'Drives'), '🗄️', T['orange'],
+            s = section(L.get('sys_drives', 'Drives'), '💾', T['orange'],
                         badge_src=drives[0].get('model', ''))
             for d in drives:
                 bits = []
@@ -10911,7 +10921,7 @@ class CustomizeWindow:
         # ── Disks ──
         disks = info.get('disks', [])
         if disks:
-            s = section(self.L['sys_storage'], '🗄️', T['orange'])
+            s = section(self.L['sys_storage'], '💾', T['orange'])
             for d in disks:
                 kv(s, d['device'],
                    f"{_human_bytes(d['used'])} used of {_human_bytes(d['total'])}  "
@@ -10921,7 +10931,7 @@ class CustomizeWindow:
         # ── Network ──
         nets = info.get('net', [])
         if nets:
-            s = section(self.L['sys_network'], '📡', T['cyan'])
+            s = section(self.L['sys_network'], '🌐', T['cyan'])
             for n in nets:
                 bits = []
                 if n.get('ip'): bits.append(f"IP {n['ip']}")

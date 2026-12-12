@@ -36,7 +36,11 @@ will be freed before you agree.
   and tile view (RAM is a memory ruler, GPU a drawn graphics card with
   fan and gold PCIe contacts) — rendered as colour images from the
   Windows colour-emoji font, since Tk text glyphs come out monochrome,
-  so nothing washes out against the dark background.
+  so nothing washes out against the dark background. Each icon is
+  normalized to the same optical size (~36-42px, cropped to its real
+  content with a safety margin, centred in its column) so none render
+  tiny or clipped, with clearer glyphs where the original was small
+  (Appearance 🎨, Network 🌐, Disk 💾, Power ⚡).
   Rows are compact — no tall gaps around icons. Brand badges in the
   System tab are now clean drawn logos (MSI red italic, AMD arrow,
   AOC red pill, NVIDIA eye, Intel, ASUS, Samsung, LG, Dell, HP,
