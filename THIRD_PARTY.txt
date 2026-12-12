@@ -52,5 +52,7 @@ HidSharp.dll) via .NET interop, for AMD/Intel GPU temperature
   https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
   Source available unmodified from the project page under MPL 2.0; the full
   license text ships alongside these DLLs (lhm/LICENSE.txt).
+  SHA256 hashes of the bundled DLLs are recorded in lhm/SHA256SUMS.txt so
+  the shipped binaries can be verified against the repository.
 
 --------------------------------------------------------------------------------

@@ -4396,7 +4396,13 @@ def format_diagnostics(rows):
 def _http_json(url, timeout=6):
     req = urllib.request.Request(url, headers={'User-Agent': 'PulseDeck'})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode('utf-8', 'ignore'))
+        # Cap the response at 1 MB: every endpoint we call returns a few
+        # KB of JSON, so anything bigger is broken or hostile. Callers
+        # already treat a failed lookup as "no data" (None / exception).
+        raw = r.read(1_000_001)
+        if len(raw) > 1_000_000:
+            return None
+        return json.loads(raw.decode('utf-8', 'ignore'))
 
 _SYSLOC_CACHE = (None, 0.0)   # ((lat, lon) | None, checked-at) — see _system_location
 

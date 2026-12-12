@@ -33,3 +33,19 @@ desktop.ini
 store/ANALYTICS.md
 store/social_posts.md
 store/screenshots_v27/ig_*.png
+
+# Signing certificates / secrets — never commit
+*.pfx
+*.cer
+.env
+
+# Built MSIX packages
+*.msix
+
+# Runtime data written next to the app (portable build)
+pulsedeck.log
+history.csv
+netusage.json
+netquality.csv
+outages.json
+culprits.json

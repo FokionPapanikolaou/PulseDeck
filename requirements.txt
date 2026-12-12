@@ -1,0 +1,14 @@
+# PulseDeck build dependencies (Windows).
+# Built and tested with Python 3.14.10 (see CHANGELOG, v2.15.0);
+# Python 3.11+ should work, but the pins below are the versions
+# the 2.15.0 release was actually built with, where documented.
+#
+# Exact versions documented in CHANGELOG (v2.15.0):
+pyinstaller==6.22.3
+pythonnet==3.2.1
+# CHANGELOG documents "Pillow 13" without a patch version:
+Pillow>=13,<14
+# No version documented in the repo yet — left unpinned on purpose;
+# pin these after the next release build records what was used.
+psutil
+pystray
