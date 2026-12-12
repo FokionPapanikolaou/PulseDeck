@@ -6,7 +6,38 @@ All notable changes to **PulseDeck** are documented here.
 
 ## [Unreleased]
 
+---
+
+## [2.16.0] — 2026-12-12 — *A new look, eight new tools*
+
+PulseDeck gets a new face — a glass pill bar with live mini graphs — and
+a much bigger toolbox: eight new tools (61 total), a Tools tab with
+search and favorites, and delete confirmations that show exactly what
+will be freed before you agree.
+
 ### Added
+- **Glass pill bar style (new default).** The taskbar widget now sits in a
+  dark glass pill with a small muted metric name, a coloured value and a
+  live mini graph (sparkline) for CPU, RAM, GPU and network throughput —
+  blue, green, purple and orange, turning red over 85% load, with a hover
+  highlight per metric. The pill keeps the adaptive chroma-key
+  transparency around its rounded corners, so it still blends into light
+  and dark taskbars. Prefer the old look? Settings → Appearance → Bar
+  style → *Classic* brings back the icon-and-numbers bar exactly as
+  before, including the opt-in mini graphs setting.
+- **Five new tools (58 total).** *Port checker* — type a port, see which
+  app is using it (name, PID, path, protocol) and close it after a
+  confirmation; system processes and PulseDeck itself are protected.
+  *Apply DNS* — DNS Boost can now apply the fastest resolver with one
+  click (one UAC prompt, active adapters only) and revert to automatic
+  just as easily; hidden in the Microsoft Store version, where the
+  sandbox blocks it. *SHA-256 file check* — pick a file, its hash is
+  calculated locally and compared with the expected one. *QR generator* —
+  link or text to a QR code, copy the image or save PNG (new pure-Python
+  `segno` dependency). *Password generator* — length slider, symbols
+  toggle, strength meter, copy with the clipboard auto-clearing after
+  30 seconds. All five join the Tools tab with search, favorites,
+  descriptions and all 8 languages; everything runs locally.
 - **Three more tools (61 total).** *Image converter* — pick many images,
   convert to WebP/JPG/PNG with a max-width and quality slider, progress
   and a before/after size summary; originals are never touched (results
@@ -21,28 +52,16 @@ All notable changes to **PulseDeck** are documented here.
   scan keeps running if the panel closes); hidden in the Microsoft
   Store version. All three join the Tools tab with search, favorites,
   descriptions and all 8 languages.
-- **Five new tools (58 total).** *Port checker* — type a port, see which
-  app is using it (name, PID, path, protocol) and close it after a
-  confirmation; system processes and PulseDeck itself are protected.
-  *Apply DNS* — DNS Boost can now apply the fastest resolver with one
-  click (one UAC prompt, active adapters only) and revert to automatic
-  just as easily; hidden in the Microsoft Store version, where the
-  sandbox blocks it. *SHA-256 file check* — pick a file, its hash is
-  calculated locally and compared with the expected one. *QR generator* —
-  link or text to a QR code, copy the image or save PNG (new pure-Python
-  `segno` dependency). *Password generator* — length slider, symbols
-  toggle, strength meter, copy with the clipboard auto-clearing after
-  30 seconds. All five join the Tools tab with search, favorites,
-  descriptions and all 8 languages; everything runs locally.
-- **Glass pill bar style (new default).** The taskbar widget now sits in a
-  dark glass pill with a small muted metric name, a coloured value and a
-  live mini graph (sparkline) for CPU, RAM, GPU and network throughput —
-  blue, green, purple and orange, turning red over 85% load, with a hover
-  highlight per metric. The pill keeps the adaptive chroma-key
-  transparency around its rounded corners, so it still blends into light
-  and dark taskbars. Prefer the old look? Settings → Appearance → Bar
-  style → *Classic* brings back the icon-and-numbers bar exactly as
-  before, including the opt-in mini graphs setting.
+- **Connection monitor, explained once.** The first launch after updating
+  shows a small card above the taskbar explaining the ping monitor (a tiny
+  ping to 1.1.1.1 every 3 seconds, about 2 MB a day, results stay on this
+  PC), with the live ping and packet loss, and *Keep it on* / *Turn it off*
+  buttons. It appears once — including for existing users, since the
+  monitor arrived switched on in 2.15 — and never again after a choice.
+  Anyone who already switched the monitor off in Settings won't see it.
+  The setting itself still lives in Settings → History → Connection.
+
+### Changed
 - **Tools tab: search, categories and favorites.** The Tools tab (53
   tools) got its search box back — it filters as you type, matching the
   tool name and its description, ignoring accents (typing "καδος" finds
@@ -56,16 +75,6 @@ All notable changes to **PulseDeck** are documented here.
   classic context menu) carry an orange *confirmation* badge — panel
   openers like DNS Boost and Speed Test are no longer colored as if
   they were destructive. List/tiles layout works with all of the above.
-- **Connection monitor, explained once.** The first launch after updating
-  shows a small card above the taskbar explaining the ping monitor (a tiny
-  ping to 1.1.1.1 every 3 seconds, about 2 MB a day, results stay on this
-  PC), with the live ping and packet loss, and *Keep it on* / *Turn it off*
-  buttons. It appears once — including for existing users, since the
-  monitor arrived switched on in 2.15 — and never again after a choice.
-  Anyone who already switched the monitor off in Settings won't see it.
-  The setting itself still lives in Settings → History → Connection.
-
-### Changed
 - **Confirmations that show what will be deleted.** Clear Temp and Empty
   Recycle Bin now scan first and show how much space will be freed and how
   many files are involved (counting up in the dialog), with a specific red
@@ -76,6 +85,16 @@ All notable changes to **PulseDeck** are documented here.
   default. Non-destructive confirmations (restart Explorer, hibernate,
   context menu) use a blue button instead of red. The deletion logic
   itself is unchanged.
+
+### Security
+- **Hardening pass.** Update/weather HTTP responses are now capped at
+  1 MB; SHA-256 hashes of the seven bundled third-party DLLs are recorded
+  in `lhm/SHA256SUMS.txt`; build dependencies are pinned where the exact
+  versions were documented (`requirements.txt`, plus the new pure-Python
+  `segno` for the QR generator); and `.gitignore` now covers certificates,
+  `.env`, MSIX packages and runtime data files so they can't be committed
+  by accident. `SECURITY.md` documents the full attack surface, including
+  the new admin tools.
 
 ---
 

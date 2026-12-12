@@ -27,7 +27,7 @@ New-Item -ItemType Directory $stage | Out-Null
 Copy-Item .\AppxManifest.xml, .\Assets $stage -Recurse
 Copy-Item ..\dist\PulseDeck\* $stage -Recurse
 
-# 3. bump Version in AppxManifest.xml (e.g. 2.15.0.0), then pack
+# 3. bump Version in AppxManifest.xml (e.g. 2.16.0.0), then pack
 & "C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\makeappx.exe" `
     pack /d $stage /p ..\dist\PulseDeck-<version>.msix /o
 ```

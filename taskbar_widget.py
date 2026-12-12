@@ -23,7 +23,7 @@ import unicodedata
 
 APP_NAME = 'PulseDeck'       # internal identity: config dir, mutex, registry, Store package
 DISPLAY_NAME = 'PulseDeck'   # user-visible product name (rebrand)
-VERSION  = '2.15.0'
+VERSION  = '2.16.0'
 _START_MONO = time.monotonic()   # process start, for "just restarted?" checks
 
 # ── Diagnostics log ────────────────────────────────────────────────────
