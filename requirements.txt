@@ -1,16 +1,22 @@
 # PulseDeck build dependencies (Windows).
 # Built and tested with Python 3.14.10 (see CHANGELOG, v2.15.0);
 # Python 3.11+ should work, but the pins below are the versions
-# the 2.15.0 release was actually built with, where documented.
+# the release is built with, where documented.
 #
 # Exact versions documented in CHANGELOG (v2.15.0):
 pyinstaller==6.22.3
 pythonnet==3.2.1
-# CHANGELOG documents "Pillow 13" without a patch version:
-Pillow>=13,<14
-# No version documented in the repo yet — left unpinned on purpose;
-# pin these after the next release build records what was used.
-psutil
-pystray
-# QR generator (pure Python, no native deps):
-segno
+# Pinned to an exact version inside the documented Pillow 13 range
+# (audit 2026-12-16, H3 — supply chain). Latest 13.x on PyPI,
+# verified 2026-12-17:
+Pillow==13.0.0
+# Previously left unpinned on purpose; now pinned to the latest stable
+# releases, verified on PyPI 2026-12-17 (audit 2026-12-16, H3).
+# NOTE: these exact versions were NOT the ones recorded for the 2.16.0
+# release build (none were recorded) — confirm them at the next release
+# build and update this file + requirements-lock.txt together.
+psutil==7.2.2
+pystray==0.19.5
+# QR generator (pure Python, no native deps). 1.6.6 is also the version
+# recorded as installed for the PulseDeck build environment (2026-12-12):
+segno==1.6.6

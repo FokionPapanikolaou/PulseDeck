@@ -1,0 +1,22 @@
+# requirements-lock.txt — exact resolved versions for the PulseDeck build.
+#
+# This is a plain, human-maintained lock list (audit 2026-12-16, H3):
+# it records the exact direct-dependency versions a release build must
+# use, without changing the existing build flow. Install with:
+#     pip install -r requirements.txt
+# and check the installed versions match this file before building:
+#     pip freeze
+#
+# Direct dependencies (kept in sync with requirements.txt):
+pyinstaller==6.22.3
+pythonnet==3.2.1
+Pillow==13.0.0
+psutil==7.2.2
+pystray==0.19.5
+segno==1.6.6
+#
+# Versions verified against PyPI on 2026-12-17 (psutil 7.2.2, pystray
+# 0.19.5, segno 1.6.6 and Pillow 13.0.0 were the latest stable releases
+# listed). Transitive dependencies are NOT locked yet: capture a full
+# `pip freeze` from the real Windows build machine at the next release
+# build and replace this section with it, so the lock becomes complete.
