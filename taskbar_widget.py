@@ -3123,11 +3123,15 @@ def _nvidia_smi_stats():
     global _NVSMI_OK
     if _NVSMI_OK is False:
         return None, None
+    nv = _nvidia_smi_exe()
+    if not nv:
+        _NVSMI_OK = False
+        return None, None
     try:
         si = subprocess.STARTUPINFO()
         si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
         r = subprocess.run(
-            ['nvidia-smi', '--query-gpu=power.draw,temperature.gpu',
+            [nv, '--query-gpu=power.draw,temperature.gpu',
              '--format=csv,noheader,nounits'],
             capture_output=True, text=True, timeout=2, startupinfo=si)
         out = (r.stdout or '').strip().splitlines()
@@ -3175,6 +3179,11 @@ def _lhm_gpu_temp_locked():
     try:
         if _LHM_COMPUTER is None:
             lhm_dir = os.path.join(_base_dir(), 'lhm')
+            if not _verify_lhm_dlls(lhm_dir):
+                # missing/tampered DLLs: degrade exactly like a missing
+                # LibreHardwareMonitor (no hardware sensors), never load
+                _LHM_OK = False
+                return None
             if lhm_dir not in sys.path:
                 sys.path.insert(0, lhm_dir)
             import clr
@@ -3378,7 +3387,7 @@ def _wmi_query(cls, *cols):
     """Lightweight WMI via PowerShell (no admin needed). Returns list of dicts."""
     try:
         attrs = ','.join(cols) if cols else '*'
-        cmd = ['powershell', '-NoProfile', '-NonInteractive', '-Command',
+        cmd = [_powershell_exe(), '-NoProfile', '-NonInteractive', '-Command',
                f"Get-CimInstance -ClassName {cls} | Select-Object {attrs} | ConvertTo-Json -Compress -Depth 2"]
         si = subprocess.STARTUPINFO()
         si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
@@ -3433,7 +3442,7 @@ def _wmi_batch():
         "$o|ConvertTo-Json -Depth 4 -Compress"
     )
     try:
-        cmd = ['powershell', '-NoProfile', '-NonInteractive', '-Command', ps]
+        cmd = [_powershell_exe(), '-NoProfile', '-NonInteractive', '-Command', ps]
         si = subprocess.STARTUPINFO()
         si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
         # 60 s: the very first (cold) call after boot can be slow, especially
@@ -4239,6 +4248,82 @@ def sync_startup():
 # Temp, empty Recycle Bin) are the only ones that do something, are 100%
 # reversible-safe, and always ask for confirmation first. This keeps the
 # feature fully Microsoft-Store compliant inside the MSIX sandbox.
+
+# ── Absolute paths for external executables (audit 2026-12-16, H1) ────
+# Bare program names are resolved through the current directory and PATH,
+# so a planted powershell.exe / nvidia-smi.exe next to a portable copy (or
+# in a PATH folder) would run with the user's rights, some of them
+# automatically on every poll tick. Every external executable PulseDeck
+# launches is therefore resolved to an absolute path under the Windows
+# directory (or, for nvidia-smi, a known driver location) — never by name.
+def _powershell_exe():
+    return _sys32(r'WindowsPowerShell\v1.0\powershell.exe')
+
+def _explorer_exe():
+    return os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'explorer.exe')
+
+_NVSMI_PATH = ...   # ... = not searched yet, None = not found, str = path
+
+def _nvidia_smi_exe():
+    """Absolute path to nvidia-smi.exe, or None if it is not installed.
+
+    Only known driver locations are searched (System32, where current
+    drivers put it, and the legacy NVSMI folder under Program Files);
+    the bare name is never handed to Windows. Result is cached."""
+    global _NVSMI_PATH
+    if _NVSMI_PATH is not ...:
+        return _NVSMI_PATH
+    candidates = [_sys32('nvidia-smi.exe')]
+    for var in ('ProgramFiles', 'ProgramFiles(x86)'):
+        base = os.environ.get(var)
+        if base:
+            candidates.append(os.path.join(
+                base, r'NVIDIA Corporation\NVSMI\nvidia-smi.exe'))
+    _NVSMI_PATH = next((p for p in candidates if os.path.isfile(p)), None)
+    return _NVSMI_PATH
+
+# ── LibreHardwareMonitor DLL integrity (audit 2026-12-16, H2) ─────────
+# SHA-256 of every DLL shipped in lhm/, copied from lhm/SHA256SUMS.txt
+# (recorded 2026-12-12 against the DLLs shipped with PulseDeck 2.15.0).
+# The list lives IN THE CODE on purpose: reading the sums file from the
+# same folder would let whoever replaced a DLL replace the sums too.
+_LHM_SHA256 = {
+    'HidSharp.dll': 'd86690efde30ea9179f669320f39148853793b743a98b531afeaf30598e22f54',
+    'LibreHardwareMonitorLib.dll': '6ebc194316536ba61af5be24508ad9fcbb2ecc685e716c12e787c79530f66bf0',
+    'System.Buffers.dll': '2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3',
+    'System.Memory.dll': 'd5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d',
+    'System.Numerics.Vectors.dll': '20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9',
+    'System.Runtime.CompilerServices.Unsafe.dll': '08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf',
+    'System.Threading.Tasks.Extensions.dll': 'af4e13ef418fd89b432de20cd1dfb7fa10a7179c8dd049c9856316e50c5949ca',
+}
+
+def _verify_lhm_dlls(lhm_dir):
+    """True only if every known DLL in `lhm_dir` matches its embedded
+    SHA-256. Missing folder/file or any mismatch -> False (caller must
+    not load anything); the reason is written to the diagnostics log."""
+    import hashlib
+    try:
+        for name, want in _LHM_SHA256.items():
+            path = os.path.join(lhm_dir, name)
+            if not os.path.isfile(path):
+                _log(f'lhm: {name} missing in {lhm_dir} - hardware sensors disabled')
+                return False
+            h = hashlib.sha256()
+            with open(path, 'rb') as f:
+                for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                    h.update(chunk)
+            if h.hexdigest() != want:
+                _log(f'lhm: SHA-256 mismatch for {name} - hardware sensors disabled')
+                return False
+        return True
+    except Exception as exc:
+        try:
+            _log(f'lhm: DLL verification failed ({type(exc).__name__}: {exc})'
+                 ' - hardware sensors disabled')
+        except Exception:
+            pass
+        return False
+
 def _sys32(name):
     return os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'System32', name)
 
@@ -4946,7 +5031,7 @@ def get_current_dns():
     """The IPv4 DNS server(s) the machine is currently using, so the user can
     compare their latency against the public resolvers. Best-effort."""
     try:
-        cmd = ['powershell', '-NoProfile', '-NonInteractive', '-Command',
+        cmd = [_powershell_exe(), '-NoProfile', '-NonInteractive', '-Command',
                '(Get-DnsClientServerAddress -AddressFamily IPv4).ServerAddresses']
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=6,
                            startupinfo=_silent_startupinfo())
@@ -5335,7 +5420,7 @@ def _wifi_signal_percent():
     try:
         si = subprocess.STARTUPINFO()
         si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-        r = subprocess.run(['netsh', 'wlan', 'show', 'interfaces'],
+        r = subprocess.run([_sys32('netsh.exe'), 'wlan', 'show', 'interfaces'],
                             capture_output=True, text=True, timeout=2, startupinfo=si)
         for line in (r.stdout or '').splitlines():
             line = line.strip()
@@ -5373,7 +5458,7 @@ def _net_extra():
     Best-effort — each part is independent and degrades to blank."""
     out = {'gateway': '', 'dns': [], 'public_ip': ''}
     try:
-        cmd = ['powershell', '-NoProfile', '-NonInteractive', '-Command',
+        cmd = [_powershell_exe(), '-NoProfile', '-NonInteractive', '-Command',
                "(Get-CimInstance Win32_NetworkAdapterConfiguration -Filter "
                "'IPEnabled=True' | Where-Object {$_.DefaultIPGateway} | "
                "Select-Object -First 1).DefaultIPGateway"]
@@ -5408,7 +5493,7 @@ def _battery_health():
     the root/wmi battery classes. No admin. Any field may be missing per laptop."""
     out = {}
     try:
-        cmd = ['powershell', '-NoProfile', '-NonInteractive', '-Command',
+        cmd = [_powershell_exe(), '-NoProfile', '-NonInteractive', '-Command',
                "$d=(Get-CimInstance -Namespace root/wmi -ClassName BatteryStaticData -EA 0).DesignedCapacity;"
                "$f=(Get-CimInstance -Namespace root/wmi -ClassName BatteryFullChargedCapacity -EA 0).FullChargedCapacity;"
                "$c=(Get-CimInstance -Namespace root/wmi -ClassName BatteryCycleCount -EA 0).CycleCount;"
@@ -5527,7 +5612,7 @@ def _system_location(timeout=10):
             "if(-not $w.Position.Location.IsUnknown){"
             "'{0} {1}' -f $w.Position.Location.Latitude,$w.Position.Location.Longitude};"
             "$w.Stop()" % max(3, timeout - 2))
-        r = subprocess.run(['powershell', '-NoProfile', '-NonInteractive',
+        r = subprocess.run([_powershell_exe(), '-NoProfile', '-NonInteractive',
                             '-Command', ps],
                            capture_output=True, text=True, timeout=timeout + 4,
                            startupinfo=_silent_startupinfo())
@@ -7363,7 +7448,7 @@ def battery_report():
     d = tempfile.mkdtemp(prefix='pulsedeck-batt-')
     out = os.path.join(d, 'battery.xml')
     try:
-        subprocess.run(['powercfg', '/batteryreport', '/xml', '/output', out],
+        subprocess.run([_sys32('powercfg.exe'), '/batteryreport', '/xml', '/output', out],
                        capture_output=True, timeout=40, startupinfo=_silent_startupinfo())
         root = ET.parse(out).getroot()
     finally:
@@ -9615,7 +9700,7 @@ class CustomizeWindow:
         def open_in_explorer(path, select=False):
             try:
                 if select:
-                    subprocess.Popen(['explorer', '/select,', path])
+                    subprocess.Popen([_explorer_exe(), '/select,', path])
                 else:
                     os.startfile(path)
             except Exception as _swallowed:
@@ -11908,7 +11993,7 @@ class CustomizeWindow:
             path = None
             try:
                 dest = os.path.join(_downloads_dir(), 'battery-report.html')
-                subprocess.run(['powercfg', '/batteryreport', '/output', dest],
+                subprocess.run([_sys32('powercfg.exe'), '/batteryreport', '/output', dest],
                                capture_output=True, timeout=40,
                                startupinfo=_silent_startupinfo())
                 if os.path.exists(dest):
@@ -13041,7 +13126,7 @@ class CustomizeWindow:
         def _open_log(_e=None):
             try:
                 if lp and os.path.exists(lp):
-                    subprocess.Popen(['explorer', '/select,', _real_path(lp)])
+                    subprocess.Popen([_explorer_exe(), '/select,', _real_path(lp)])
                 else:
                     os.startfile(_real_path(CONFIG_DIR))
             except Exception as _swallowed:
