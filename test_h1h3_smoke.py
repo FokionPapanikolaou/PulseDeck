@@ -11,8 +11,7 @@ import ast, hashlib, os, shutil, sys, tempfile
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     os.path.dirname(os.path.abspath(__file__)), 'taskbar_widget.py')
-REAL_LHM = os.path.join(os.path.expanduser('~'),
-                        'workspace', 'pulsedeck-batch2', 'lhm')
+REAL_LHM = os.path.join(os.path.dirname(os.path.abspath(SRC)), 'lhm')
 
 tree = ast.parse(open(SRC, encoding='utf-8').read())
 want_funcs = {'_sys32', '_powershell_exe', '_explorer_exe',

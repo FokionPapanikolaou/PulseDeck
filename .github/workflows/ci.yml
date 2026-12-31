@@ -1,0 +1,32 @@
+name: CI
+
+# Compile check + H1-H3 smoke test on a Windows runner.
+# Catches a broken commit before it reaches a release build.
+# No build, no secrets, read-only token.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Byte-compile every Python file
+        shell: bash
+        run: find . -name '*.py' -print0 | xargs -0 python -m py_compile
+
+      - name: Smoke test (H1-H3 helpers)
+        run: python test_h1h3_smoke.py
