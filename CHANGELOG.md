@@ -6,7 +6,28 @@ All notable changes to **PulseDeck** are documented here.
 
 ## [Unreleased]
 
+---
+
+## [2.16.1] — 2026-12-31 — *Security & reliability patch*
+
+A patch release: no new features. It ships the security hardening that
+was merged after 2.16.0 had already been released (PR #21, 2026-12-17,
+and PR #22, 2026-12-31), so those fixes now reach every user.
+
 ### Security
+- **Absolute paths for system executables (H1).** Every `subprocess`
+  launch now resolves PowerShell, Explorer, `nvidia-smi` and the other
+  system tools by absolute path (System32 helpers), so a malicious
+  executable planted in the working folder can no longer be picked up
+  by name. The Explorer-restart fallback was the last bare-name launch
+  left and now uses the same absolute path (N1).
+- **Bundled DLLs verified before loading (H2).** The SHA-256 hashes of
+  all seven LibreHardwareMonitor DLLs are embedded in the code and
+  verified at runtime before any of them loads; on a mismatch the
+  hardware sensors are disabled instead of loading a tampered library.
+  (2.16.0 only recorded the hashes in `lhm/SHA256SUMS.txt`.)
+- **Dependencies pinned (H3).** Direct dependencies carry exact pins
+  in `requirements.txt`, with `requirements-lock.txt` alongside.
 - DNS benchmark now uses a cryptographically random transaction ID
   (`secrets`) and ignores answers that do not come from the server that
   was queried (audit 2026-12-31, L1).
@@ -14,9 +35,6 @@ All notable changes to **PulseDeck** are documented here.
   other HTTP call in the app (M6).
 - Image converter sets an explicit Pillow decompression limit
   (100 megapixels) for user-picked images (L4).
-- Explorer restart fallback launches Explorer by absolute path instead
-  of the bare name `explorer.exe` — the last bare-name launch left over
-  from the H1 hardening (N1).
 - `.gitignore` now also covers `*.key`, `*.pem`, `*.p12` and `.env.*`
   so private keys and env variants can never be committed by accident
   (L2).
