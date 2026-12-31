@@ -68,6 +68,13 @@ PulseDeck is **free**. If it earns a spot on your taskbar, a Donate link in the 
 Made by Fokion Papanikolaou.
 
 ## What's new (release notes)
+**v2.16.1 — security & reliability fixes**
+• **Security hardening** — system tools are now launched by absolute path, and the bundled hardware-monitor libraries are verified by SHA-256 hash before they load; a tampered file disables the sensors instead of running
+• **Safer network checks** — the DNS benchmark uses a random transaction ID and ignores answers from the wrong server; the public-IP lookup is capped like every other network call
+• **Image converter guard** — an explicit decompression limit for images you open
+• Build dependencies fully pinned and every change now runs through automated CI checks
+• No new features and no settings change — a patch release that delivers the security work merged since 2.16.0
+
 **v2.16.0 — a new look and eight new tools**
 • **Glass pill bar** — the widget now sits in a dark glass pill with a coloured value and a live mini graph for CPU, RAM, GPU and network (red over 85%); prefer the old look? Settings → Appearance → *Classic*
 • **61 tools, reorganised** — search as you type (accents optional), category chips, ★ favorites pinned to the top, a description under every tool
