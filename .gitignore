@@ -37,7 +37,11 @@ store/screenshots_v27/ig_*.png
 # Signing certificates / secrets — never commit
 *.pfx
 *.cer
+*.key
+*.pem
+*.p12
 .env
+.env.*
 
 # Built MSIX packages
 *.msix

@@ -6,6 +6,27 @@ All notable changes to **PulseDeck** are documented here.
 
 ## [Unreleased]
 
+### Security
+- DNS benchmark now uses a cryptographically random transaction ID
+  (`secrets`) and ignores answers that do not come from the server that
+  was queried (audit 2026-12-31, L1).
+- Public-IP lookup (ipify) now caps the response at 1 MB, like every
+  other HTTP call in the app (M6).
+- Image converter sets an explicit Pillow decompression limit
+  (100 megapixels) for user-picked images (L4).
+- Explorer restart fallback launches Explorer by absolute path instead
+  of the bare name `explorer.exe` — the last bare-name launch left over
+  from the H1 hardening (N1).
+- `.gitignore` now also covers `*.key`, `*.pem`, `*.p12` and `.env.*`
+  so private keys and env variants can never be committed by accident
+  (L2).
+
+### Added
+- GitHub Actions CI: byte-compiles every Python file and runs the
+  H1–H3 smoke test on a Windows runner for every push and pull request.
+  The smoke test no longer depends on a developer-machine path, so it
+  runs anywhere.
+
 ---
 
 ## [2.16.0] — 2026-12-12 — *A new look, eight new tools*

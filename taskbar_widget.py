@@ -19,6 +19,7 @@ from ctypes import wintypes
 import faulthandler
 import socket
 import random
+import secrets
 import unicodedata
 
 APP_NAME = 'PulseDeck'       # internal identity: config dir, mutex, registry, Store package
@@ -4773,7 +4774,7 @@ def action_restart_explorer():
                 subprocess.Popen([os.path.join(os.environ.get('WINDIR', r'C:\Windows'),
                                                 'explorer.exe')])
             except Exception:
-                try: os.startfile('explorer.exe')
+                try: os.startfile(_explorer_exe())
                 except Exception as _swallowed: _note('action_restart_explorer', _swallowed)
         return True
     except Exception as _swallowed:
@@ -4975,7 +4976,7 @@ DNS_PROVIDERS = [
 
 def _dns_query_packet(hostname, qtype=1):
     """Build a minimal DNS query packet. Returns (transaction_id, bytes)."""
-    tid = random.randint(0, 0xFFFF)
+    tid = secrets.randbits(16)
     header = _struct.pack('>HHHHHH', tid, 0x0100, 1, 0, 0, 0)  # RD set
     q = b''.join(bytes([len(p)]) + p.encode('ascii')
                  for p in hostname.split('.')) + b'\x00'
@@ -4992,8 +4993,10 @@ def dns_latency(server, is_ipv6=False, qtype=1, timeout=1.0,
     try:
         t0 = time.perf_counter()
         s.sendto(pkt, (server, 53))
-        data, _ = s.recvfrom(512)
+        data, addr = s.recvfrom(512)
         dt = (time.perf_counter() - t0) * 1000.0
+        if not addr or addr[0] != server:
+            return None   # answer came from someone else — ignore it
         if len(data) >= 2 and _struct.unpack('>H', data[:2])[0] == tid:
             return dt
         return None
@@ -5233,6 +5236,9 @@ def convert_images(paths, fmt, max_width, quality, progress=None):
     A file that fails is skipped, the batch continues.
     Returns {'done','failed','before','after'} (bytes for the sizes)."""
     from PIL import Image, ImageOps
+    # Explicit decompression-bomb guard for user-picked files: refuse to
+    # decode images above 100 MP instead of relying on Pillow's default.
+    Image.MAX_IMAGE_PIXELS = 100_000_000
     ext = {'WEBP': '.webp', 'JPEG': '.jpg', 'PNG': '.png'}[fmt]
     out = {'done': 0, 'failed': 0, 'before': 0, 'after': 0}
     for i, path in enumerate(paths):
@@ -5482,7 +5488,12 @@ def _net_extra():
             import urllib.request
             req = urllib.request.Request('https://api.ipify.org',
                                          headers={'User-Agent': 'PulseDeck'})
-            ip = urllib.request.urlopen(req, timeout=4).read().decode().strip()
+            # Same 1 MB response cap as _http_json: an IP string is a few
+            # dozen bytes, so anything bigger is broken or hostile.
+            raw = urllib.request.urlopen(req, timeout=4).read(1_000_001)
+            if len(raw) > 1_000_000:
+                raise ValueError('ipify response too large')
+            ip = raw.decode().strip()
             out['public_ip'] = ip
             _PUBIP_CACHE = (ip, time.time())
     except Exception as _swallowed: _note('_net_extra', _swallowed)
